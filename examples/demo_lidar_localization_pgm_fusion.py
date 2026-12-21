@@ -26,7 +26,7 @@ import sdsl
 from sdsl.loaders.load_pgm_map import load_pgm_map
 
 MAP_YAML        = "resources/maps/2d/slam/simple_symmetry/map.yaml"
-# MAP_YAML        = "resources/maps/2d/slam/apt_20250913_1449/my_map.yaml"
+MAP_YAML        = "resources/maps/2d/slam/apt_20250913_1449/my_map.yaml"
 N_RAYS          = 16
 RECURSION_DEPTH = 9
 KK_PRIME_RATIO  = 0.8
@@ -134,12 +134,12 @@ def main():
         origin_pts = np.full((N_RAYS, 2), [x, y])
         ray_segs   = np.stack([origin_pts, ends], axis=1)   # (N_RAYS, 2, 2)
 
-        if state["rays_lc"] is not None:
-            state["rays_lc"].remove()
-        state["rays_lc"] = ax.add_collection(
-            LineCollection(ray_segs, colors="steelblue", linewidths=0.8,
-                           alpha=0.8, zorder=3)
-        )
+        # if state["rays_lc"] is not None:
+        #     state["rays_lc"].remove()
+        # state["rays_lc"] = ax.add_collection(
+        #     LineCollection(ray_segs, colors="steelblue", linewidths=0.8,
+        #                    alpha=0.8, zorder=3)
+        # )
 
         # ----------------------------------------------------------------
         # 2. Ground-truth cross marker

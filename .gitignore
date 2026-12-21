@@ -219,3 +219,7 @@ CMakeUserPresets.json
 
 data/raw
 cache/
+# Raw experiment logs (summaries are kept as CSV)
+results/
+validation/*.txt
+grid_summary.txt

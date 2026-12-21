@@ -14,22 +14,24 @@ from sdsl.loaders.load_pgm_map import load_pgm_map
 
 try:
     from .ChooseMovement import ChooseMovement
+    from .pose_graph import NoveltyConfig, PoseGraph, relative
 except ImportError:  # pragma: no cover - direct script execution fallback
     from ChooseMovement import ChooseMovement
+    from pose_graph import NoveltyConfig, PoseGraph, relative
 
 # MAP_YAML    = "resources/maps/2d/slam/new_fl4/new_fl4.yaml"
 # IMG_PATH    = "resources/maps/2d/slam/new_fl4/new_fl4.png"
 # MAP_YAML    = "resources/maps/2d/slam/apt_20250913_1449/my_map.yaml"
 # IMG_PATH    = "resources/maps/2d/slam/apt_20250913_1449/my_map_c.png"
-# MAP_YAML    = "resources/maps/2d/slam/simple_symmetry/square.yaml"
-# IMG_PATH    = "resources/maps/2d/slam/simple_symmetry/square_c.png"
-MAP_YAML        = "resources/maps/2d/slam/simple_symmetry/symmetry_2.yaml"
-IMG_PATH        = "resources/maps/2d/slam/simple_symmetry/symmetry_2_c.png"
+MAP_YAML    = "resources/maps/2d/slam/simple_symmetry/square.yaml"
+IMG_PATH    = "resources/maps/2d/slam/simple_symmetry/square_c.png"
+# MAP_YAML        = "resources/maps/2d/slam/simple_symmetry/symmetry_2.yaml"
+# IMG_PATH        = "resources/maps/2d/slam/simple_symmetry/symmetry_2_c.png"
 N_RAYS          = 16
 RECURSION_DEPTH = 10
 KK_PRIME_RATIO  = 0.7
 ERROR_BOUND     = 0.015
-TIMEOUT         = 1.0
+TIMEOUT         = 0.0     # seconds; 0 = no limit, every step reaches RECURSION_DEPTH (results do not depend on machine speed or load)
 FUSION_EPS      = 0.015   # Gaussian std-dev for the motion model (metres / radians)
 
 
@@ -52,16 +54,19 @@ def relative_to_global_movement(dx,dy, theta):
     return R @ delta
 
 def corrupt_measurements(dists, kk_prime_ratio):
-    """Corrupt (1 − kk_prime_ratio) fraction of measurements by a random factor."""
+    """Corrupt (1 − kk_prime_ratio) fraction of measurements, simulating a dynamic environment.
+
+    Corrupted rays are shortened by a random factor in [0.1, 1.0): an unmapped
+    obstacle (person, moved furniture) can only block a ray before the mapped
+    wall, never let it pass through. All rays then get small zero-mean Gaussian
+    sensor noise (σ = ERROR_BOUND / 2), well below forward_safety_margin.
+    """
     noisy     = dists.copy()
     if kk_prime_ratio >= 1.0:
         return noisy
-    #override random selection for debugging
-    return noisy
-    ##
     n_corrupt = round((1 - kk_prime_ratio) * len(dists)) - 1
     idx       = np.random.choice(len(dists), size=n_corrupt, replace=False)
-    noisy[idx] *= np.random.uniform(0.1, 3.0, size=n_corrupt)
+    noisy[idx] *= np.random.uniform(0.1, 1.0, size=n_corrupt)
     noisy += np.random.normal(0.0, 0.5 * ERROR_BOUND, size=len(noisy))
     return noisy
 
@@ -80,7 +85,7 @@ def localize(env, x, y, z, state):
 
     bbox   = env.bounding_box()
     voxels = sdsl.localize_omp_forkjoin_3d(
-        bbox, pred, RECURSION_DEPTH, timeout=TIMEOUT, verbose=True)
+        bbox, pred, RECURSION_DEPTH, timeout=TIMEOUT, verbose=False)
     voxels = sdsl.cleanup_SE2(voxels)
 
     if not voxels:
@@ -230,7 +235,10 @@ def main():
         "x":           None,   # current x position
         "y":           None,   # current y position
         "z":           None,   # current z angle
+        "start_pose":  None,   # odometry frame origin
     }
+    novelty_cfg = NoveltyConfig()
+    pose_graph = PoseGraph(novelty_cfg)
 
     mover = ChooseMovement(env, yaml_path=MAP_YAML, image_path=IMG_PATH)
     print(f"Wall clearance: min_clearance={mover.min_clearance:.2f} m")
@@ -240,8 +248,8 @@ def main():
         if click_count["value"] == 0:
             state["x"] = event.xdata
             state["y"] = event.ydata
-            # state["x"] = 2.790
-            # state["y"] = 8.166
+            state["x"] = 7.38
+            state["y"] = 6.23
             state["z"] = np.pi/2.0
 
         click_count["value"] += 1
@@ -249,6 +257,12 @@ def main():
         angles, dists, voxels, belief = localize(env, state["x"], state["y"], state["z"], state)
         visualize(fig, ax, state, angles, dists)
         sim_results = mover.simulate_movements(angles, dists, voxels, belief)
+        if state["start_pose"] is None:
+            state["start_pose"] = (state["x"], state["y"], state["z"])
+        odom = relative(state["start_pose"], (state["x"], state["y"], state["z"]))
+        pose_graph.update(odom)
+        mover.annotate_novelty(sim_results, pose_graph, odom)
+        print(f"pose graph: {len(pose_graph)} nodes")
         # print(f'Simulated {len(sim_results)} motion hypotheses')
         # mover.visualize_voxels(ax, voxels,
         #                    color=(1.0, 0.0, 0.0, 0.25),
@@ -263,7 +277,10 @@ def main():
         # visualize(fig, ax, state, angles, dists)
         mover.visualize_simulation_result(ax, sim_results, voxels)
         entropy_eps = 0.05  # validation candidate A
-        best_idx, best_sim = mover.select_best_simulation(sim_results, entropy_eps=entropy_eps)
+        best_idx, best_sim = mover.select_best_simulation(sim_results, entropy_eps=entropy_eps,
+                                                          use_path_cost=novelty_cfg.use_path_cost,
+                                                          room_eps=novelty_cfg.room_eps,
+                                                          use_novelty=novelty_cfg.novelty_tiebreak)
         valid_entropies = [sim['entropy'] for sim in sim_results if sim.get('entropy') is not None]
         e_min = min(valid_entropies) if valid_entropies else None
 
@@ -275,7 +292,8 @@ def main():
                 f"distance={sim.get('distance', 'n/a')} "
                 f"angle={sim.get('angle', 'n/a')} "
                 f"entropy={sim.get('entropy', 'n/a')} "
-                f"avg_neighbor_room_distance={sim.get('avg_neighbor_room_distance', 'n/a')}"
+                f"avg_neighbor_room_distance={sim.get('avg_neighbor_room_distance', 'n/a')} "
+                f"novelty={sim.get('novelty', 'n/a')} path_cost={sim.get('path_cost', 'n/a')}"
             )
 
         print(f"best move index: {best_idx}")

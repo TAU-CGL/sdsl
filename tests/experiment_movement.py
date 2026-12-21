@@ -40,6 +40,14 @@ def load_demo_module():
     return module
 
 
+def load_pose_graph_module():
+    examples_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "examples")
+    if examples_dir not in sys.path:
+        sys.path.insert(0, examples_dir)
+    import pose_graph
+    return pose_graph
+
+
 def state_is_in_dominant_belief_voxel(voxels, belief, x, y, components_and_sums=None):
     """Return True only when the current pose lies inside the dominant belief voxel.
 
@@ -101,7 +109,17 @@ def sample_free_point(pgm, env, min_clearance=0.3, max_tries=200):
     return None
 
 
-def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshold=0.55, seed=None, visualize=False, random_move=False, min_clearance=0.0, alpha=1.0, forward_safety_margin=0.2, entropy_eps=0.05):
+def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshold=0.55, seed=None, visualize=False, random_move=False, min_clearance=0.0, alpha=1.0, forward_safety_margin=0.2, entropy_eps=0.05, novelty_cfg=None, only_repeats=None, final_pause=0.5, step_pause=0.001, survival_weighted=True, start_poses=None):
+    """start_poses: optional list of (x, y, theta) starts, one per repeat, used instead
+    of drawing them (the seed still seeds the sensor noise).
+
+    novelty_cfg: optional pose_graph.NoveltyConfig; when given (and not random_move),
+    a pose graph is kept and novelty (distance to the visited path) breaks
+    entropy / room-distance ties in move selection (unless novelty_tiebreak is off)."""
+    pg_mod = load_pose_graph_module() if novelty_cfg is not None else None
+    use_path_cost = bool(novelty_cfg is not None and novelty_cfg.use_path_cost)
+    room_eps = novelty_cfg.room_eps if novelty_cfg is not None else 0.0
+    use_novelty_key = bool(novelty_cfg is not None and novelty_cfg.novelty_tiebreak)
     if seed is not None:
         random.seed(seed)
         np.random.seed(seed)
@@ -123,8 +141,10 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
     # starts lazily would make repeat k's start depend on what earlier repeats did.
     # Drawing them here means that, for a given seed, the best and random policies and
     # every grid-search combination start from exactly the same poses.
-    starts = []
-    for _ in range(repeats):
+    starts = [tuple(p) for p in start_poses] if start_poses is not None else []
+    if start_poses is not None:
+        repeats = len(starts)
+    for _ in range(repeats if start_poses is None else 0):
         start = None
         for _ in range(300):
             x0 = random.uniform(xmin, xmax)
@@ -142,6 +162,10 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
         starts.append((start[0], start[1], random.uniform(0.0, 2 * math.pi)))
 
     for rep in range(repeats):
+        # only_repeats: run just these repeat indices (starts are still drawn for all,
+        # so each selected repeat starts from the same pose as in a full run)
+        if only_repeats is not None and rep not in only_repeats:
+            continue
         # Visited-room flags live on the mover and drive the room-distance tie-break;
         # clear them so each repeat starts with no rooms visited (like a fresh demo run).
         mover.reset_visited_flags()
@@ -157,7 +181,12 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
             ax.set_xlim(pgm.origin_x, world_xmax)
             ax.set_ylim(pgm.origin_y, world_ymax)
             ax.set_aspect('equal')
+            mode = "random" if random_move else ("novelty ON" if novelty_cfg is not None else "novelty OFF")
+            ax.set_title(f"{os.path.basename(map_yaml)} | repeat {rep} | {mode}")
         x, y, z = starts[rep]
+        # Odometry frame = start pose; fresh pose graph per repeat.
+        start_pose = (x, y, z)
+        pose_graph = pg_mod.PoseGraph(novelty_cfg) if pg_mod is not None else None
 
         state = {
             "prev_voxels": None,
@@ -210,13 +239,27 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
             # (same result list, same RNG consumption, same chosen move).
             sim_results = mover.simulate_movements(angles, dists, voxels, belief, alpha=alpha,
                                                    forward_safety_margin=forward_safety_margin,
-                                                   compute_metrics=not random_move)
+                                                   compute_metrics=not random_move,
+                                                   survival_weighted=survival_weighted)
+
+            if pose_graph is not None and not random_move:
+                odom = pg_mod.relative(start_pose, (state["x"], state["y"], state["z"]))
+                # current pose counts as visited before scoring candidates
+                pose_graph.update(odom)
+                mover.annotate_novelty(sim_results, pose_graph, odom)
 
             if visualize and fig is not None and ax is not None:
                 try:
+                    if pose_graph is not None and len(pose_graph):
+                        # pose-graph nodes (odom frame) drawn in the world frame
+                        if state.get("pg_artist") is not None:
+                            state["pg_artist"].remove()
+                        pts = [pg_mod.compose(start_pose, tuple(n)) for n in pose_graph.nodes]
+                        state["pg_artist"] = ax.scatter([p[0] for p in pts], [p[1] for p in pts],
+                                                        s=25, c="royalblue", alpha=0.7, zorder=5)
                     module.visualize(fig, ax, state, angles, dists)
                     mover.visualize_simulation_result(ax, sim_results, voxels)
-                    plt.pause(0.001)
+                    plt.pause(step_pause)
                 except Exception:
                     # don't fail the experiment on visualization errors
                     pass
@@ -230,7 +273,18 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
                 except Exception:
                     best_sim = None
             else:
-                _, best_sim = mover.select_best_simulation(sim_results, entropy_eps=entropy_eps)
+                _, best_sim = mover.select_best_simulation(sim_results, entropy_eps=entropy_eps,
+                                                           use_path_cost=use_path_cost,
+                                                           room_eps=room_eps,
+                                                           use_novelty=use_novelty_key)
+
+            if not random_move and best_sim is not None:
+                sel = getattr(mover, 'last_selection', {}) or {}
+                print(f"  step {step+1} DECISION reason={sel.get('reason')} chosen={math.degrees(best_sim['angle']):.1f}"
+                      f" n={sel.get('n_candidates')}"
+                      f" ent_window={sel.get('n_entropy_window')} room_window={sel.get('n_room_window')}"
+                      f" H={best_sim['entropy']:.4f} rd={best_sim.get('avg_neighbor_room_distance')}"
+                      f" pos=({state['x']:.2f},{state['y']:.2f})", file=sys.stderr)
 
             if sim_results:
                 e_min = min((s['entropy'] for s in sim_results if s.get('entropy') is not None), default=None)
@@ -239,9 +293,10 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
                     key=lambda s: (
                         s['entropy'] if s.get('entropy') is not None else float('inf'),
                         s['avg_neighbor_room_distance'] if s.get('avg_neighbor_room_distance') is not None else float('inf'),
+                        -(s.get('novelty') or 0.0),
                     ),
                 )
-                print(f"  step {step+1} — {len(sorted_sims)} candidate moves (sorted by entropy, then room_dist):", file=sys.stderr)
+                print(f"  step {step+1} — {len(sorted_sims)} candidate moves (sorted by entropy, room_dist, -novelty):", file=sys.stderr)
                 for s in sorted_sims:
                     e = s.get('entropy')
                     rd = s.get('avg_neighbor_room_distance')
@@ -250,11 +305,14 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
                     tag = " ← best" if chosen else ("  [tie]" if in_tie else "")
                     e_str = f"{e:.4f}" if e is not None else "None"
                     rd_str = f"{rd:.3f}" if rd is not None else "None"
+                    nov_str = ""
+                    if s.get('novelty') is not None:
+                        nov_str = f"  nov={s['novelty']:.3f} cost={s['path_cost']:.3f}"
                     print(
                         f"    angle={math.degrees(s['angle']):6.1f}° step={s['step']:.2f}m"
                         f"  entropy={e_str}  room_dist={rd_str}"
                         f"  env_rej={s.get('collision_count_env', '?')} mask_rej={s.get('collision_count_mask', '?')}"
-                        f"{tag}",
+                        f"{nov_str}{tag}",
                         file=sys.stderr,
                     )
 
@@ -307,7 +365,7 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
         # frame is visible, then close the figure and continue to the next repeat.
         if visualize and fig is not None:
             try:
-                plt.pause(0.5)
+                plt.pause(final_pause)
             except Exception:
                 pass
             try:
@@ -332,10 +390,27 @@ def parse_args():
     p.add_argument("--alpha", type=float, default=1.0, help="Chance-constraint threshold: max allowed collision probability (default: 1.0, i.e. disabled)")
     p.add_argument("--forward-safety-margin", type=float, default=0.2, help="Metres subtracted from forward ray before stepping (default: 0.2)")
     p.add_argument("--entropy-eps", type=float, default=0.05, help="Entropy tie window for best-move selection; ties broken by room distance (default: 0.05)")
-    p.add_argument("--grid-search", action="store_true", help="Run grid search over min_clearance, alpha, forward_safety_margin, entropy_eps")
+    p.add_argument("--novelty", action="store_true", help="Keep a pose graph; ties are broken by distance to the visited path (default: off)")
+    p.add_argument("--no-novelty-tiebreak", action="store_true", help="With --novelty: keep the pose graph but do not use novelty as a tie-break")
+    p.add_argument("--room-eps", type=float, default=None, help="Room-distance tie window in metres, ties broken by novelty (requires --novelty; default: NoveltyConfig.room_eps)")
+    p.add_argument("--novelty-lookahead", type=float, default=None, help="Score novelty along each heading out to this distance in metres; 0 = step endpoint only (default: NoveltyConfig.lookahead)")
+    p.add_argument("--use-path-cost", action="store_true", help="Use path cost as 4th lexicographic key (requires --novelty; default: off)")
+    p.add_argument("--no-survival-weighting", action="store_true", help="Predicted entropy = entropy after pruning colliding hypotheses, not weighted by the move's survival probability (old behaviour)")
+    p.add_argument("--novelty-config", default=None, help="Optional YAML file with NoveltyConfig fields (CLI flags override it)")
+    p.add_argument("--only-repeats", type=int, nargs="+", default=None, help="Run only these repeat indices (0-based); starts match a full run with the same seed/repeats")
+    p.add_argument("--no-noise", action="store_true", help="Use clean range measurements (skip corrupt_measurements); everything else, including the seed-driven starts, is unchanged")
+    p.add_argument("--no-random", action="store_true", help="Skip the random-move baseline")
+    p.add_argument("--step-pause", type=float, default=0.001, help="Seconds to pause after each visualized step (default: 0.001)")
+    p.add_argument("--final-pause", type=float, default=0.5, help="Seconds to keep the final frame of each visualized run open (default: 0.5)")
+    p.add_argument("--grid-search", action="store_true", help="Run grid search over min_clearance, alpha, forward_safety_margin, entropy_eps (and room_eps with --novelty)")
     p.add_argument("--grid-maps-count", type=int, default=2, help="Number of maps (from the top of the list) to use in grid search (default: 2)")
     p.add_argument("--grid-repeats", type=int, default=20, help="Repeats per combo in grid search (default: 20)")
     p.add_argument("--grid-max-steps", type=int, default=50, help="Max steps per run in grid search (default: 50)")
+    p.add_argument("--grid-min-clearance", type=float, nargs="+", default=GRID_MIN_CLEARANCE, help="Grid values for min_clearance (default: GRID_MIN_CLEARANCE)")
+    p.add_argument("--grid-alpha", type=float, nargs="+", default=GRID_ALPHA, help="Grid values for alpha (default: GRID_ALPHA)")
+    p.add_argument("--grid-forward-safety", type=float, nargs="+", default=GRID_FORWARD_SAFETY, help="Grid values for forward_safety_margin (default: GRID_FORWARD_SAFETY)")
+    p.add_argument("--grid-room-eps", type=float, nargs="+", default=GRID_ROOM_EPS, help="Grid values for room_eps, used with --novelty (default: GRID_ROOM_EPS)")
+    p.add_argument("--grid-entropy-eps", type=float, nargs="+", default=GRID_ENTROPY_EPS, help="Grid values for entropy_eps (default: GRID_ENTROPY_EPS)")
     # Visualization: default enabled; provide explicit disabling flag
     vis_group = p.add_mutually_exclusive_group()
     vis_group.add_argument("--visualize", dest="visualize", action="store_true", help="Enable visualization (default)")
@@ -403,6 +478,25 @@ GRID_ALPHA              = [0.05, 0.10, 0.15, 1.0]
 GRID_FORWARD_SAFETY     = [0.05, 0.10, 0.20]
 # 0.1 is the value hard-coded in demo_movement.py
 GRID_ENTROPY_EPS        = [0.005, 0.01, 0.05, 0.1]
+# room-distance tie window, handed to novelty (only searched with --novelty)
+GRID_ROOM_EPS           = [0.0, 0.1, 0.2, 0.3]
+
+
+def build_novelty_config(args):
+    """NoveltyConfig from CLI args, or None when novelty is disabled."""
+    if not args.novelty:
+        return None
+    pg_mod = load_pose_graph_module()
+    cfg = pg_mod.NoveltyConfig.from_yaml(args.novelty_config) if args.novelty_config else pg_mod.NoveltyConfig()
+    if args.use_path_cost:
+        cfg.use_path_cost = True
+    if args.room_eps is not None:
+        cfg.room_eps = args.room_eps
+    if args.no_novelty_tiebreak:
+        cfg.novelty_tiebreak = False
+    if args.novelty_lookahead is not None:
+        cfg.lookahead = args.novelty_lookahead
+    return cfg
 
 
 def run_grid_search(module, args):
@@ -433,7 +527,10 @@ def run_grid_search(module, args):
     repeats   = args.grid_repeats
     max_steps = args.grid_max_steps
 
-    combos = list(itertools.product(GRID_MIN_CLEARANCE, GRID_ALPHA, GRID_FORWARD_SAFETY, GRID_ENTROPY_EPS))
+    # room_eps only matters with novelty on; without it the grid has a single dummy value
+    room_eps_grid = args.grid_room_eps if args.novelty else [None]
+    combos = list(itertools.product(args.grid_min_clearance, args.grid_alpha,
+                                    args.grid_forward_safety, args.grid_entropy_eps, room_eps_grid))
     total_tasks = len(combos) * len(maps)
     print(f"Grid search: {len(combos)} combinations × {len(maps)} maps × {repeats} repeats × up to {max_steps} steps/run")
 
@@ -454,14 +551,17 @@ def run_grid_search(module, args):
             eta_str = f"  ETA {h:02d}:{m:02d}:{s:02d}"
         print(f"\r[{bar}] {done}/{total}{eta_str}  {label}", end="", flush=True)
 
-    for combo_idx, (min_cl, alpha, fsm, eps) in enumerate(combos):
+    for combo_idx, (min_cl, alpha, fsm, eps, r_eps) in enumerate(combos):
+        novelty_cfg = build_novelty_config(args)
+        if novelty_cfg is not None:
+            novelty_cfg.room_eps = r_eps
         # Re-seed before each combo so results are comparable across combinations.
         if args.seed is not None:
             random.seed(args.seed)
             np.random.seed(args.seed)
 
         for i, map_yaml in enumerate(maps):
-            label = f"clr={min_cl} α={alpha} fsm={fsm} ε={eps} | {os.path.basename(map_yaml)}"
+            label = f"clr={min_cl} α={alpha} fsm={fsm} ε={eps} room_ε={r_eps} | {os.path.basename(map_yaml)}"
             _progress(task_idx, total_tasks, label)
             img = images[i] if i < len(images) else None
             with _silence():
@@ -477,6 +577,8 @@ def run_grid_search(module, args):
                     alpha=alpha,
                     forward_safety_margin=fsm,
                     entropy_eps=eps,
+                    novelty_cfg=novelty_cfg,
+                    survival_weighted=not args.no_survival_weighting,
                 )
             task_idx += 1
             counts   = {o: sum(1 for r in res if r['outcome'] == o) for o in OUTCOMES}
@@ -490,6 +592,7 @@ def run_grid_search(module, args):
                 'alpha': alpha,
                 'forward_safety_margin': fsm,
                 'entropy_eps': eps,
+                'room_eps': r_eps,
                 'map': map_yaml,
                 **{o: counts[o] for o in OUTCOMES},
                 'avg_distance_correct': avg_dist,
@@ -502,7 +605,7 @@ def run_grid_search(module, args):
     # Write per-(combo, map) rows first so results survive any error in the summary below.
     if args.out:
         with open(args.out, 'w', newline='') as fh:
-            fieldnames = ['min_clearance', 'alpha', 'forward_safety_margin', 'entropy_eps', 'map', *OUTCOMES, 'avg_distance_correct', 'n']
+            fieldnames = ['min_clearance', 'alpha', 'forward_safety_margin', 'entropy_eps', 'room_eps', 'map', *OUTCOMES, 'avg_distance_correct', 'n']
             w = csv.DictWriter(fh, fieldnames=fieldnames)
             w.writeheader()
             w.writerows(rows)
@@ -514,7 +617,7 @@ def run_grid_search(module, args):
     agg_dist  = defaultdict(list)
     agg_n     = defaultdict(int)
     for row in rows:
-        key = (row['min_clearance'], row['alpha'], row['forward_safety_margin'], row['entropy_eps'])
+        key = (row['min_clearance'], row['alpha'], row['forward_safety_margin'], row['entropy_eps'], row['room_eps'])
         for o in OUTCOMES:
             agg[key][o] += row[o]
         if not math.isnan(row['avg_distance_correct']):
@@ -522,7 +625,7 @@ def run_grid_search(module, args):
         agg_n[key] += row['n']
 
     print("\n=== Grid Search Summary (sorted by correct desc, collision asc) ===")
-    header = f"{'min_cl':>6} {'alpha':>5} {'fsm':>5} {'eps':>6} | {'correct':>7} {'incorrect':>9} {'timeout':>7} {'stuck':>5} {'collision':>9} | avg_dist"
+    header = f"{'min_cl':>6} {'alpha':>5} {'fsm':>5} {'eps':>6} {'r_eps':>5} | {'correct':>7} {'incorrect':>9} {'timeout':>7} {'stuck':>5} {'collision':>9} | avg_dist"
     print(header)
     print("-" * len(header))
     sorted_keys = sorted(
@@ -534,13 +637,16 @@ def run_grid_search(module, args):
         avg = statistics.mean(agg_dist[key]) if agg_dist[key] else float('nan')
         avg_str = f"{avg:.3f}" if not math.isnan(avg) else "  nan"
         stuck = c['stuck_no_step'] + c['stuck_chance'] + c['stuck_no_entropy']
-        print(f"{key[0]:>6} {key[1]:>5} {key[2]:>5} {key[3]:>6} | {c['correct']:>7} {c['incorrect']:>9} {c['timeout']:>7} {stuck:>5} {c['collision']:>9} | {avg_str}")
+        print(f"{key[0]:>6} {key[1]:>5} {key[2]:>5} {key[3]:>6} {str(key[4]):>5} | {c['correct']:>7} {c['incorrect']:>9} {c['timeout']:>7} {stuck:>5} {c['collision']:>9} | {avg_str}")
 
 
 def main():
     global module
     module = load_demo_module()
     args = parse_args()
+    if args.no_noise:
+        module.corrupt_measurements = lambda dists, kk_prime_ratio: np.asarray(dists, dtype=float).copy()
+        print("Sensor noise disabled (--no-noise)")
 
     if args.grid_search:
         run_grid_search(module, args)
@@ -548,15 +654,18 @@ def main():
 
     maps = args.maps
     images = args.images or [None] * len(maps)
+    novelty_cfg = build_novelty_config(args)
+    if novelty_cfg is not None:
+        print(f"Novelty enabled: {novelty_cfg}")
 
     all_summary = {}
     for i, map_yaml in enumerate(maps):
         img = images[i] if i < len(images) else None
         print(f"Running map: {map_yaml} repeats={args.repeats}")
         # run experiments with best-movement selection
-        res_best = run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=args.visualize, random_move=False, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps)
+        res_best = run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=args.visualize, random_move=False, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps, novelty_cfg=novelty_cfg, only_repeats=args.only_repeats, final_pause=args.final_pause, step_pause=args.step_pause, survival_weighted=not args.no_survival_weighting)
         # run experiments with random-movement selection
-        res_rand = run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=False, random_move=True, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps)
+        res_rand = [] if args.no_random else run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=False, random_move=True, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps, only_repeats=args.only_repeats)
 
         def summarize(res):
             distances = [r['distance'] for r in res if r['converged']]

@@ -581,12 +581,20 @@ class ChooseMovement:
         ).tolist()
         return kept_voxels, kept_beliefs, normalized_beliefs, n_env_rejected, n_mask_rejected
 
-    def simulate_movements(self, angles, dists, voxels, beliefs, max_step=0.3, alpha=1.0, forward_safety_margin=0.2, compute_metrics=True):
+    def simulate_movements(self, angles, dists, voxels, beliefs, max_step=0.3, alpha=1.0, forward_safety_margin=0.2, compute_metrics=True,
+                           survival_weighted=True):
         """Simulate moving voxels along each ray direction and evaluate collisions.
 
         compute_metrics=False skips the entropy / room-distance metrics of accepted
         moves (they are left as None), e.g. for a random-move baseline that never
         reads them. Everything else in the returned list is unchanged.
+
+        Predicted entropy: moving the belief prunes the hypotheses that would hit a
+        wall, giving 'entropy_pruned'. That gain is only real if the move survives,
+        so with survival_weighted (default) 'entropy' is the expectation under the
+        belief, survival_prob * entropy_pruned + (1 - survival_prob) * H_now, H_now
+        being the entropy of the current belief. Otherwise 'entropy' = entropy_pruned,
+        which favours moves that most of the belief expects to crash.
         """
         # angles = np.asarray(angles, dtype=float) #global
         angles = np.linspace(0, 2 * np.pi , 16, endpoint=False) #relative
@@ -600,6 +608,10 @@ class ChooseMovement:
 
         room_graph = self.room_graph
         self.mark_voxels_visited(voxels, beliefs, self.visited_belief_threshold)
+        entropy_now = None
+        if compute_metrics and survival_weighted and total_belief > 0.0:
+            comps_now, sums_now = sdsl.connectedComponentsWithBeliefs(voxels, True, (beliefs / total_belief).tolist())
+            entropy_now = float(sdsl.entropy_SE2(comps_now, list(sums_now)))
         # Per-call caches. Visited flags do not change for the rest of this call,
         # so the neighbour-room distance depends only on the pixel.
         unpacked = self._unpack_voxels(voxels)
@@ -641,12 +653,15 @@ class ChooseMovement:
 
             # Only compute expensive metrics after the move passed the chance constraint
             entropy = None
+            entropy_pruned = None
             avg_neighbor_room_distance = None
             # avg_wall_distance = None
             cleaned_voxels = []
             if kept_voxels and compute_metrics:
                 components_3d, belief_sums = sdsl.connectedComponentsWithBeliefs(kept_voxels, True, normalized_beliefs)
-                entropy = float(sdsl.entropy_SE2(components_3d, list(belief_sums)))
+                entropy_pruned = float(sdsl.entropy_SE2(components_3d, list(belief_sums)))
+                entropy = (entropy_pruned if entropy_now is None
+                           else survival_prob * entropy_pruned + (1.0 - survival_prob) * entropy_now)
 
                 weighted_distance = 0.0
                 valid_weight = 0.0
@@ -695,17 +710,59 @@ class ChooseMovement:
                 'survival_prob': survival_prob,
                 'survival_ratio': len(kept_voxels) / len(voxels) if len(voxels) > 0 else 0.0,
                 'entropy': entropy,
+                'entropy_pruned': entropy_pruned,
                 'avg_neighbor_room_distance': avg_neighbor_room_distance,
                 # 'avg_wall_distance': avg_wall_distance,
             })
 
         return results
 
-    def select_best_simulation(self, sim_results, entropy_eps=0.05):
-        """Lexicographic choice: lowest entropy first, then lowest
-        avg_neighbor_room_distance among moves within entropy_eps of the minimum.
-        Moves without a room distance (e.g. no unvisited room left) are ranked last
-        in the tie-break, so selection falls back to entropy alone.
+    @staticmethod
+    def path_cost(sim):
+        """Cost of executing a candidate move. For now the executed step length;
+        kept separate so it can become a planned path length later."""
+        return float(sim['step'])
+
+    def annotate_novelty(self, sim_results, pose_graph, odom_pose):
+        """Add novelty and path cost to each simulation.
+
+        Novelty is the distance [m] from the step endpoint (odometry frame) to the
+        visited path, see PoseGraph.path_distance. With pose_graph.cfg.lookahead > 0
+        it is instead the mean path distance of lookahead_samples points along the
+        heading out to reach = min(lookahead, max(step, distance - lookahead_margin))
+        (bounded by the ray reading), so it sees the trail beyond the step. The
+        executed step is unchanged.
+        """
+        if not sim_results:
+            return sim_results
+        cfg = pose_graph.cfg
+        x, y, theta = odom_pose
+        if cfg.lookahead > 0.0:
+            frac = np.arange(1, cfg.lookahead_samples + 1) / cfg.lookahead_samples
+            reach = [min(cfg.lookahead, max(s['step'], s['distance'] - cfg.lookahead_margin)) for s in sim_results]
+        else:
+            frac = np.ones(1)
+            reach = [s['step'] for s in sim_results]
+        samples = [
+            (x + f * r * np.cos(theta + s['angle']), y + f * r * np.sin(theta + s['angle']))
+            for s, r in zip(sim_results, reach)
+            for f in frac
+        ]
+        novelty = pose_graph.path_distance(samples).reshape(len(sim_results), len(frac)).mean(axis=1)
+        for sim, n in zip(sim_results, novelty):
+            sim['novelty'] = float(n)
+            sim['path_cost'] = self.path_cost(sim)
+        return sim_results
+
+    def select_best_simulation(self, sim_results, entropy_eps=0.05, use_path_cost=False, room_eps=0.0,
+                               use_novelty=True):
+        """Lexicographic choice with tie windows:
+        1. moves within entropy_eps of the lowest entropy;
+        2. of those, moves within room_eps of the lowest avg_neighbor_room_distance;
+        3. of those, (if use_novelty) highest novelty (distance to the visited path,
+           see annotate_novelty; moves without it count as 0), then lowest room
+           distance, then (if use_path_cost) lowest path cost.
+        Moves without a room distance (e.g. no unvisited room left) count as inf.
 
         Returns (best_idx, best_sim), or (None, None) if no candidate is valid.
         """
@@ -714,16 +771,51 @@ class ChooseMovement:
             if sim.get('entropy') is not None
         ]
         if not valid:
+            self.last_selection = {'reason': 'no_valid_candidate'}
             return None, None
 
-        e_min = min(sim['entropy'] for _, sim in valid)
-        ties = [(idx, sim) for idx, sim in valid if sim['entropy'] <= e_min + entropy_eps]
-
-        def room_distance(item):
+        def room(item):
             d = item[1].get('avg_neighbor_room_distance')
             return float('inf') if d is None else d
 
-        return min(ties, key=room_distance)
+        def key(item):
+            sim = item[1]
+            novelty = (sim.get('novelty') or 0.0) if use_novelty else 0.0
+            cost = (sim.get('path_cost') or 0.0) if use_path_cost else 0.0
+            return (-novelty, room(item), cost)
+
+        def choose(cands):
+            """Entropy window -> room window -> key; also returns the deciding metric."""
+            e_min = min(sim['entropy'] for _, sim in cands)
+            ties = [t for t in cands if t[1]['entropy'] <= e_min + entropy_eps]
+            r_min = min(room(t) for t in ties)
+            # r_min == inf (no room distances) puts every move in the window
+            room_ties = [t for t in ties if room(t) <= r_min + room_eps]
+            best = min(room_ties, key=key)
+            if len(cands) == 1:
+                reason = 'only_candidate'
+            elif len(ties) == 1:
+                reason = 'entropy'
+            else:
+                keys = sorted(key(t) for t in room_ties)
+                if len(keys) > 1 and keys[0] == keys[1]:
+                    reason = 'index_order'          # exact tie on every key
+                elif use_novelty and len(room_ties) > 1 and keys[0][0] != keys[1][0]:
+                    reason = 'novelty'
+                elif len(room_ties) > 1 and keys[0][1] == keys[1][1]:
+                    reason = 'path_cost'
+                else:
+                    reason = 'room_distance'
+            return best, reason, len(ties), len(room_ties)
+
+        best, reason, n_ent, n_room = choose(valid)
+        self.last_selection = {
+            'reason': reason,
+            'n_candidates': len(valid),
+            'n_entropy_window': n_ent,
+            'n_room_window': n_room,
+        }
+        return best
 
     def choose_movement(self, angles, dists, voxels, beliefs):
         """Choose the best movement based on simulated entropy."""
