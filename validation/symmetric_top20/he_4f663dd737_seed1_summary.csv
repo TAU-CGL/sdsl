@@ -1,0 +1,3 @@
+map,mode,total,correct,incorrect,timeout,stuck_no_step,stuck_chance,stuck_no_entropy,collision,avg_distance_correct
+resources/maps/2d/houseexpo_all_maps/he_4f663dd737/he_4f663dd737.yaml,best,30,25,5,0,0,0,0,0,0.768512
+resources/maps/2d/houseexpo_all_maps/he_4f663dd737/he_4f663dd737.yaml,random,30,27,3,0,0,0,0,0,0.498921
