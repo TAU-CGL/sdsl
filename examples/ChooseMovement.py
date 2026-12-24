@@ -3,10 +3,13 @@ from collections import deque
 from PIL import Image
 import numpy as np
 from scipy.ndimage import distance_transform_edt, binary_dilation
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
 import yaml
 import networkx as nx
 import matplotlib.pyplot as plt
 from matplotlib.collections import PatchCollection
+from matplotlib.path import Path as MplPath
 import sdsl
 from sdsl.loaders.load_pgm_map import load_pgm_map
 
@@ -15,8 +18,17 @@ class ChooseMovement:
     """Encapsulate room-edge and graph reasoning with optional voxel motion simulation."""
 
     # Defaults = validation candidate A (validation/run_validation.sh, analyze_validation.py).
-    def __init__(self, env=None, yaml_path=None, image_path=None, min_clearance=0.0, visited_belief_threshold=0.05):
+    def __init__(self, env=None, yaml_path=None, image_path=None, min_clearance=0.0, visited_belief_threshold=0.05,
+                 info_visit_aware=True, info_visited_threshold=0.5, info_aggregate='min',
+                 info_min_cluster_mass=0.1):
         self.env = env
+        # Info regions are small, so the rooms' 5% rule would mark them seen as soon as
+        # a spread-out first belief grazes them; require most of the belief instead.
+        self.info_visited_threshold = info_visited_threshold
+        # How per-voxel info distances become one score per move ('min' or 'mean'),
+        # see _aggregate_info_distance.
+        self.info_aggregate = info_aggregate
+        self.info_min_cluster_mass = info_min_cluster_mass
         self.visited_belief_threshold = visited_belief_threshold
         self.min_clearance = min_clearance
         self.config = self._load_map_config(yaml_path) if yaml_path else None
@@ -49,6 +61,142 @@ class ChooseMovement:
             self.inflated_wall_mask = binary_dilation(self.wall_mask, iterations=pixel_margin)
         else:
             self.inflated_wall_mask = np.copy(self.wall_mask)
+
+        # High-information regions ("hotspots", map YAML key `info_regions`).
+        # Each gets a geodesic distance field (metres, inf through walls) computed
+        # once here; a region stops attracting once the belief has observed it.
+        self._init_info_regions((self.config or {}).get('info_regions') or [], info_visit_aware)
+
+    # --- high-information regions -------------------------------------------
+    def _pixel_world_grid(self):
+        """World (x, y) of every pixel, inverse of world_to_pixel (pixel_to_world, vectorised)."""
+        rows, cols = np.indices(self.wall_mask.shape, dtype=float)
+        wx = cols * self.resolution + self.origin[0]
+        wy = (self.img_height - rows) * self.resolution + self.origin[1]
+        return wx, wy
+
+    def _rasterize_info_region(self, region, wx, wy):
+        """Boolean pixel mask of one `info_regions` entry (shapes in world metres)."""
+        shape = region.get('shape', 'circle')
+        if shape == 'circle':
+            cx, cy = region['center']
+            return (wx - cx) ** 2 + (wy - cy) ** 2 <= float(region['radius']) ** 2
+        if shape == 'rect':
+            (x0, y0), (x1, y1) = region['min'], region['max']
+            return (wx >= x0) & (wx <= x1) & (wy >= y0) & (wy <= y1)
+        if shape == 'polygon':
+            path = MplPath(np.asarray(region['points'], dtype=float))
+            pts = np.column_stack([wx.ravel(), wy.ravel()])
+            return path.contains_points(pts).reshape(wx.shape)
+        raise ValueError(f"info region {region.get('name')!r}: unknown shape {shape!r}")
+
+    def _free_space_graph(self):
+        """8-connected graph over free pixels (raw wall mask, so doorways stay open),
+        edge weights in metres. Returns (csr_matrix, pixel -> node index array)."""
+        free = ~self.wall_mask
+        h, w = free.shape
+        node = np.full((h, w), -1, dtype=np.int64)
+        node[free] = np.arange(int(free.sum()))
+        src, dst, wt = [], [], []
+        # Each undirected edge once: pixel (r, c) -> (r + dr, c + dc).
+        for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
+            ca, cb = (slice(0, w - dc), slice(dc, w)) if dc >= 0 else (slice(-dc, w), slice(0, w + dc))
+            a = node[0:h - dr, ca]
+            b = node[dr:h, cb]
+            ok = (a >= 0) & (b >= 0)
+            src.append(a[ok]); dst.append(b[ok])
+            wt.append(np.full(int(ok.sum()), np.hypot(dr, dc) * self.resolution))
+        n = int(free.sum())
+        graph = csr_matrix((np.concatenate(wt), (np.concatenate(src), np.concatenate(dst))), shape=(n, n))
+        return graph, node
+
+    def _geodesic_field(self, seed_mask, graph=None, node=None):
+        """Walking distance [m] from every pixel to the nearest free pixel of seed_mask,
+        never crossing a wall pixel. Walls / unreachable pixels are inf."""
+        if graph is None:
+            graph, node = self._free_space_graph()
+        seeds = node[seed_mask & (node >= 0)]
+        field = np.full(node.shape, np.inf)
+        if seeds.size == 0:
+            return field
+        dist = dijkstra(graph, directed=False, indices=seeds, min_only=True)
+        field[node >= 0] = dist
+        return field
+
+    def _init_info_regions(self, regions, visit_aware=True):
+        """Set up info regions from `info_regions` entries (needs wall_mask,
+        resolution, origin, img_height)."""
+        self.info_visit_aware = visit_aware
+        self.info_regions = {}           # name -> {'mask', 'observe_radius', 'weight'}
+        self._info_fields = {}           # name -> geodesic distance field [m]
+        self.info_visited = {}           # name -> bool
+        self._info_combined_cache = {}   # frozenset(unvisited names) -> field
+        if not regions:
+            return
+        wx, wy = self._pixel_world_grid()
+        graph, node = self._free_space_graph()
+        for i, region in enumerate(regions):
+            name = region.get('name', f'info_{i}')
+            if name in self.info_regions:
+                raise ValueError(f"duplicate info region name {name!r}")
+            mask = self._rasterize_info_region(region, wx, wy) & ~self.wall_mask
+            room_label = getattr(self, '_room_label', None)
+            if room_label is not None and (room_label >= 0).any():
+                mask &= room_label >= 0          # drop pixels outside the building
+            if not mask.any():
+                raise ValueError(f"info region {name!r} covers no free pixel")
+            self.info_regions[name] = {
+                'mask': mask,
+                # margin [m] beyond the region edge within which it counts as observed
+                'observe_radius': float(region.get('observe_radius', 0.0)),
+                'weight': float(region.get('weight', 1.0)),  # reserved, unused for now
+            }
+            self._info_fields[name] = self._geodesic_field(mask, graph, node)
+            self.info_visited[name] = False
+
+    def unvisited_info_field(self):
+        """Pixel-wise min over the unvisited regions of max(0, D_r - observe_radius_r),
+        or None when every region is visited (or none exist). Cached per unvisited set.
+
+        The cap makes the field flat (0) once a region is within its observe_radius:
+        getting near enough to observe it is all that counts, driving into it is not
+        rewarded."""
+        key = frozenset(n for n, v in self.info_visited.items() if not v)
+        if not key:
+            return None
+        field = self._info_combined_cache.get(key)
+        if field is None:
+            field = np.minimum.reduce([
+                np.maximum(self._info_fields[n] - self.info_regions[n]['observe_radius'], 0.0)
+                for n in sorted(key)])
+            self._info_combined_cache[key] = field
+        return field
+
+    def mark_info_regions_visited(self, voxels, beliefs=None, min_belief=0.5):
+        """Mark a region visited once the voxels within its observe_radius hold at
+        least min_belief of the total belief (same rule as mark_voxels_visited)."""
+        if not self.info_regions or not self.info_visit_aware:
+            return
+        if beliefs is None:
+            beliefs = np.ones(len(voxels), dtype=float)
+            min_belief = 0.0
+        beliefs = np.asarray(beliefs, dtype=float)
+        total = float(np.sum(beliefs))
+        if total <= 0:
+            return
+        h, w = self.wall_mask.shape
+        pixels = []
+        for voxel in voxels:
+            mid = voxel.midpoint()
+            pixels.append(self.world_to_pixel((float(mid[0]), float(mid[1]))))
+        for name, region in self.info_regions.items():
+            if self.info_visited[name]:
+                continue
+            field = self._info_fields[name]
+            mass = sum(b for (px, py), b in zip(pixels, beliefs)
+                       if 0 <= px < h and 0 <= py < w and field[px, py] <= region['observe_radius'])
+            if mass / total >= min_belief and mass > 0:
+                self.info_visited[name] = True
 
     @staticmethod
     def _load_map_config(yaml_path):
@@ -272,6 +420,8 @@ class ChooseMovement:
         """Reset the visited flag for every node in the room graph."""
         for node in self.room_graph.nodes:
             self.room_graph.nodes[node]['visited'] = False
+        for name in getattr(self, 'info_visited', {}):
+            self.info_visited[name] = False
 
     def mark_node_visited(self, room_name):
         """Mark a room node as visited."""
@@ -581,6 +731,46 @@ class ChooseMovement:
         ).tolist()
         return kept_voxels, kept_beliefs, normalized_beliefs, n_env_rejected, n_mask_rejected
 
+    def _aggregate_info_distance(self, xy, d, b, components):
+        """Reduce per-voxel info distances to one number for a move.
+
+        'mean': belief-weighted mean over all voxels. Under a symmetric map this
+            averages the distances to every symmetric copy of the hotspot and pulls
+            the robot to the symmetry centre.
+        'min' (default): belief-weighted mean within each hypothesis cluster (the
+            connected components used for the entropy), then the minimum over the
+            clusters holding at least info_min_cluster_mass of the belief. The robot
+            goes to check where one hypothesis puts the hotspot, which either confirms
+            that hypothesis or rules it out.
+
+        sdsl returns only each cluster's bounding box, so a voxel belongs to the
+        smallest box containing its (x, y) midpoint; clusters stacked at the same
+        (x, y) get the same distance anyway.
+        """
+        total = float(b.sum())
+        if total <= 0:
+            return None
+        if getattr(self, 'info_aggregate', 'min') == 'mean' or not components:
+            return float((b * d).sum() / total)
+        boxes = np.array([(c.bottom_left[0], c.bottom_left[1], c.top_right[0], c.top_right[1])
+                          for c in components], dtype=float)
+        eps = 1e-9
+        inside = ((xy[:, None, 0] >= boxes[None, :, 0] - eps) & (xy[:, None, 0] <= boxes[None, :, 2] + eps) &
+                  (xy[:, None, 1] >= boxes[None, :, 1] - eps) & (xy[:, None, 1] <= boxes[None, :, 3] + eps))
+        area = (boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])
+        label = np.where(inside, area[None, :], np.inf).argmin(axis=1)
+        label[~inside.any(axis=1)] = -1
+        min_mass = getattr(self, 'info_min_cluster_mass', 0.1) * total
+        best = None
+        for k in np.unique(label[label >= 0]):
+            sel = label == k
+            mass = float(b[sel].sum())
+            if mass >= min_mass:
+                dk = float((b[sel] * d[sel]).sum() / mass)
+                best = dk if best is None else min(best, dk)
+        # no cluster large enough (belief shattered into many small pieces): plain mean
+        return best if best is not None else float((b * d).sum() / total)
+
     def simulate_movements(self, angles, dists, voxels, beliefs, max_step=0.3, alpha=1.0, forward_safety_margin=0.2, compute_metrics=True,
                            survival_weighted=True):
         """Simulate moving voxels along each ray direction and evaluate collisions.
@@ -608,6 +798,12 @@ class ChooseMovement:
 
         room_graph = self.room_graph
         self.mark_voxels_visited(voxels, beliefs, self.visited_belief_threshold)
+        # Info regions: visited flags are fixed for the rest of this call, so the
+        # combined distance field is too (None = no map / all regions observed).
+        info_field = None
+        if compute_metrics and getattr(self, 'info_regions', None):
+            self.mark_info_regions_visited(voxels, beliefs, getattr(self, 'info_visited_threshold', 0.5))
+            info_field = self.unvisited_info_field()
         entropy_now = None
         if compute_metrics and survival_weighted and total_belief > 0.0:
             comps_now, sums_now = sdsl.connectedComponentsWithBeliefs(voxels, True, (beliefs / total_belief).tolist())
@@ -655,6 +851,7 @@ class ChooseMovement:
             entropy = None
             entropy_pruned = None
             avg_neighbor_room_distance = None
+            avg_info_distance = None
             # avg_wall_distance = None
             cleaned_voxels = []
             if kept_voxels and compute_metrics:
@@ -666,9 +863,18 @@ class ChooseMovement:
                 weighted_distance = 0.0
                 valid_weight = 0.0
                 weighted_wall_distance = 0.0
+                info_xy, info_d, info_b = [], [], []
                 for voxel, belief in zip(kept_voxels, normalized_beliefs):
                     moved_mid = self._voxel_midpoint(voxel)
                     pixel_point = self.world_to_pixel((float(moved_mid[0]), float(moved_mid[1])))
+                    if info_field is not None:
+                        px, py = pixel_point
+                        if 0 <= px < info_field.shape[0] and 0 <= py < info_field.shape[1]:
+                            d_info = info_field[px, py]
+                            if np.isfinite(d_info):  # walls / unreachable are skipped
+                                info_xy.append((float(moved_mid[0]), float(moved_mid[1])))
+                                info_d.append(float(d_info))
+                                info_b.append(float(belief))
                     current_room = self.get_room_at_point(pixel_point)
                     if current_room is None:
                         continue
@@ -694,6 +900,9 @@ class ChooseMovement:
                 if valid_weight > 0:
                     avg_neighbor_room_distance = float(weighted_distance / valid_weight)
                     # avg_wall_distance = float(weighted_wall_distance / valid_weight)
+                if info_b:
+                    avg_info_distance = self._aggregate_info_distance(
+                        np.asarray(info_xy), np.asarray(info_d), np.asarray(info_b), components_3d)
 
             results.append({
                 'angle': float(angle),
@@ -712,6 +921,7 @@ class ChooseMovement:
                 'entropy': entropy,
                 'entropy_pruned': entropy_pruned,
                 'avg_neighbor_room_distance': avg_neighbor_room_distance,
+                'avg_info_distance': avg_info_distance,
                 # 'avg_wall_distance': avg_wall_distance,
             })
 
@@ -755,14 +965,17 @@ class ChooseMovement:
         return sim_results
 
     def select_best_simulation(self, sim_results, entropy_eps=0.05, use_path_cost=False, room_eps=0.0,
-                               use_novelty=True):
+                               use_novelty=True, info_eps=None, use_room=True):
         """Lexicographic choice with tie windows:
         1. moves within entropy_eps of the lowest entropy;
-        2. of those, moves within room_eps of the lowest avg_neighbor_room_distance;
-        3. of those, (if use_novelty) highest novelty (distance to the visited path,
+        2. (if info_eps is not None) of those, moves within info_eps of the lowest
+           avg_info_distance (distance to the nearest unobserved info region);
+        3. of those, moves within room_eps of the lowest avg_neighbor_room_distance;
+        4. of those, (if use_novelty) highest novelty (distance to the visited path,
            see annotate_novelty; moves without it count as 0), then lowest room
            distance, then (if use_path_cost) lowest path cost.
-        Moves without a room distance (e.g. no unvisited room left) count as inf.
+        Moves without a room / info distance (e.g. nothing unvisited left) count as
+        inf. use_room=False treats every room distance as inf (ablation: info only).
 
         Returns (best_idx, best_sim), or (None, None) if no candidate is valid.
         """
@@ -775,7 +988,11 @@ class ChooseMovement:
             return None, None
 
         def room(item):
-            d = item[1].get('avg_neighbor_room_distance')
+            d = item[1].get('avg_neighbor_room_distance') if use_room else None
+            return float('inf') if d is None else d
+
+        def info(item):
+            d = item[1].get('avg_info_distance')
             return float('inf') if d is None else d
 
         def key(item):
@@ -785,17 +1002,24 @@ class ChooseMovement:
             return (-novelty, room(item), cost)
 
         def choose(cands):
-            """Entropy window -> room window -> key; also returns the deciding metric."""
+            """Entropy window -> info window -> room window -> key; also returns the deciding metric."""
             e_min = min(sim['entropy'] for _, sim in cands)
             ties = [t for t in cands if t[1]['entropy'] <= e_min + entropy_eps]
-            r_min = min(room(t) for t in ties)
+            info_ties = ties
+            if info_eps is not None:
+                i_min = min(info(t) for t in ties)
+                # i_min == inf (no map / all observed) puts every move in the window
+                info_ties = [t for t in ties if info(t) <= i_min + info_eps]
+            r_min = min(room(t) for t in info_ties)
             # r_min == inf (no room distances) puts every move in the window
-            room_ties = [t for t in ties if room(t) <= r_min + room_eps]
+            room_ties = [t for t in info_ties if room(t) <= r_min + room_eps]
             best = min(room_ties, key=key)
             if len(cands) == 1:
                 reason = 'only_candidate'
             elif len(ties) == 1:
                 reason = 'entropy'
+            elif len(info_ties) == 1:
+                reason = 'info_distance'
             else:
                 keys = sorted(key(t) for t in room_ties)
                 if len(keys) > 1 and keys[0] == keys[1]:
@@ -806,13 +1030,14 @@ class ChooseMovement:
                     reason = 'path_cost'
                 else:
                     reason = 'room_distance'
-            return best, reason, len(ties), len(room_ties)
+            return best, reason, len(ties), len(info_ties), len(room_ties)
 
-        best, reason, n_ent, n_room = choose(valid)
+        best, reason, n_ent, n_info, n_room = choose(valid)
         self.last_selection = {
             'reason': reason,
             'n_candidates': len(valid),
             'n_entropy_window': n_ent,
+            'n_info_window': n_info,
             'n_room_window': n_room,
         }
         return best
