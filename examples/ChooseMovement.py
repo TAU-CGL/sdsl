@@ -485,6 +485,10 @@ class ChooseMovement:
             for neighbor in sorted(graph.neighbors(room)):
                 if neighbor in processed:
                     continue
+                # Triangle parent-room-neighbor: neighbor was already scored directly
+                # from parent, and the lookup only holds pairs at graph distance 2.
+                if parent is not None and graph.has_edge(parent, neighbor):
+                    continue
 
                 if parent is None:
                     _, dist_m = self.point_to_room_edge_distance(current_point, neighbor)
