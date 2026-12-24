@@ -172,7 +172,9 @@ namespace sdsl {
         /// @param output Output reference (De-facto return).
         void split(const Configuration<D, FT>& mid, std::vector<Voxel<D, FT>>& output) const {
             constexpr size_t numSubvoxels = 1 << D; // 2^D
-            output.reserve(output.size() + numSubvoxels);
+            // No output.reserve(size + numSubvoxels) here: an exact-size reserve defeats
+            // the vector's geometric growth, so a loop of split() calls reallocates and
+            // copies the whole output every time (quadratic in the number of voxels).
             split_impl(mid, output, std::make_index_sequence<numSubvoxels>{});
         }
         
