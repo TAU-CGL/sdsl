@@ -20,6 +20,7 @@ The library is based on research presented at ICRA'23, WAFR'24 and ICRA'25.
    tutorials/getting_started
    tutorials/configuration_space
    tutorials/environments
+   tutorials/map_preprocessing
    tutorials/predicates
    tutorials/localization
    tutorials/python_bindings

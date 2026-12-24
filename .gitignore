@@ -223,3 +223,7 @@ cache/
 results/
 validation/*.txt
 grid_summary.txt
+
+# Full HouseExpo dataset (too large for git)
+resources/maps/2d/houseexpo_all_maps/
+resources/maps/2d/houseexpo_all_maps.zip
