@@ -1,4 +1,6 @@
 from collections import deque
+import heapq
+import itertools
 
 from PIL import Image
 import numpy as np
@@ -17,11 +19,26 @@ from sdsl.loaders.load_pgm_map import load_pgm_map
 class ChooseMovement:
     """Encapsulate room-edge and graph reasoning with optional voxel motion simulation."""
 
+    ROOM_VISIT_MODES = ('flag', 'soft', 'soft_relative')
+
     # Defaults = validation candidate A (validation/run_validation.sh, analyze_validation.py).
     def __init__(self, env=None, yaml_path=None, image_path=None, min_clearance=0.0, visited_belief_threshold=0.05,
                  info_visit_aware=True, info_visited_threshold=0.5, info_aggregate='min',
-                 info_min_cluster_mass=0.1):
+                 info_min_cluster_mass=0.1, room_visit_mode='flag'):
+        if room_visit_mode not in self.ROOM_VISIT_MODES:
+            raise ValueError(f"room_visit_mode must be one of {self.ROOM_VISIT_MODES}, got {room_visit_mode!r}")
         self.env = env
+        # How the room-distance term treats visited rooms:
+        # 'flag': a room is visited for good once it holds visited_belief_threshold of
+        #         the belief; the term is the distance to the nearest unvisited room.
+        # 'soft': each room keeps the highest belief share it ever held (visit_prob);
+        #         the term is the expected distance to the nearest unvisited room,
+        #         see expected_distance_to_unvisited.
+        # 'soft_relative': as 'soft', but with the share divided by the largest room
+        #         share at that step (visit_prob_rel), so that k look-alike rooms
+        #         sharing the belief each count as visited, not as 1/k visited.
+        self.room_visit_mode = room_visit_mode
+        self._room_dist_all_cache = {}   # pixel -> [(metres, room)], map-static
         # Info regions are small, so the rooms' 5% rule would mark them seen as soon as
         # a spread-out first belief grazes them; require most of the belief instead.
         self.info_visited_threshold = info_visited_threshold
@@ -379,7 +396,7 @@ class ChooseMovement:
         """Create a graph from room configuration and initialize visit flags."""
         graph = nx.Graph()
         for room in self.config['rooms']:
-            graph.add_node(room['name'], rgb=room['rgb'], visited=False)
+            graph.add_node(room['name'], rgb=room['rgb'], visited=False, visit_prob=0.0, visit_prob_rel=0.0)
         for edge in self.config.get('graph_edges', []):
             graph.add_edge(edge[0], edge[1])
         return graph
@@ -417,9 +434,11 @@ class ChooseMovement:
         return self.room_distance_lookup.get(pair_key)
 
     def reset_visited_flags(self):
-        """Reset the visited flag for every node in the room graph."""
+        """Reset the visited flag and visit probability of every node in the room graph."""
         for node in self.room_graph.nodes:
             self.room_graph.nodes[node]['visited'] = False
+            self.room_graph.nodes[node]['visit_prob'] = 0.0
+            self.room_graph.nodes[node]['visit_prob_rel'] = 0.0
         for name in getattr(self, 'info_visited', {}):
             self.info_visited[name] = False
 
@@ -529,6 +548,77 @@ class ChooseMovement:
             return None
         return min(neighbor_distances)
 
+    def _room_distances_from(self, current_point, graph):
+        """Distance [m] from a pixel to every reachable room, as a list of
+        (metres, room) sorted by distance; the pixel's own room is at 0.
+
+        Same distance model as _compute_neighbor_distances (edge distance for the
+        first hop, then the precomputed room-to-room distances, triangles skipped),
+        but every room is expanded whatever its visit state, in order of distance.
+        The result depends only on the map, so it is cached per pixel for good.
+        """
+        key = (int(current_point[0]), int(current_point[1]))
+        cache = self.__dict__.setdefault('_room_dist_all_cache', {})
+        if key in cache:
+            return cache[key]
+
+        current_room = self.get_room_at_point(current_point)
+        if current_room is None or current_room not in graph:
+            cache[key] = []
+            return cache[key]
+
+        settled = {}
+        tie = itertools.count()
+        heap = [(0.0, next(tie), current_room, None)]
+        while heap:
+            total, _, room, parent = heapq.heappop(heap)
+            if room in settled:
+                continue
+            settled[room] = total
+            for neighbor in sorted(graph.neighbors(room)):
+                if neighbor in settled:
+                    continue
+                if parent is not None and graph.has_edge(parent, neighbor):
+                    continue
+                if parent is None:
+                    _, dist_m = self.point_to_room_edge_distance(current_point, neighbor)
+                else:
+                    pair = self.get_precomputed_room_distance(parent, neighbor)
+                    dist_m = pair[1] if pair is not None else None
+                if dist_m is None:
+                    continue
+                heapq.heappush(heap, (total + float(dist_m), next(tie), neighbor, room))
+
+        cache[key] = sorted((d, r) for r, d in settled.items())
+        return cache[key]
+
+    def expected_distance_to_unvisited(self, current_point, graph):
+        """Expected distance [m] to the nearest unvisited room, each room r being
+        unvisited with probability 1 - p_r, independently. p_r is visit_prob, or
+        visit_prob_rel with room_visit_mode='soft_relative' (then a plausibility
+        score, not a probability: the most likely room of a step always gets 1).
+
+        With the rooms sorted by distance d_1 <= d_2 <= ...:
+            E = sum_k d_k (1 - p_k) prod_{j<k} p_j  /  (1 - prod_j p_j)
+        i.e. conditioned on some room being unvisited. With every p in {0, 1} this
+        is the distance to the nearest room with p = 0. Returns None if no room is
+        reachable or every room is visited for certain.
+        """
+        prob_key = ('visit_prob_rel' if getattr(self, 'room_visit_mode', 'flag') == 'soft_relative'
+                    else 'visit_prob')
+        expected = 0.0
+        all_closer_visited = 1.0
+        for dist_m, room in self._room_distances_from(current_point, graph):
+            p = graph.nodes[room].get(prob_key, 0.0)
+            expected += dist_m * (1.0 - p) * all_closer_visited
+            all_closer_visited *= p
+            if all_closer_visited <= 0.0:
+                break
+        some_unvisited = 1.0 - all_closer_visited
+        if some_unvisited < 1e-9:
+            return None
+        return expected / some_unvisited
+
     @staticmethod
     def visualize_graph(graph, config, output_path='room_graph.png'):
         """Visualize the room connectivity graph."""
@@ -584,7 +674,11 @@ class ChooseMovement:
     
     def mark_voxels_visited(self, voxels, beliefs=None, min_room_belief=0.05):
         """Mark rooms as visited if the voxels inside them hold at least min_room_belief
-        of the total belief. Without beliefs, every room containing a voxel is marked."""
+        of the total belief. Without beliefs, every room containing a voxel is marked.
+
+        Also keeps two running maxima per room: visit_prob, its belief share
+        (room_visit_mode='soft'), and visit_prob_rel, its share divided by the
+        largest room share of the same step (room_visit_mode='soft_relative')."""
         if beliefs is None:
             beliefs = np.ones(len(voxels), dtype=float)
             min_room_belief = 0.0
@@ -601,7 +695,13 @@ class ChooseMovement:
             if room_name is not None:
                 room_belief[room_name] = room_belief.get(room_name, 0.0) + belief / total
 
+        top_mass = max(room_belief.values(), default=0.0)
         for room_name, mass in room_belief.items():
+            if room_name in self.room_graph:
+                node = self.room_graph.nodes[room_name]
+                node['visit_prob'] = max(node.get('visit_prob', 0.0), min(float(mass), 1.0))
+                if top_mass > 0.0:
+                    node['visit_prob_rel'] = max(node.get('visit_prob_rel', 0.0), float(mass / top_mass))
             if mass >= min_room_belief:
                 self.mark_node_visited(room_name)
     
@@ -812,10 +912,11 @@ class ChooseMovement:
         if compute_metrics and survival_weighted and total_belief > 0.0:
             comps_now, sums_now = sdsl.connectedComponentsWithBeliefs(voxels, True, (beliefs / total_belief).tolist())
             entropy_now = float(sdsl.entropy_SE2(comps_now, list(sums_now)))
-        # Per-call caches. Visited flags do not change for the rest of this call,
+        # Per-call caches. Visited flags / visit probabilities do not change for the rest of this call,
         # so the neighbour-room distance depends only on the pixel.
         unpacked = self._unpack_voxels(voxels)
         room_dist_cache = {}
+        soft_rooms = getattr(self, 'room_visit_mode', 'flag') != 'flag'
         # Early exit for moves that certainly violate the chance constraint. The
         # 1e-9 relative margin keeps this strictly conservative: borderline moves
         # still go through the exact test below, so the accepted set is unchanged.
@@ -886,7 +987,10 @@ class ChooseMovement:
                     if pixel_point in room_dist_cache:
                         min_dist = room_dist_cache[pixel_point]
                     else:
-                        min_dist = self.min_distance_to_neighbor_rooms(pixel_point, room_graph)
+                        if soft_rooms:
+                            min_dist = self.expected_distance_to_unvisited(pixel_point, room_graph)
+                        else:
+                            min_dist = self.min_distance_to_neighbor_rooms(pixel_point, room_graph)
                         room_dist_cache[pixel_point] = min_dist
                     if min_dist is None:
                         continue

@@ -109,7 +109,7 @@ def sample_free_point(pgm, env, min_clearance=0.3, max_tries=200):
     return None
 
 
-def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshold=0.55, seed=None, visualize=False, random_move=False, min_clearance=0.0, alpha=1.0, forward_safety_margin=0.2, entropy_eps=0.05, novelty_cfg=None, only_repeats=None, final_pause=0.5, step_pause=0.001, survival_weighted=True, start_poses=None, info_eps=None, use_room=True, info_visit_aware=True, info_visited_threshold=0.5, info_aggregate='min'):
+def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshold=0.55, seed=None, visualize=False, random_move=False, min_clearance=0.0, alpha=1.0, forward_safety_margin=0.2, entropy_eps=0.05, novelty_cfg=None, only_repeats=None, final_pause=0.5, step_pause=0.001, survival_weighted=True, start_poses=None, info_eps=None, use_room=True, info_visit_aware=True, info_visited_threshold=0.5, info_aggregate='min', room_visit_mode='flag'):
     """start_poses: optional list of (x, y, theta) starts, one per repeat, used instead
     of drawing them (the seed still seeds the sensor noise).
 
@@ -136,7 +136,8 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
     mover = module.ChooseMovement(env, yaml_path=map_yaml, image_path=image_path, min_clearance=min_clearance,
                                     info_visit_aware=info_visit_aware,
                                     info_visited_threshold=info_visited_threshold,
-                                    info_aggregate=info_aggregate)
+                                    info_aggregate=info_aggregate,
+                                    room_visit_mode=room_visit_mode)
 
     results = []
     xmin = pgm.origin_x
@@ -405,6 +406,7 @@ def parse_args():
     p.add_argument("--room-eps", type=float, default=None, help="Room-distance tie window in metres, ties broken by novelty (requires --novelty; default: NoveltyConfig.room_eps)")
     p.add_argument("--info-eps", type=float, default=None, help="Tie window [m] on the distance to the nearest unobserved info region (map YAML info_regions), between the entropy and room windows (default: off)")
     p.add_argument("--no-room", action="store_true", help="Ablation: ignore the room-distance term in move selection")
+    p.add_argument("--room-visit-mode", choices=["flag", "soft", "soft_relative"], default="flag", help="Room-distance term. flag (default): distance to the nearest room not yet marked visited (5%% of the belief). soft: expected distance to the nearest unvisited room, each room weighted by the highest belief share it ever held. soft_relative: as soft, with the share taken relative to the most likely room of the same step")
     p.add_argument("--info-visited-threshold", type=float, default=0.5, help="Belief share within an info region's observe_radius that marks it observed (default: 0.5)")
     p.add_argument("--info-aggregate", choices=["min", "mean"], default="min", help="Info distance per move: min over hypothesis clusters (default) or belief-weighted mean over all voxels")
     p.add_argument("--no-info-visited", action="store_true", help="Ablation: never mark info regions as observed (static attraction)")
@@ -602,6 +604,7 @@ def run_grid_search(module, args):
                     info_visit_aware=not args.no_info_visited,
                     info_visited_threshold=args.info_visited_threshold,
                     info_aggregate=args.info_aggregate,
+                    room_visit_mode=args.room_visit_mode,
                 )
             task_idx += 1
             counts   = {o: sum(1 for r in res if r['outcome'] == o) for o in OUTCOMES}
@@ -687,7 +690,7 @@ def main():
         img = images[i] if i < len(images) else None
         print(f"Running map: {map_yaml} repeats={args.repeats}")
         # run experiments with best-movement selection
-        res_best = run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=args.visualize, random_move=False, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps, novelty_cfg=novelty_cfg, only_repeats=args.only_repeats, final_pause=args.final_pause, step_pause=args.step_pause, survival_weighted=not args.no_survival_weighting, info_eps=args.info_eps, use_room=not args.no_room, info_visit_aware=not args.no_info_visited, info_visited_threshold=args.info_visited_threshold, info_aggregate=args.info_aggregate)
+        res_best = run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=args.visualize, random_move=False, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps, novelty_cfg=novelty_cfg, only_repeats=args.only_repeats, final_pause=args.final_pause, step_pause=args.step_pause, survival_weighted=not args.no_survival_weighting, info_eps=args.info_eps, use_room=not args.no_room, info_visit_aware=not args.no_info_visited, info_visited_threshold=args.info_visited_threshold, info_aggregate=args.info_aggregate, room_visit_mode=args.room_visit_mode)
         # run experiments with random-movement selection
         res_rand = [] if args.no_random else run_on_map(module, map_yaml, img, repeats=args.repeats, max_steps=args.max_steps, threshold=args.threshold, seed=args.seed, visualize=False, random_move=True, min_clearance=args.min_clearance, alpha=args.alpha, forward_safety_margin=args.forward_safety_margin, entropy_eps=args.entropy_eps, only_repeats=args.only_repeats)
 
