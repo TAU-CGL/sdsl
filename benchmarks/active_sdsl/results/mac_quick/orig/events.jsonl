@@ -1,0 +1,100 @@
+{"t": 1794399281.451342, "host": "mac", "kind": "start", "tasks": [["env_query", 15.0], ["py_overhead", 10.0], ["split_alwaystrue", 3.0], ["localize_depth", 120.0], ["threads", 60.0], ["belief_scaling", 90.0], ["choose_movement", 120.0], ["profile", 120.0], ["episodes_deployed", 500.0], ["episodes_fixed", 400.0], ["pyspy", 120.0]]}
+{"t": 1794399281.451497, "host": "mac", "kind": "thermal", "load1": 2.9306640625}
+{"t": 1794399281.5137842, "host": "mac", "kind": "log", "msg": "host: Apple M1 Pro | macOS-27.0.1-arm64-arm-64bit | py 3.12.14 | 64-bit | sdsl 1.1.0 @ 328423d"}
+{"t": 1794399281.513939, "host": "mac", "kind": "log", "msg": "\u25b6 task 1/11: env_query (est 15s)"}
+{"t": 1794399281.513988, "host": "mac", "kind": "begin", "task": "env_query"}
+{"t": 1794399281.514094, "host": "mac", "kind": "thermal", "load1": 2.9306640625}
+{"t": 1794399283.5610409, "host": "mac", "kind": "prelim", "key": "env_query:symmetry_2", "text": "measure_distance 0.21\u00b5s, contains 0.03\u00b5s, collision 0.4\u00b5s"}
+{"t": 1794399283.566282, "host": "mac", "kind": "log", "msg": "\u25a0 env_query: done in 2s "}
+{"t": 1794399283.5663512, "host": "mac", "kind": "end", "task": "env_query", "seconds": 2.052351951599121, "status": "done", "summary": ""}
+{"t": 1794399283.566432, "host": "mac", "kind": "thermal", "load1": 2.9306640625}
+{"t": 1794399283.578911, "host": "mac", "kind": "log", "msg": "\u25b6 task 2/11: py_overhead (est 1s)"}
+{"t": 1794399283.5790179, "host": "mac", "kind": "begin", "task": "py_overhead"}
+{"t": 1794399283.579086, "host": "mac", "kind": "thermal", "load1": 2.9306640625}
+{"t": 1794399285.672532, "host": "mac", "kind": "prelim", "key": "py_overhead", "text": "sdsl.R3(x,y,z) 139ns, Voxel_R3(bl,tr) 381ns, voxel.midpoint() 91ns, voxel.bottom_left[0] 143ns"}
+{"t": 1794399286.706202, "host": "mac", "kind": "log", "msg": "\u25a0 py_overhead: done in 3s "}
+{"t": 1794399286.706281, "host": "mac", "kind": "end", "task": "py_overhead", "seconds": 3.1272499561309814, "status": "done", "summary": ""}
+{"t": 1794399286.706514, "host": "mac", "kind": "thermal", "load1": 2.85595703125}
+{"t": 1794399286.720429, "host": "mac", "kind": "log", "msg": "\u25b6 task 3/11: split_alwaystrue (est 1s)"}
+{"t": 1794399286.720596, "host": "mac", "kind": "begin", "task": "split_alwaystrue"}
+{"t": 1794399286.7206578, "host": "mac", "kind": "thermal", "load1": 2.85595703125}
+{"t": 1794399286.970109, "host": "mac", "kind": "prelim", "key": "split_alwaystrue", "text": "d2:0.1ms d3:0.1ms d4:2.4ms d5:72.8ms"}
+{"t": 1794399286.9791381, "host": "mac", "kind": "log", "msg": "\u25a0 split_alwaystrue: done in 0s "}
+{"t": 1794399286.979362, "host": "mac", "kind": "end", "task": "split_alwaystrue", "seconds": 0.2586190700531006, "status": "done", "summary": ""}
+{"t": 1794399286.979459, "host": "mac", "kind": "thermal", "load1": 2.85595703125}
+{"t": 1794399286.996704, "host": "mac", "kind": "log", "msg": "\u25b6 task 4/11: localize_depth (est 23s)"}
+{"t": 1794399286.996851, "host": "mac", "kind": "begin", "task": "localize_depth"}
+{"t": 1794399286.996921, "host": "mac", "kind": "thermal", "load1": 2.85595703125}
+{"t": 1794399287.041205, "host": "mac", "kind": "prelim", "key": "localize_depth:symmetry_2", "text": "depth 10 not reached"}
+{"t": 1794399287.047572, "host": "mac", "kind": "log", "msg": "\u25a0 localize_depth: done in 0s "}
+{"t": 1794399287.0476449, "host": "mac", "kind": "end", "task": "localize_depth", "seconds": 0.05084800720214844, "status": "done", "summary": ""}
+{"t": 1794399287.047719, "host": "mac", "kind": "thermal", "load1": 2.85595703125}
+{"t": 1794399287.06421, "host": "mac", "kind": "log", "msg": "\u25b6 task 5/11: threads (est 2s)"}
+{"t": 1794399287.064356, "host": "mac", "kind": "begin", "task": "threads"}
+{"t": 1794399287.0644171, "host": "mac", "kind": "thermal", "load1": 2.85595703125}
+{"t": 1794399287.8017821, "host": "mac", "kind": "prelim", "key": "threads=1", "text": "sum 0.023s, speedup 1.00\u00d7"}
+{"t": 1794399288.464319, "host": "mac", "kind": "prelim", "key": "threads=2", "text": "sum 0.013s, speedup 1.76\u00d7"}
+{"t": 1794399289.144523, "host": "mac", "kind": "prelim", "key": "threads=4", "text": "sum 0.009s, speedup 2.64\u00d7"}
+{"t": 1794399289.8470762, "host": "mac", "kind": "prelim", "key": "threads=6", "text": "sum 0.007s, speedup 3.20\u00d7"}
+{"t": 1794399290.507912, "host": "mac", "kind": "prelim", "key": "threads=8", "text": "sum 0.007s, speedup 3.20\u00d7"}
+{"t": 1794399290.514121, "host": "mac", "kind": "log", "msg": "\u25a0 threads: done in 3s "}
+{"t": 1794399290.514194, "host": "mac", "kind": "end", "task": "threads", "seconds": 3.4498980045318604, "status": "done", "summary": ""}
+{"t": 1794399290.514292, "host": "mac", "kind": "thermal", "load1": 2.8671875}
+{"t": 1794399290.5282292, "host": "mac", "kind": "log", "msg": "\u25b6 task 6/11: belief_scaling (est 4s)"}
+{"t": 1794399290.528335, "host": "mac", "kind": "begin", "task": "belief_scaling"}
+{"t": 1794399290.5283961, "host": "mac", "kind": "thermal", "load1": 2.8671875}
+{"t": 1794399290.543872, "host": "mac", "kind": "log", "msg": "!! belief_scaling failed: KeyError('apt')\nTraceback (most recent call last):\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/run_all.py\", line 88, in main\n    res = fn(ctx)\n          ^^^^^^^\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/tasks.py\", line 282, in task_belief_scaling\n    pool = _big_voxel_set(max(ns))\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/tasks.py\", line 263, in _big_voxel_set\n    pgm, env, _, _ = C.load_env(m)\n                     ^^^^^^^^^^^^^\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/common.py\", line 261, in load_env\n    yaml_path, img_path = MAPS[map_name]\n                          ~~~~^^^^^^^^^^\nKeyError: 'apt'\n"}
+{"t": 1794399290.543954, "host": "mac", "kind": "log", "msg": "\u25a0 belief_scaling: failed in 0s "}
+{"t": 1794399290.5440042, "host": "mac", "kind": "end", "task": "belief_scaling", "seconds": 0.015746116638183594, "status": "failed", "summary": ""}
+{"t": 1794399290.544074, "host": "mac", "kind": "thermal", "load1": 2.8671875}
+{"t": 1794399290.558184, "host": "mac", "kind": "log", "msg": "\u25b6 task 7/11: choose_movement (est 4s)"}
+{"t": 1794399290.558291, "host": "mac", "kind": "begin", "task": "choose_movement"}
+{"t": 1794399290.5583549, "host": "mac", "kind": "thermal", "load1": 2.8671875}
+{"t": 1794399294.777545, "host": "mac", "kind": "prelim", "key": "choose_movement:symmetry_2", "text": "edge-dist 1.86ms/call, BFS min-dist 2.33ms/call, simulate n=25: 1.32s"}
+{"t": 1794399294.7843041, "host": "mac", "kind": "log", "msg": "\u25a0 choose_movement: done in 4s "}
+{"t": 1794399294.7843761, "host": "mac", "kind": "end", "task": "choose_movement", "seconds": 4.226089239120483, "status": "done", "summary": ""}
+{"t": 1794399294.7844539, "host": "mac", "kind": "thermal", "load1": 2.8671875}
+{"t": 1794399294.7989209, "host": "mac", "kind": "log", "msg": "\u25b6 task 8/11: profile (est 4s)"}
+{"t": 1794399294.7990358, "host": "mac", "kind": "begin", "task": "profile"}
+{"t": 1794399294.799104, "host": "mac", "kind": "thermal", "load1": 2.8671875}
+{"t": 1794399298.73696, "host": "mac", "kind": "prelim", "key": "profile:symmetry_2#0", "text": "2 steps, median step 1.95s, max 2.08s, converged=None"}
+{"t": 1794399298.747484, "host": "mac", "kind": "log", "msg": "\u25a0 profile: done in 4s "}
+{"t": 1794399298.747562, "host": "mac", "kind": "end", "task": "profile", "seconds": 3.948525905609131, "status": "done", "summary": ""}
+{"t": 1794399298.7476401, "host": "mac", "kind": "thermal", "load1": 2.87744140625}
+{"t": 1794399298.761736, "host": "mac", "kind": "log", "msg": "\u25b6 task 9/11: episodes_deployed (est 16s)"}
+{"t": 1794399298.7618518, "host": "mac", "kind": "begin", "task": "episodes_deployed"}
+{"t": 1794399298.761923, "host": "mac", "kind": "thermal", "load1": 2.87744140625}
+{"t": 1794399302.667834, "host": "mac", "kind": "prelim", "key": "deployed:symmetry_2#0", "text": "2 steps, median step 1.93s, max 2.07s, converged=None"}
+{"t": 1794399302.676715, "host": "mac", "kind": "log", "msg": "\u25a0 episodes_deployed: done in 4s "}
+{"t": 1794399302.6768231, "host": "mac", "kind": "end", "task": "episodes_deployed", "seconds": 3.914958953857422, "status": "done", "summary": ""}
+{"t": 1794399302.676908, "host": "mac", "kind": "thermal", "load1": 2.88720703125}
+{"t": 1794399302.690822, "host": "mac", "kind": "log", "msg": "\u25b6 task 10/11: episodes_fixed (est 8s)"}
+{"t": 1794399302.690929, "host": "mac", "kind": "begin", "task": "episodes_fixed"}
+{"t": 1794399302.690998, "host": "mac", "kind": "thermal", "load1": 2.88720703125}
+{"t": 1794399306.593301, "host": "mac", "kind": "prelim", "key": "fixed:symmetry_2#0", "text": "2 steps, median step 1.93s, max 2.06s, converged=None"}
+{"t": 1794399306.602166, "host": "mac", "kind": "log", "msg": "\u25a0 episodes_fixed: done in 4s "}
+{"t": 1794399306.6022458, "host": "mac", "kind": "end", "task": "episodes_fixed", "seconds": 3.911303997039795, "status": "done", "summary": ""}
+{"t": 1794399306.602331, "host": "mac", "kind": "thermal", "load1": 2.97607421875}
+{"t": 1794399306.61639, "host": "mac", "kind": "log", "msg": "\u25b6 task 11/11: pyspy (est 2s)"}
+{"t": 1794399306.616501, "host": "mac", "kind": "begin", "task": "pyspy"}
+{"t": 1794399306.61657, "host": "mac", "kind": "thermal", "load1": 2.97607421875}
+{"t": 1794399306.63612, "host": "mac", "kind": "log", "msg": "\u25a0 pyspy: done in 0s "}
+{"t": 1794399306.636197, "host": "mac", "kind": "end", "task": "pyspy", "seconds": 0.01970696449279785, "status": "done", "summary": ""}
+{"t": 1794399306.636302, "host": "mac", "kind": "thermal", "load1": 2.97607421875}
+{"t": 1794399306.650084, "host": "mac", "kind": "log", "msg": "ALL DONE in 25s"}
+{"t": 1794399306.650203, "host": "mac", "kind": "thermal", "load1": 2.97607421875}
+{"t": 1794399317.3800619, "host": "mac", "kind": "start", "tasks": [["belief_scaling", 90.0]]}
+{"t": 1794399317.380322, "host": "mac", "kind": "thermal", "load1": 2.97900390625}
+{"t": 1794399317.444288, "host": "mac", "kind": "log", "msg": "host: Apple M1 Pro | macOS-27.0.1-arm64-arm-64bit | py 3.12.14 | 64-bit | sdsl 1.1.0 @ 328423d"}
+{"t": 1794399317.444489, "host": "mac", "kind": "log", "msg": "\u25b6 task 1/1: belief_scaling (est 1m30s)"}
+{"t": 1794399317.444552, "host": "mac", "kind": "begin", "task": "belief_scaling"}
+{"t": 1794399317.444621, "host": "mac", "kind": "thermal", "load1": 2.97900390625}
+{"t": 1794399317.5280588, "host": "mac", "kind": "prelim", "key": "exponent:cleanup_SE2", "text": "t \u221d n^1.58; n=400: 0.4ms"}
+{"t": 1794399317.5282738, "host": "mac", "kind": "prelim", "key": "exponent:connectedComponents(use3rdDim)", "text": "t \u221d n^1.77; n=400: 0.3ms"}
+{"t": 1794399317.528376, "host": "mac", "kind": "prelim", "key": "exponent:connectedComponents(xy)", "text": "t \u221d n^1.76; n=400: 0.3ms"}
+{"t": 1794399317.5284631, "host": "mac", "kind": "prelim", "key": "exponent:fusion_2d(n x n)", "text": "t \u221d n^1.84; n=400: 1.5ms"}
+{"t": 1794399317.534537, "host": "mac", "kind": "log", "msg": "\u25a0 belief_scaling: done in 0s "}
+{"t": 1794399317.534606, "host": "mac", "kind": "end", "task": "belief_scaling", "seconds": 0.09007382392883301, "status": "done", "summary": ""}
+{"t": 1794399317.534671, "host": "mac", "kind": "thermal", "load1": 2.97900390625}
+{"t": 1794399317.547912, "host": "mac", "kind": "log", "msg": "ALL DONE in 0s"}
+{"t": 1794399317.548022, "host": "mac", "kind": "thermal", "load1": 2.97900390625}

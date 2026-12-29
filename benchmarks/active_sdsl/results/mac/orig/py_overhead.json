@@ -1,0 +1,21 @@
+{
+ "task": "py_overhead",
+ "seconds": 3.1219067573547363,
+ "thermal_end": {
+  "t": 1794399984.08756,
+  "load1": 4.294921875
+ },
+ "result": {
+  "sdsl.R3(x,y,z)": 142.1916257440433,
+  "Voxel_R3(bl,tr)": 373.2284157703443,
+  "voxel.midpoint()": 91.11347158905646,
+  "voxel.bottom_left[0]": 149.02751990652357,
+  "np.cos(scalar)": 122.94423513042541,
+  "math.cos(scalar)": 55.50609707883097,
+  "np.minimum(np.maximum(s,0),m)": 1440.2496615479217,
+  "min(max(s,0),m)": 245.380795216852,
+  "entropy_SE2 identical voxels n=100 (\u2248conversion) [ns/voxel]": 15.294445175989136,
+  "entropy_SE2 identical voxels n=1000 (\u2248conversion) [ns/voxel]": 13.786888034653249,
+  "entropy_SE2 identical voxels n=10000 (\u2248conversion) [ns/voxel]": 13.881430116768254
+ }
+}

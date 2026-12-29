@@ -1,0 +1,12 @@
+{"t": 1794757900.87462, "host": "mac_ros2_smoke2", "kind": "start", "tasks": [["episodes_fixed", 400.0]]}
+{"t": 1794757900.875103, "host": "mac_ros2_smoke2", "kind": "thermal", "load1": 46.78564453125}
+{"t": 1794757900.9846652, "host": "mac_ros2_smoke2", "kind": "log", "msg": "host: Apple M1 Pro | macOS-27.0.1-arm64-arm-64bit | py 3.12.14 | 64-bit | sdsl 1.1.0 @ be3bccc"}
+{"t": 1794757900.984846, "host": "mac_ros2_smoke2", "kind": "log", "msg": "\u25b6 task 1/1: episodes_fixed (est 6m40s)"}
+{"t": 1794757900.984915, "host": "mac_ros2_smoke2", "kind": "begin", "task": "episodes_fixed"}
+{"t": 1794757900.985, "host": "mac_ros2_smoke2", "kind": "thermal", "load1": 46.78564453125}
+{"t": 1794757908.042114, "host": "mac_ros2_smoke2", "kind": "prelim", "key": "fixed:symmetry_2#0", "text": "2 steps, median step 3.52s, max 3.91s, converged=None (max_steps)"}
+{"t": 1794757908.0534809, "host": "mac_ros2_smoke2", "kind": "log", "msg": "\u25a0 episodes_fixed: done in 7s "}
+{"t": 1794757908.0535848, "host": "mac_ros2_smoke2", "kind": "end", "task": "episodes_fixed", "seconds": 7.068613767623901, "status": "done", "summary": ""}
+{"t": 1794757908.053658, "host": "mac_ros2_smoke2", "kind": "thermal", "load1": 48.244140625}
+{"t": 1794757908.064252, "host": "mac_ros2_smoke2", "kind": "log", "msg": "ALL DONE in 7s"}
+{"t": 1794757908.0644412, "host": "mac_ros2_smoke2", "kind": "thermal", "load1": 48.244140625}

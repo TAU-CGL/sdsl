@@ -1,0 +1,15 @@
+{"t": 1794757917.195453, "host": "mac_ros2_smoke2_physical", "kind": "start", "tasks": [["episodes_fixed", 400.0]]}
+{"t": 1794757917.195919, "host": "mac_ros2_smoke2_physical", "kind": "thermal", "load1": 50.9541015625}
+{"t": 1794757917.296306, "host": "mac_ros2_smoke2_physical", "kind": "log", "msg": "host: Apple M1 Pro | macOS-27.0.1-arm64-arm-64bit | py 3.12.14 | 64-bit | sdsl 1.1.0 @ be3bccc"}
+{"t": 1794757917.2964811, "host": "mac_ros2_smoke2_physical", "kind": "log", "msg": "\u25b6 task 1/1: episodes_fixed (est 6m40s)"}
+{"t": 1794757917.296538, "host": "mac_ros2_smoke2_physical", "kind": "begin", "task": "episodes_fixed"}
+{"t": 1794757917.2966, "host": "mac_ros2_smoke2_physical", "kind": "thermal", "load1": 50.9541015625}
+{"t": 1794757917.343741, "host": "mac_ros2_smoke2_physical", "kind": "log", "msg": "skipping square/0: start clearance 0.192 m < 0.201 m"}
+{"t": 1794757917.454423, "host": "mac_ros2_smoke2_physical", "kind": "prelim", "key": "fixed:square#1", "text": "2 steps, median step 0.05s, max 0.06s, converged=None (max_steps)"}
+{"t": 1794757917.478293, "host": "mac_ros2_smoke2_physical", "kind": "prelim", "key": "fixed:square#2", "text": "1 steps, median step 0.02s, max 0.02s, converged=None (no_feasible_move)"}
+{"t": 1794757917.478545, "host": "mac_ros2_smoke2_physical", "kind": "log", "msg": "skipping square/3: start clearance 0.156 m < 0.201 m"}
+{"t": 1794757917.494776, "host": "mac_ros2_smoke2_physical", "kind": "log", "msg": "\u25a0 episodes_fixed: done in 0s "}
+{"t": 1794757917.494853, "host": "mac_ros2_smoke2_physical", "kind": "end", "task": "episodes_fixed", "seconds": 0.19829201698303223, "status": "done", "summary": ""}
+{"t": 1794757917.494922, "host": "mac_ros2_smoke2_physical", "kind": "thermal", "load1": 50.9541015625}
+{"t": 1794757917.5032132, "host": "mac_ros2_smoke2_physical", "kind": "log", "msg": "ALL DONE in 0s"}
+{"t": 1794757917.503316, "host": "mac_ros2_smoke2_physical", "kind": "thermal", "load1": 50.9541015625}

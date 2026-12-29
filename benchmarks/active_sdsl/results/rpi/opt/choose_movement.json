@@ -1,0 +1,421 @@
+{
+ "task": "choose_movement",
+ "seconds": 20.560520887374878,
+ "thermal_end": {
+  "t": 1794413874.5309448,
+  "load1": 0.8505859375,
+  "temp_c": 45.764,
+  "freq_mhz": 1500.0,
+  "throttled": "0x0"
+ },
+ "result": {
+  "square": {
+   "init_s": 0.3319868750113528,
+   "n_rooms": 14,
+   "image_px": [
+    256,
+    256
+   ],
+   "point_to_room_edge_distance_ms": 0.005475990038101868,
+   "get_room_at_point_us": 4.551129829126009,
+   "world_to_pixel_us": 3.7832336877108808,
+   "min_dist_unvisited_ms": 0.012949400122153846,
+   "min_dist_bfs_ms": 0.2635953537138252,
+   "simulate_vs_n": [
+    {
+     "n": 10,
+     "s": 0.002494890009984374,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.00018840499978978187,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.0013779419823549688,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.002459705006913282,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 25,
+     "s": 0.0033884150034282357,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.00039171600656118244,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.0020844300015596673,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.003361545008374378,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 50,
+     "s": 0.004207717007375322,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0007794520060997456,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.0023766869999235496,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.00418221800646279,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 100,
+     "s": 0.006744550992152654,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0015667919942643493,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.003841040001134388,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.006718921998981386,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 200,
+     "s": 0.011703758005751297,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0030444009898928925,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.006743366044247523,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.011677017988404259,
+       "calls": 1
+      }
+     }
+    }
+   ]
+  },
+  "symmetry_2": {
+   "init_s": 0.12509361600677948,
+   "n_rooms": 5,
+   "image_px": [
+    256,
+    256
+   ],
+   "point_to_room_edge_distance_ms": 0.005859100994913391,
+   "get_room_at_point_us": 4.543575751008148,
+   "world_to_pixel_us": 3.907060439619367,
+   "min_dist_unvisited_ms": 0.01348488089327097,
+   "min_dist_bfs_ms": 0.052534377528945984,
+   "simulate_vs_n": [
+    {
+     "n": 10,
+     "s": 0.03308265600935556,
+     "n_sims": 16,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.00022125600662548095,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.012939851978444494,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.003049944047234021,
+       "calls": 240
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.011387260077754036,
+       "calls": 120
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.032983657001750544,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 25,
+     "s": 0.07546586399257649,
+     "n_sims": 16,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0006046760099707171,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.030051830006414093,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.007165564922615886,
+       "calls": 456
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.02461688306357246,
+       "calls": 228
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.0753039769915631,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 50,
+     "s": 0.1238691890030168,
+     "n_sims": 16,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0010822440090123564,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.05399155704071745,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.010361201988416724,
+       "calls": 752
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.03859640505106654,
+       "calls": 456
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.12358876700454857,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 100,
+     "s": 0.06266426900401711,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.002285744994878769,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.05816116800997406,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.062301514990394935,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 200,
+     "s": 0.07416488300077617,
+     "n_sims": 0,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0035299870069138706,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.06796226899314206,
+       "calls": 16
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.07411434600362554,
+       "calls": 1
+      }
+     }
+    }
+   ]
+  },
+  "plus": {
+   "init_s": 0.16957922000437975,
+   "n_rooms": 9,
+   "image_px": [
+    256,
+    256
+   ],
+   "point_to_room_edge_distance_ms": 0.0058739573943342805,
+   "get_room_at_point_us": 4.592603223906632,
+   "world_to_pixel_us": 3.811118278043488,
+   "min_dist_unvisited_ms": 0.013625477597206906,
+   "min_dist_bfs_ms": 0.04702790678938524,
+   "simulate_vs_n": [
+    {
+     "n": 10,
+     "s": 0.03845180101052392,
+     "n_sims": 16,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0002087749890051782,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.009671822015661746,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.018485329987015575,
+       "calls": 184
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.022861365956487134,
+       "calls": 72
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.03841263499634806,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 25,
+     "s": 0.049367922998499125,
+     "n_sims": 16,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0004726229963125661,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.022737432969734073,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.004838681721594185,
+       "calls": 420
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.014468343011685647,
+       "calls": 156
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.04924286899040453,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 50,
+     "s": 0.08823916199617088,
+     "n_sims": 16,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0009202829969581217,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.04428593900229316,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.006280720263021067,
+       "calls": 543
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.021404680112027563,
+       "calls": 305
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.08803631301270798,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 100,
+     "s": 0.1396890179894399,
+     "n_sims": 9,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.0018590289982967079,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.08212698904389981,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.005669964841217734,
+       "calls": 480
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.030682274969876744,
+       "calls": 306
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.13936185599595774,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "n": 200,
+     "s": 0.1778496199985966,
+     "n_sims": 2,
+     "breakdown": {
+      "driver/mover.mark_voxels_visited": {
+       "s": 0.003687799006002024,
+       "calls": 1
+      },
+      "driver/mover._move_voxels_and_normalize_beliefs": {
+       "s": 0.10619194303581025,
+       "calls": 16
+      },
+      "driver/mover.point_to_room_edge_distance": {
+       "s": 0.03664551273686811,
+       "calls": 260
+      },
+      "driver/mover.min_distance_to_neighbor_rooms": {
+       "s": 0.05517832195619121,
+       "calls": 130
+      },
+      "driver/mover.simulate_movements": {
+       "s": 0.17750468000303954,
+       "calls": 1
+      }
+     }
+    }
+   ]
+  },
+  "apt": {
+   "init_s": 0.1177368509961525,
+   "n_rooms": 7,
+   "image_px": [
+    214,
+    206
+   ],
+   "point_to_room_edge_distance_ms": 0.005780452139033703,
+   "get_room_at_point_us": 4.425099877629518,
+   "world_to_pixel_us": 3.905745628770323,
+   "min_dist_unvisited_ms": 0.013548195580368017,
+   "min_dist_bfs_ms": 0.09858176754678317,
+   "simulate_vs_n": []
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "host": {
+  "hostname": "MacBookPro",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "cpu_count": 8,
+  "numpy": "2.5.3",
+  "pointer_bits": 64,
+  "omp_num_threads_env": null,
+  "matplotlib_stubbed": false,
+  "cpu_model": "Apple M1 Pro",
+  "mem_bytes": 17179869184,
+  "sdsl_file": "/Users/michaelbilevich/.pyenv/versions/3.12.14/lib/python3.12/site-packages/sdsl/__init__.py",
+  "sdsl_version": "1.1.0",
+  "git_head": "328423d",
+  "git_dirty": false
+ },
+ "params": {
+  "seed": 12345,
+  "n_rays": 16,
+  "kk": 0.7,
+  "err": 0.015,
+  "env_query_poses": 500,
+  "loc_poses_per_map": 4,
+  "loc_depths": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "thread_maps": [
+   "symmetry_2",
+   "apt"
+  ],
+  "thread_poses": 3,
+  "thread_depth": 10,
+  "belief_ns": [
+   100,
+   200,
+   400,
+   800,
+   1600,
+   3200,
+   6400
+  ],
+  "sim_ns": [
+   10,
+   25,
+   50,
+   100,
+   200
+  ],
+  "episodes": {
+   "deployed": {
+    "timeout": 1.0,
+    "repeats": 3,
+    "max_steps": 15
+   },
+   "fixed": {
+    "timeout": 0.0,
+    "repeats": 2,
+    "max_steps": 10
+   }
+  },
+  "profile_max_steps": 8,
+  "threshold": 0.55
+ },
+ "budgets": {
+  "call": 60,
+  "episode": 400,
+  "kernel": 20
+ }
+}

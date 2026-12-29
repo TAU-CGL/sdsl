@@ -1,0 +1,99 @@
+{"t": 1794403036.188447, "host": "mac_native", "kind": "start", "tasks": [["dump_inputs", 5.0], ["build", 60.0], ["run_Os", 30.0], ["run_O3", 30.0], ["run_O3native", 30.0], ["run_O3native_noerrno", 30.0], ["run_Os_t1", 40.0], ["run_O3native_t1", 40.0]]}
+{"t": 1794403036.188694, "host": "mac_native", "kind": "thermal", "load1": 3.072265625}
+{"t": 1794403036.203161, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 1/8: dump_inputs (est 5s)"}
+{"t": 1794403036.203277, "host": "mac_native", "kind": "begin", "task": "dump_inputs"}
+{"t": 1794403036.2033348, "host": "mac_native", "kind": "thermal", "load1": 3.072265625}
+{"t": 1794403036.343053, "host": "mac_native", "kind": "log", "msg": "\u25a0 dump_inputs: done in 0s "}
+{"t": 1794403036.343287, "host": "mac_native", "kind": "end", "task": "dump_inputs", "seconds": 0.1398017406463623, "status": "done", "summary": ""}
+{"t": 1794403036.3433652, "host": "mac_native", "kind": "thermal", "load1": 3.072265625}
+{"t": 1794403036.3566751, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 2/8: build (est 2s)"}
+{"t": 1794403036.3568058, "host": "mac_native", "kind": "begin", "task": "build"}
+{"t": 1794403036.35687, "host": "mac_native", "kind": "thermal", "load1": 3.072265625}
+{"t": 1794403047.2938309, "host": "mac_native", "kind": "log", "msg": "\u25a0 build: done in 11s 11s"}
+{"t": 1794403047.29394, "host": "mac_native", "kind": "thermal", "load1": 2.9873046875}
+{"t": 1794403047.306954, "host": "mac_native", "kind": "end", "task": "build", "seconds": 10.937114000320435, "status": "done", "summary": "11s"}
+{"t": 1794403047.307111, "host": "mac_native", "kind": "thermal", "load1": 2.9873046875}
+{"t": 1794403047.319371, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 3/8: run_Os (est 5s)"}
+{"t": 1794403047.3195, "host": "mac_native", "kind": "begin", "task": "run_Os"}
+{"t": 1794403047.319563, "host": "mac_native", "kind": "thermal", "load1": 2.9873046875}
+{"t": 1794403062.13855, "host": "mac_native", "kind": "thermal", "load1": 3.7041015625}
+{"t": 1794403765.1018188, "host": "mac_native", "kind": "start", "tasks": [["dump_inputs", 5.0], ["build", 60.0], ["run_Os", 30.0], ["run_O3", 30.0], ["run_O3native", 30.0], ["run_O3native_noerrno", 30.0], ["run_Os_t1", 40.0], ["run_O3native_t1", 40.0]]}
+{"t": 1794403765.102085, "host": "mac_native", "kind": "thermal", "load1": 4.9375}
+{"t": 1794403765.1152482, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 1/8: dump_inputs (est 5s)"}
+{"t": 1794403765.115381, "host": "mac_native", "kind": "begin", "task": "dump_inputs"}
+{"t": 1794403765.1154408, "host": "mac_native", "kind": "thermal", "load1": 4.9375}
+{"t": 1794403765.254584, "host": "mac_native", "kind": "log", "msg": "\u25a0 dump_inputs: done in 0s "}
+{"t": 1794403765.254818, "host": "mac_native", "kind": "end", "task": "dump_inputs", "seconds": 0.13924384117126465, "status": "done", "summary": ""}
+{"t": 1794403765.2549, "host": "mac_native", "kind": "thermal", "load1": 4.9375}
+{"t": 1794403765.268169, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 2/8: build (est 2s)"}
+{"t": 1794403765.268283, "host": "mac_native", "kind": "begin", "task": "build"}
+{"t": 1794403765.268351, "host": "mac_native", "kind": "thermal", "load1": 4.9375}
+{"t": 1794403775.8259149, "host": "mac_native", "kind": "log", "msg": "\u25a0 build: done in 11s 11s"}
+{"t": 1794403775.8260381, "host": "mac_native", "kind": "thermal", "load1": 4.5654296875}
+{"t": 1794403775.8386612, "host": "mac_native", "kind": "end", "task": "build", "seconds": 10.557699203491211, "status": "done", "summary": "11s"}
+{"t": 1794403775.8387892, "host": "mac_native", "kind": "thermal", "load1": 4.5654296875}
+{"t": 1794403775.850399, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 3/8: run_Os (est 5s)"}
+{"t": 1794403775.850517, "host": "mac_native", "kind": "begin", "task": "run_Os"}
+{"t": 1794403775.85059, "host": "mac_native", "kind": "thermal", "load1": 4.5654296875}
+{"t": 1794403790.500989, "host": "mac_native", "kind": "thermal", "load1": 4.2177734375}
+{"t": 1794403845.102357, "host": "mac_native", "kind": "start", "tasks": [["dump_inputs", 5.0], ["build", 60.0], ["run_Os", 30.0], ["run_O3", 30.0], ["run_O3native", 30.0], ["run_O3native_noerrno", 30.0], ["run_Os_t1", 40.0], ["run_O3native_t1", 40.0]]}
+{"t": 1794403845.1025002, "host": "mac_native", "kind": "thermal", "load1": 3.36181640625}
+{"t": 1794403845.1153421, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 1/8: dump_inputs (est 5s)"}
+{"t": 1794403845.1154869, "host": "mac_native", "kind": "begin", "task": "dump_inputs"}
+{"t": 1794403845.115551, "host": "mac_native", "kind": "thermal", "load1": 3.36181640625}
+{"t": 1794403845.251335, "host": "mac_native", "kind": "log", "msg": "\u25a0 dump_inputs: done in 0s "}
+{"t": 1794403845.251559, "host": "mac_native", "kind": "end", "task": "dump_inputs", "seconds": 0.13590192794799805, "status": "done", "summary": ""}
+{"t": 1794403845.251636, "host": "mac_native", "kind": "thermal", "load1": 3.36181640625}
+{"t": 1794403845.264982, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 2/8: build (est 2s)"}
+{"t": 1794403845.265105, "host": "mac_native", "kind": "begin", "task": "build"}
+{"t": 1794403845.265169, "host": "mac_native", "kind": "thermal", "load1": 3.36181640625}
+{"t": 1794403855.917624, "host": "mac_native", "kind": "log", "msg": "\u25a0 build: done in 11s 11s"}
+{"t": 1794403855.917747, "host": "mac_native", "kind": "thermal", "load1": 3.158203125}
+{"t": 1794403855.9334369, "host": "mac_native", "kind": "end", "task": "build", "seconds": 10.652582883834839, "status": "done", "summary": "11s"}
+{"t": 1794403855.933629, "host": "mac_native", "kind": "thermal", "load1": 3.158203125}
+{"t": 1794403855.947978, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 3/8: run_Os (est 5s)"}
+{"t": 1794403855.9481542, "host": "mac_native", "kind": "begin", "task": "run_Os"}
+{"t": 1794403855.948216, "host": "mac_native", "kind": "thermal", "load1": 3.158203125}
+{"t": 1794403870.657084, "host": "mac_native", "kind": "thermal", "load1": 3.171875}
+{"t": 1794403874.6226869, "host": "mac_native", "kind": "log", "msg": "\u25a0 run_Os: done in 19s localize sum orig 2.45s \u2192 fixed 0.25s (9.6\u00d7)"}
+{"t": 1794403874.622782, "host": "mac_native", "kind": "end", "task": "run_Os", "seconds": 18.674708366394043, "status": "done", "summary": "localize sum orig 2.45s \u2192 fixed 0.25s (9.6\u00d7)"}
+{"t": 1794403874.622845, "host": "mac_native", "kind": "thermal", "load1": 2.99755859375}
+{"t": 1794403874.6361759, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 4/8: run_O3 (est 9s)"}
+{"t": 1794403874.636323, "host": "mac_native", "kind": "begin", "task": "run_O3"}
+{"t": 1794403874.636384, "host": "mac_native", "kind": "thermal", "load1": 2.99755859375}
+{"t": 1794403888.060074, "host": "mac_native", "kind": "thermal", "load1": 3.36572265625}
+{"t": 1794403891.294663, "host": "mac_native", "kind": "log", "msg": "\u25a0 run_O3: done in 17s localize sum orig 2.44s \u2192 fixed 0.23s (10.8\u00d7)"}
+{"t": 1794403891.2947478, "host": "mac_native", "kind": "end", "task": "run_O3", "seconds": 16.658486127853394, "status": "done", "summary": "localize sum orig 2.44s \u2192 fixed 0.23s (10.8\u00d7)"}
+{"t": 1794403891.294817, "host": "mac_native", "kind": "thermal", "load1": 4.21728515625}
+{"t": 1794403891.307725, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 5/8: run_O3native (est 11s)"}
+{"t": 1794403891.307852, "host": "mac_native", "kind": "begin", "task": "run_O3native"}
+{"t": 1794403891.30791, "host": "mac_native", "kind": "thermal", "load1": 4.21728515625}
+{"t": 1794403904.680713, "host": "mac_native", "kind": "thermal", "load1": 3.7197265625}
+{"t": 1794403907.885623, "host": "mac_native", "kind": "log", "msg": "\u25a0 run_O3native: done in 17s localize sum orig 2.44s \u2192 fixed 0.23s (10.6\u00d7)"}
+{"t": 1794403907.885698, "host": "mac_native", "kind": "end", "task": "run_O3native", "seconds": 16.577899932861328, "status": "done", "summary": "localize sum orig 2.44s \u2192 fixed 0.23s (10.6\u00d7)"}
+{"t": 1794403907.8857589, "host": "mac_native", "kind": "thermal", "load1": 3.7197265625}
+{"t": 1794403907.8986712, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 6/8: run_O3native_noerrno (est 12s)"}
+{"t": 1794403907.8988218, "host": "mac_native", "kind": "begin", "task": "run_O3native_noerrno"}
+{"t": 1794403907.898887, "host": "mac_native", "kind": "thermal", "load1": 3.7197265625}
+{"t": 1794403921.212367, "host": "mac_native", "kind": "thermal", "load1": 4.0205078125}
+{"t": 1794403924.4921558, "host": "mac_native", "kind": "log", "msg": "\u25a0 run_O3native_noerrno: done in 17s localize sum orig 2.43s \u2192 fixed 0.23s (10.8\u00d7)"}
+{"t": 1794403924.492238, "host": "mac_native", "kind": "end", "task": "run_O3native_noerrno", "seconds": 16.593483686447144, "status": "done", "summary": "localize sum orig 2.43s \u2192 fixed 0.23s (10.8\u00d7)"}
+{"t": 1794403924.492311, "host": "mac_native", "kind": "thermal", "load1": 3.9384765625}
+{"t": 1794403924.504479, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 7/8: run_Os_t1 (est 17s)"}
+{"t": 1794403924.50459, "host": "mac_native", "kind": "begin", "task": "run_Os_t1"}
+{"t": 1794403924.504659, "host": "mac_native", "kind": "thermal", "load1": 3.9384765625}
+{"t": 1794403935.464303, "host": "mac_native", "kind": "thermal", "load1": 3.86767578125}
+{"t": 1794403947.439656, "host": "mac_native", "kind": "thermal", "load1": 3.73388671875}
+{"t": 1794403957.849341, "host": "mac_native", "kind": "thermal", "load1": 3.54052734375}
+{"t": 1794403957.8675818, "host": "mac_native", "kind": "log", "msg": "\u25a0 run_Os_t1: done in 33s localize sum orig 3.35s \u2192 fixed 1.13s (3.0\u00d7)"}
+{"t": 1794403957.8676622, "host": "mac_native", "kind": "end", "task": "run_Os_t1", "seconds": 33.36308479309082, "status": "done", "summary": "localize sum orig 3.35s \u2192 fixed 1.13s (3.0\u00d7)"}
+{"t": 1794403957.867733, "host": "mac_native", "kind": "thermal", "load1": 3.54052734375}
+{"t": 1794403957.880028, "host": "mac_native", "kind": "log", "msg": "\u25b6 task 8/8: run_O3native_t1 (est 20s)"}
+{"t": 1794403957.8801641, "host": "mac_native", "kind": "begin", "task": "run_O3native_t1"}
+{"t": 1794403957.880231, "host": "mac_native", "kind": "thermal", "load1": 3.54052734375}
+{"t": 1794403978.695772, "host": "mac_native", "kind": "thermal", "load1": 3.955078125}
+{"t": 1794403987.354798, "host": "mac_native", "kind": "log", "msg": "\u25a0 run_O3native_t1: done in 29s localize sum orig 3.21s \u2192 fixed 0.99s (3.2\u00d7)"}
+{"t": 1794403987.35495, "host": "mac_native", "kind": "end", "task": "run_O3native_t1", "seconds": 29.474750995635986, "status": "done", "summary": "localize sum orig 3.21s \u2192 fixed 0.99s (3.2\u00d7)"}
+{"t": 1794403987.355073, "host": "mac_native", "kind": "thermal", "load1": 3.88134765625}
+{"t": 1794403987.368608, "host": "mac_native", "kind": "log", "msg": "ALL DONE in 2m22s"}
+{"t": 1794403987.368748, "host": "mac_native", "kind": "thermal", "load1": 3.88134765625}

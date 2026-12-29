@@ -1,0 +1,374 @@
+{
+ "task": "episodes_fixed",
+ "seconds": 0.1469712257385254,
+ "thermal_end": {
+  "t": 1794756461.5323892,
+  "load1": 13.0712890625
+ },
+ "result": {
+  "params": {
+   "timeout": 0.0,
+   "repeats": 1,
+   "max_steps": 2,
+   "file_limit": 1
+  },
+  "episodes": [
+   {
+    "map": "square",
+    "rep": 1,
+    "mode": "fixed",
+    "start": [
+     3.690184607519582,
+     6.875142773685049,
+     3.2648268921809986
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       3.690184607519582,
+       6.875142773685049,
+       3.2648268921809986
+      ],
+      "t_localize": 0.01735716685652733,
+      "t_driver": 1.5125144273042679e-05,
+      "t_simulate": 0.011531583033502102,
+      "t_total": 0.028903875034302473,
+      "n_vox": 177,
+      "max_conf": 0.10169491525423732,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1056,
+        5344,
+        4128,
+        1624,
+        2272,
+        4496
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 8
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 8.458294905722141e-05,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 8.416129276156425e-06,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.01440954185090959,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.002602500142529607,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 8.012494072318077e-05,
+        "calls": 1
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.00022862502373754978,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.0032716256100684404,
+        "calls": 14
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0001499592326581478,
+        "calls": 2
+       },
+       "simulate/entropy_SE2": {
+        "s": 1.1666212230920792e-05,
+        "calls": 2
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 0.004686163971200585,
+        "calls": 341
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 0.007037172093987465,
+        "calls": 156
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 0.011488584103062749,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        1308
+       ],
+       "extra/n_vox_clean": [
+        177
+       ],
+       "extra/cc_n_in_localize": [
+        177
+       ],
+       "extra/cc_n_in_simulate": [
+        177,
+        177
+       ]
+      },
+      "episode_id": "square/1",
+      "depth_reached": 10,
+      "alpha_star": 0.0,
+      "n_sims": 2
+     },
+     {
+      "step": 1,
+      "pose": [
+       3.5421805386434406,
+       7.136092568848997,
+       2.0867296470848267
+      ],
+      "t_localize": 0.04291504202410579,
+      "t_driver": 1.1707888916134834e-05,
+      "t_simulate": 0.019485458033159375,
+      "t_total": 0.0624122079461813,
+      "n_vox": 213,
+      "max_conf": 0.15960009638829556,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        5440,
+        5216,
+        3528,
+        4872,
+        12568
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 8
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 3.3084070309996605e-05,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 5.499925464391708e-06,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.02345395809970796,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.01821437501348555,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0005787089467048645,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00011812499724328518,
+        "calls": 1
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.0002570000942796469,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.006887666881084442,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0007467907853424549,
+        "calls": 7
+       },
+       "simulate/entropy_SE2": {
+        "s": 3.0750175938010216e-05,
+        "calls": 7
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 0.0006160447373986244,
+        "calls": 923
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 0.008918832056224346,
+        "calls": 446
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 0.019447749946266413,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        4023
+       ],
+       "extra/n_vox_clean": [
+        213
+       ],
+       "extra/cc_n_in_localize": [
+        213
+       ],
+       "extra/cc_n_in_simulate": [
+        209,
+        211,
+        211,
+        213,
+        211,
+        213,
+        213
+       ]
+      },
+      "episode_id": "square/1",
+      "depth_reached": 10,
+      "alpha_star": 0.0,
+      "n_sims": 7
+     }
+    ],
+    "converged": null,
+    "truncated": false,
+    "distance": 0.36017172113589413,
+    "episode_id": "square/1",
+    "outcome": "max_steps",
+    "physical_ok": true,
+    "clearance_m": 0.2028060320521384,
+    "wall_s": 0.09320162492804229
+   },
+   {
+    "map": "square",
+    "rep": 2,
+    "mode": "fixed",
+    "start": [
+     8.703166467998182,
+     6.63380822118091,
+     1.5641397901965535
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       8.703166467998182,
+       6.63380822118091,
+       1.5641397901965535
+      ],
+      "t_localize": 0.013293167110532522,
+      "t_driver": 1.0499963536858559e-05,
+      "t_simulate": 0.0008070829790085554,
+      "t_total": 0.014110750053077936,
+      "n_vox": 150,
+      "max_conf": 0.06666666666666667,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        5152,
+        3136,
+        1384,
+        1872,
+        3656
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 8
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 2.8999987989664078e-05,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.084082320332527e-06,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.011022957973182201,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.002061458071693778,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 6.224983371794224e-05,
+        "calls": 1
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.00016533304005861282,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.0003401658032089472,
+        "calls": 16
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 0.0007215840741991997,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        1228
+       ],
+       "extra/n_vox_clean": [
+        150
+       ],
+       "extra/cc_n_in_localize": [
+        150
+       ]
+      },
+      "episode_id": "square/2",
+      "depth_reached": 10,
+      "alpha_star": 0.5466666666666669,
+      "n_sims": 0
+     }
+    ],
+    "converged": null,
+    "truncated": false,
+    "distance": 0.0,
+    "episode_id": "square/2",
+    "outcome": "no_feasible_move",
+    "physical_ok": true,
+    "clearance_m": 0.3661917788190898,
+    "wall_s": 0.02011237503029406
+   }
+  ],
+  "profiles": {},
+  "variant_params": {
+   "step_margin": 0.25,
+   "max_step": 0.3,
+   "wall_inflation_m": 0.2,
+   "reset_visited": true,
+   "alpha": 0.05,
+   "selection": "sum",
+   "entropy_eps": 0.01,
+   "fallback": "none",
+   "noise_sigma": 0.0,
+   "miss_value_moves": 10000000000.0,
+   "skip_nonphysical": true
+  },
+  "variant_non_default": {
+   "step_margin": 0.25,
+   "wall_inflation_m": 0.2,
+   "reset_visited": true,
+   "skip_nonphysical": true
+  },
+  "episodes_file": "benchmarks/active_sdsl/episodes/square.json",
+  "skipped_episodes": [
+   {
+    "episode_id": "square/0",
+    "map": "square",
+    "rep": 0,
+    "reason": "nonphysical",
+    "clearance_m": 0.19159175103965786
+   }
+  ]
+ }
+}

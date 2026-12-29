@@ -1,0 +1,21 @@
+{
+ "task": "env_query",
+ "seconds": 2.0341732501983643,
+ "thermal_end": {
+  "t": 1794399283.562062,
+  "load1": 2.9306640625
+ },
+ "result": {
+  "symmetry_2": {
+   "measure_distance_us": 0.20715697198468638,
+   "contains_us": 0.03148340785728852,
+   "collision_detection_us": 0.35053315989200867,
+   "intersects_us": 0.03940659947694295,
+   "R3_ctor_us": 0.12556173503080567,
+   "map_px": [
+    256,
+    256
+   ]
+  }
+ }
+}

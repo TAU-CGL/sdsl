@@ -1,0 +1,59 @@
+{"t": 1794402194.123738, "host": "mac_opt", "kind": "start", "tasks": [["choose_movement", 120.0], ["profile", 120.0], ["episodes_deployed", 500.0], ["episodes_fixed", 400.0]]}
+{"t": 1794402194.124015, "host": "mac_opt", "kind": "thermal", "load1": 5.37255859375}
+{"t": 1794402194.203296, "host": "mac_opt", "kind": "log", "msg": "host: Apple M1 Pro | macOS-27.0.1-arm64-arm-64bit | py 3.12.14 | 64-bit | sdsl 1.1.0 @ 328423d"}
+{"t": 1794402194.203457, "host": "mac_opt", "kind": "log", "msg": "\u25b6 task 1/4: choose_movement (est 2m00s)"}
+{"t": 1794402194.203509, "host": "mac_opt", "kind": "begin", "task": "choose_movement"}
+{"t": 1794402194.2036989, "host": "mac_opt", "kind": "thermal", "load1": 5.37255859375}
+{"t": 1794402196.352784, "host": "mac_opt", "kind": "prelim", "key": "choose_movement:square", "text": "edge-dist 0.00ms/call, BFS min-dist 0.02ms/call, simulate n=200: 0.00s"}
+{"t": 1794402198.739291, "host": "mac_opt", "kind": "prelim", "key": "choose_movement:symmetry_2", "text": "edge-dist 0.00ms/call, BFS min-dist 0.00ms/call, simulate n=200: 0.00s"}
+{"t": 1794402200.943719, "host": "mac_opt", "kind": "prelim", "key": "choose_movement:plus", "text": "edge-dist 0.00ms/call, BFS min-dist 0.00ms/call, simulate n=200: 0.01s"}
+{"t": 1794403008.049094, "host": "mac_opt", "kind": "thermal", "load1": 2.76806640625}
+{"t": 1794403008.1120179, "host": "mac_opt", "kind": "prelim", "key": "choose_movement:apt", "text": "edge-dist 0.00ms/call, BFS min-dist 0.01ms/call, simulate n=200: 0.00s"}
+{"t": 1794403008.122421, "host": "mac_opt", "kind": "log", "msg": "\u25a0 choose_movement: done in 13m34s "}
+{"t": 1794403008.122506, "host": "mac_opt", "kind": "end", "task": "choose_movement", "seconds": 813.9189348220825, "status": "done", "summary": ""}
+{"t": 1794403008.1225758, "host": "mac_opt", "kind": "thermal", "load1": 2.76806640625}
+{"t": 1794403008.137106, "host": "mac_opt", "kind": "log", "msg": "\u25b6 task 2/4: profile (est 13m34s)"}
+{"t": 1794403008.1372428, "host": "mac_opt", "kind": "begin", "task": "profile"}
+{"t": 1794403008.1373062, "host": "mac_opt", "kind": "thermal", "load1": 2.76806640625}
+{"t": 1794403010.598568, "host": "mac_opt", "kind": "prelim", "key": "profile:square#0", "text": "8 steps, median step 0.26s, max 0.97s, converged=None"}
+{"t": 1794403010.660226, "host": "mac_opt", "kind": "prelim", "key": "profile:symmetry_2#0", "text": "3 steps, median step 0.02s, max 0.02s, converged=True"}
+{"t": 1794403010.883026, "host": "mac_opt", "kind": "prelim", "key": "profile:plus#0", "text": "8 steps, median step 0.02s, max 0.03s, converged=None"}
+{"t": 1794403011.0365598, "host": "mac_opt", "kind": "prelim", "key": "profile:apt#0", "text": "1 steps, median step 0.13s, max 0.13s, converged=None"}
+{"t": 1794403011.0513961, "host": "mac_opt", "kind": "log", "msg": "\u25a0 profile: done in 3s "}
+{"t": 1794403011.05149, "host": "mac_opt", "kind": "end", "task": "profile", "seconds": 2.9142580032348633, "status": "done", "summary": ""}
+{"t": 1794403011.051556, "host": "mac_opt", "kind": "thermal", "load1": 2.76806640625}
+{"t": 1794403011.0678499, "host": "mac_opt", "kind": "log", "msg": "\u25b6 task 3/4: episodes_deployed (est 28m22s)"}
+{"t": 1794403011.067978, "host": "mac_opt", "kind": "begin", "task": "episodes_deployed"}
+{"t": 1794403011.06804, "host": "mac_opt", "kind": "thermal", "load1": 2.76806640625}
+{"t": 1794403013.326041, "host": "mac_opt", "kind": "prelim", "key": "deployed:square#0", "text": "15 steps, median step 0.03s, max 0.87s, converged=None"}
+{"t": 1794403015.869188, "host": "mac_opt", "kind": "prelim", "key": "deployed:square#1", "text": "15 steps, median step 0.04s, max 1.14s, converged=None"}
+{"t": 1794403015.892032, "host": "mac_opt", "kind": "prelim", "key": "deployed:square#2", "text": "1 steps, median step 0.02s, max 0.02s, converged=None"}
+{"t": 1794403015.941469, "host": "mac_opt", "kind": "prelim", "key": "deployed:symmetry_2#0", "text": "3 steps, median step 0.01s, max 0.01s, converged=True"}
+{"t": 1794403015.949106, "host": "mac_opt", "kind": "prelim", "key": "deployed:symmetry_2#1", "text": "1 steps, median step 0.01s, max 0.01s, converged=True"}
+{"t": 1794403015.959873, "host": "mac_opt", "kind": "prelim", "key": "deployed:symmetry_2#2", "text": "1 steps, median step 0.01s, max 0.01s, converged=True"}
+{"t": 1794403016.247266, "host": "mac_opt", "kind": "prelim", "key": "deployed:plus#0", "text": "15 steps, median step 0.01s, max 0.02s, converged=None"}
+{"t": 1794403016.764888, "host": "mac_opt", "kind": "prelim", "key": "deployed:plus#1", "text": "15 steps, median step 0.02s, max 0.09s, converged=None"}
+{"t": 1794403017.008109, "host": "mac_opt", "kind": "prelim", "key": "deployed:plus#2", "text": "15 steps, median step 0.01s, max 0.02s, converged=None"}
+{"t": 1794403017.157471, "host": "mac_opt", "kind": "prelim", "key": "deployed:apt#0", "text": "1 steps, median step 0.13s, max 0.13s, converged=None"}
+{"t": 1794403019.71765, "host": "mac_opt", "kind": "prelim", "key": "deployed:apt#1", "text": "1 steps, median step 2.55s, max 2.55s, converged=None"}
+{"t": 1794403020.205693, "host": "mac_opt", "kind": "prelim", "key": "deployed:apt#2", "text": "1 steps, median step 0.48s, max 0.48s, converged=None"}
+{"t": 1794403020.2227662, "host": "mac_opt", "kind": "log", "msg": "\u25a0 episodes_deployed: done in 9s "}
+{"t": 1794403020.222843, "host": "mac_opt", "kind": "end", "task": "episodes_deployed", "seconds": 9.154885053634644, "status": "done", "summary": ""}
+{"t": 1794403020.222912, "host": "mac_opt", "kind": "thermal", "load1": 3.37060546875}
+{"t": 1794403020.239887, "host": "mac_opt", "kind": "log", "msg": "\u25b6 task 4/4: episodes_fixed (est 7m26s)"}
+{"t": 1794403020.239999, "host": "mac_opt", "kind": "begin", "task": "episodes_fixed"}
+{"t": 1794403020.240067, "host": "mac_opt", "kind": "thermal", "load1": 3.37060546875}
+{"t": 1794403022.419601, "host": "mac_opt", "kind": "prelim", "key": "fixed:square#0", "text": "10 steps, median step 0.12s, max 0.91s, converged=None"}
+{"t": 1794403030.90243, "host": "mac_opt", "kind": "thermal", "load1": 3.166015625}
+{"t": 1794403032.190763, "host": "mac_opt", "kind": "prelim", "key": "fixed:square#1", "text": "10 steps, median step 0.94s, max 1.92s, converged=None"}
+{"t": 1794403032.241597, "host": "mac_opt", "kind": "prelim", "key": "fixed:symmetry_2#0", "text": "3 steps, median step 0.01s, max 0.01s, converged=True"}
+{"t": 1794403032.249289, "host": "mac_opt", "kind": "prelim", "key": "fixed:symmetry_2#1", "text": "1 steps, median step 0.01s, max 0.01s, converged=True"}
+{"t": 1794403032.4590569, "host": "mac_opt", "kind": "prelim", "key": "fixed:plus#0", "text": "10 steps, median step 0.02s, max 0.02s, converged=None"}
+{"t": 1794403032.7682738, "host": "mac_opt", "kind": "prelim", "key": "fixed:plus#1", "text": "10 steps, median step 0.02s, max 0.06s, converged=None"}
+{"t": 1794403032.926303, "host": "mac_opt", "kind": "prelim", "key": "fixed:apt#0", "text": "1 steps, median step 0.13s, max 0.13s, converged=None"}
+{"t": 1794403035.5597582, "host": "mac_opt", "kind": "prelim", "key": "fixed:apt#1", "text": "1 steps, median step 2.62s, max 2.62s, converged=None"}
+{"t": 1794403035.574361, "host": "mac_opt", "kind": "log", "msg": "\u25a0 episodes_fixed: done in 15s "}
+{"t": 1794403035.574442, "host": "mac_opt", "kind": "end", "task": "episodes_fixed", "seconds": 15.334444046020508, "status": "done", "summary": ""}
+{"t": 1794403035.5745149, "host": "mac_opt", "kind": "thermal", "load1": 3.072265625}
+{"t": 1794403035.590509, "host": "mac_opt", "kind": "log", "msg": "ALL DONE in 14m02s"}
+{"t": 1794403035.590624, "host": "mac_opt", "kind": "thermal", "load1": 3.072265625}

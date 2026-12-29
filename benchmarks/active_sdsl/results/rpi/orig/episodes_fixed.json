@@ -1,0 +1,2258 @@
+{
+ "task": "episodes_fixed",
+ "seconds": 1205.2266058921814,
+ "thermal_end": {
+  "t": 1794408600.5357287,
+  "load1": 1.02197265625,
+  "temp_c": 46.251,
+  "freq_mhz": 1500.0,
+  "throttled": "0x0"
+ },
+ "result": {
+  "params": {
+   "timeout": 0.0,
+   "repeats": 2,
+   "max_steps": 10,
+   "skip_maps": {
+    "rpi": [
+     "apt"
+    ]
+   },
+   "override": {
+    "rpi": {
+     "repeats": 1,
+     "max_steps": 8
+    }
+   }
+  },
+  "episodes": [
+   {
+    "map": "square",
+    "rep": 0,
+    "mode": "fixed",
+    "start": [
+     8.94159175103966,
+     7.124006381002376,
+     0.502945594400862
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       8.94159175103966,
+       7.124006381002376,
+       0.502945594400862
+      ],
+      "t_localize": 14.382243717001984,
+      "t_driver": 0.004998168995371088,
+      "t_simulate": 149.1638333100127,
+      "t_total": 163.55107519601006,
+      "n_vox": 305,
+      "max_conf": 0.06885245901639345,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        264,
+        1120,
+        5992,
+        5752,
+        3688,
+        6704,
+        17920
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000254829996265471,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.983299782499671e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 13.689793711004313,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.6878208139969502,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0024838530080160126,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.004884356007096358,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.035912000996177085,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.36475661503209267,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.02972405198670458,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0005280480108922347,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 146.7601288347796,
+        "calls": 6722
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 147.8555501660885,
+        "calls": 3644
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 149.1637557940121,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        6149
+       ],
+       "extra/n_vox_clean": [
+        305
+       ],
+       "extra/cc_n_in_localize": [
+        305
+       ],
+       "extra/cc_n_in_driver": [
+        305,
+        305
+       ],
+       "extra/cc_n_in_simulate": [
+        305,
+        305,
+        305,
+        297,
+        305,
+        305,
+        297,
+        305,
+        305,
+        305,
+        305,
+        305
+       ]
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 1,
+      "pose": [
+       8.894056215091442,
+       7.137801743561347,
+       2.8591400845932067
+      ],
+      "t_localize": 14.43344829599664,
+      "t_driver": 0.0048663740017218515,
+      "t_simulate": 116.23151574199437,
+      "t_total": 130.66983041199273,
+      "n_vox": 306,
+      "max_conf": 0.08644673337337846,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1200,
+        6120,
+        6888,
+        3624,
+        6952,
+        17744
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024257099721580744,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.879599924199283e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 13.689357950002886,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.6907213189988397,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.04735526199510787,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.002387539003393613,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.004729098989628255,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.03867762700247113,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.3141655430372339,
+        "calls": 14
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.02125571301439777,
+        "calls": 9
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0004075479955645278,
+        "calls": 9
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 114.26225658880139,
+        "calls": 5250
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 115.16508126042027,
+        "calls": 2741
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 116.23002965199703,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        6163
+       ],
+       "extra/n_vox_clean": [
+        306
+       ],
+       "extra/cc_n_in_localize": [
+        306
+       ],
+       "extra/cc_n_in_driver": [
+        306,
+        306
+       ],
+       "extra/cc_n_in_simulate": [
+        293,
+        306,
+        306,
+        306,
+        306,
+        306,
+        306,
+        306,
+        306
+       ]
+      },
+      "n_sims": 9
+     },
+     {
+      "step": 2,
+      "pose": [
+       8.977669776037699,
+       7.42591417374423,
+       1.2883437577983106
+      ],
+      "t_localize": 44.516122211993206,
+      "t_driver": 0.006193170003825799,
+      "t_simulate": 199.1229061060003,
+      "t_total": 243.64522148799733,
+      "n_vox": 342,
+      "max_conf": 0.11439677941586562,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1120,
+        5968,
+        6528,
+        4512,
+        8832,
+        21048
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002448490122333169,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.885099092964083e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 42.39445165201323,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 2.05945662400336,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.05451756500406191,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.003053566993912682,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.006035560989403166,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.045125756005290896,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.40883159801887814,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.039449208023143,
+        "calls": 13
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0005751409771619365,
+        "calls": 13
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 195.56048612530867,
+        "calls": 8986
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 197.5221527991671,
+        "calls": 4404
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 199.12174082601268,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        10744
+       ],
+       "extra/n_vox_clean": [
+        342
+       ],
+       "extra/cc_n_in_localize": [
+        342
+       ],
+       "extra/cc_n_in_driver": [
+        342,
+        342
+       ],
+       "extra/cc_n_in_simulate": [
+        342,
+        342,
+        342,
+        342,
+        316,
+        326,
+        342,
+        342,
+        342,
+        342,
+        342,
+        342,
+        342
+       ]
+      },
+      "n_sims": 13
+     },
+     {
+      "step": 3,
+      "pose": [
+       8.894056215091442,
+       7.137801743561347,
+       4.429936411388104
+      ],
+      "t_localize": 14.617485490001854,
+      "t_driver": 0.0048276339948643,
+      "t_simulate": 122.48926140001277,
+      "t_total": 137.11157452400948,
+      "n_vox": 306,
+      "max_conf": 0.13560447920339197,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1200,
+        6120,
+        6888,
+        3624,
+        6952,
+        17744
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002461080002831295,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.970299101434648e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 13.86624523899809,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.6914219839964062,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.05378081600065343,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0023905580019345507,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.004694210001616739,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.03860883200832177,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.3142706299695419,
+        "calls": 14
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.02134915499482304,
+        "calls": 9
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00040795799577608705,
+        "calls": 9
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 120.17518429506163,
+        "calls": 5520
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 121.41171713604126,
+        "calls": 2741
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 122.48744122299831,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        6163
+       ],
+       "extra/n_vox_clean": [
+        306
+       ],
+       "extra/cc_n_in_localize": [
+        306
+       ],
+       "extra/cc_n_in_driver": [
+        306,
+        306
+       ],
+       "extra/cc_n_in_simulate": [
+        306,
+        306,
+        306,
+        306,
+        306,
+        306,
+        306,
+        306,
+        293
+       ]
+      },
+      "n_sims": 9
+     },
+     {
+      "step": 4,
+      "pose": [
+       8.927063211182245,
+       6.839623041758114,
+       4.822635493086828
+      ],
+      "t_localize": 0.23380868100502994,
+      "t_driver": 0.0008048399904510006,
+      "t_simulate": 47.51333300799888,
+      "t_total": 47.74794652899436,
+      "n_vox": 103,
+      "max_conf": 0.21067398903709741,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        4456,
+        3392,
+        1320,
+        1416,
+        2992
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000250459008384496,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9166010790504515e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.19283004899625666,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.022094735992141068,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.015779994006152265,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00035386499075684696,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.000673528978950344,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.01735513799940236,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.12069921995862387,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.003367045021150261,
+        "calls": 9
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00030616301228292286,
+        "calls": 9
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 46.61112334507925,
+        "calls": 2082
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 47.109562554978766,
+        "calls": 926
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 47.51217437601008,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        1058
+       ],
+       "extra/n_vox_clean": [
+        103
+       ],
+       "extra/cc_n_in_localize": [
+        103
+       ],
+       "extra/cc_n_in_driver": [
+        103,
+        103
+       ],
+       "extra/cc_n_in_simulate": [
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        103,
+        102
+       ]
+      },
+      "n_sims": 9
+     },
+     {
+      "step": 5,
+      "pose": [
+       9.11456792247031,
+       7.073806694570986,
+       0.8956446760995869
+      ],
+      "t_localize": 8.157308007997926,
+      "t_driver": 0.0028878279990749434,
+      "t_simulate": 105.02203878600267,
+      "t_total": 113.18223462199967,
+      "n_vox": 229,
+      "max_conf": 0.2580351916296283,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1056,
+        5624,
+        4896,
+        3176,
+        5120,
+        9232
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002469959872541949,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.8351001674309373e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 7.745579397000256,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.3952562750055222,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.011786811010097153,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0014101650012889877,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.002762793010333553,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.025557261003996246,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.27316951897228137,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.014043055969523266,
+        "calls": 10
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0005147680058144033,
+        "calls": 10
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 103.00830385103473,
+        "calls": 4748
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 104.14612771279644,
+        "calls": 2272
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 105.0215735140082,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        4690
+       ],
+       "extra/n_vox_clean": [
+        229
+       ],
+       "extra/cc_n_in_localize": [
+        229
+       ],
+       "extra/cc_n_in_driver": [
+        229,
+        229
+       ],
+       "extra/cc_n_in_simulate": [
+        229,
+        229,
+        229,
+        229,
+        229,
+        229,
+        229,
+        229,
+        211,
+        229
+       ]
+      },
+      "n_sims": 10
+     },
+     {
+      "step": 6,
+      "pose": [
+       8.899089350901617,
+       7.049954218433663,
+       3.2518391662919317
+      ],
+      "t_localize": 1.346121877009864,
+      "t_driver": 0.002392798996879719,
+      "t_simulate": 75.95201102500141,
+      "t_total": 77.30052570100816,
+      "n_vox": 204,
+      "max_conf": 0.20775863489989166,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1136,
+        5696,
+        4808,
+        2120,
+        3552,
+        7432
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002523299917811528,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 3.0000010156072676e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 1.2290970670001116,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.08880773698911071,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.024108484998578206,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0011380759970052168,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0022454489953815937,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.023284312002942897,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.2081999180081766,
+        "calls": 14
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.009236425001290627,
+        "calls": 8
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00037521695776376873,
+        "calls": 8
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 74.48510427674046,
+        "calls": 3407
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 75.30292385800567,
+        "calls": 1632
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 75.95103348299745,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        2165
+       ],
+       "extra/n_vox_clean": [
+        204
+       ],
+       "extra/cc_n_in_localize": [
+        204
+       ],
+       "extra/cc_n_in_driver": [
+        204,
+        204
+       ],
+       "extra/cc_n_in_simulate": [
+        204,
+        204,
+        204,
+        204,
+        204,
+        204,
+        204,
+        204
+       ]
+      },
+      "n_sims": 8
+     },
+     {
+      "step": 7,
+      "pose": [
+       8.93209634699242,
+       6.751775516630429,
+       4.822635493086828
+      ],
+      "t_localize": 0.17484217901073862,
+      "t_driver": 0.0003378289984539151,
+      "t_simulate": 39.43169504299294,
+      "t_total": 39.606875051002135,
+      "n_vox": 52,
+      "max_conf": 0.399529028750414,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        4464,
+        2984,
+        1376,
+        1480,
+        2456
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024660798953846097,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.898099774029106e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.1575270959874615,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.009290921996580437,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0053104789985809475,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00011899799574166536,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00021084901527501643,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.012273544998606667,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.06373156100744382,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0016069050034275278,
+        "calls": 13
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0002174399996874854,
+        "calls": 13
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 38.70718379653408,
+        "calls": 1754
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 39.11958394697285,
+        "calls": 641
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 39.43096299900208,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        665
+       ],
+       "extra/n_vox_clean": [
+        52
+       ],
+       "extra/cc_n_in_localize": [
+        52
+       ],
+       "extra/cc_n_in_driver": [
+        52,
+        52
+       ],
+       "extra/cc_n_in_simulate": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        41,
+        43,
+        43,
+        46
+       ]
+      },
+      "n_sims": 13
+     }
+    ],
+    "converged": null,
+    "truncated": false,
+    "distance": 2.0662915916452516,
+    "wall_s": 966.4843482910073
+   },
+   {
+    "map": "symmetry_2",
+    "rep": 0,
+    "mode": "fixed",
+    "start": [
+     10.562643318447913,
+     3.822590146554788,
+     2.3147989143871985
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       10.562643318447913,
+       3.822590146554788,
+       2.3147989143871985
+      ],
+      "t_localize": 0.1513889429916162,
+      "t_driver": 0.00022657100635115057,
+      "t_simulate": 21.067931351994048,
+      "t_total": 21.219546865992015,
+      "n_vox": 26,
+      "max_conf": 0.3076923076923077,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        512,
+        2672,
+        2008,
+        280,
+        264,
+        408,
+        824
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002978289994644001,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 3.370300692040473e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.14698502499959432,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.003235304990084842,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00011527600872796029,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 9.846199827734381e-05,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.0035527449945220724,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.03405885098618455,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0012168699613539502,
+        "calls": 16
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00023649704235140234,
+        "calls": 16
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 20.801024595013587,
+        "calls": 832
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 20.922903756945743,
+        "calls": 416
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 21.067514320995542,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        350
+       ],
+       "extra/n_vox_clean": [
+        26
+       ],
+       "extra/cc_n_in_localize": [
+        26
+       ],
+       "extra/cc_n_in_driver": [
+        26,
+        26
+       ],
+       "extra/cc_n_in_simulate": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+       ]
+      },
+      "n_sims": 16
+     },
+     {
+      "step": 1,
+      "pose": [
+       10.550228192162384,
+       3.5228471489062785,
+       4.670993404579543
+      ],
+      "t_localize": 0.12237527999968734,
+      "t_driver": 0.0001931449951371178,
+      "t_simulate": 24.289467538008466,
+      "t_total": 24.41203596300329,
+      "n_vox": 30,
+      "max_conf": 0.32828573907041797,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        512,
+        2640,
+        1976,
+        376,
+        312,
+        440,
+        936
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002527010074118152,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9185001039877534e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.11700751399621367,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.002583374996902421,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.000378976998035796,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 6.194399611558765e-05,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 9.733199840411544e-05,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.0039458569954149425,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.038874412057339214,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0012002650182694197,
+        "calls": 16
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00020233097893651575,
+        "calls": 16
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 23.982741646876093,
+        "calls": 960
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 24.123363630860695,
+        "calls": 480
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 24.289163245004602,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        312
+       ],
+       "extra/n_vox_clean": [
+        30
+       ],
+       "extra/cc_n_in_localize": [
+        30
+       ],
+       "extra/cc_n_in_driver": [
+        30,
+        30
+       ],
+       "extra/cc_n_in_simulate": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+       ]
+      },
+      "n_sims": 16
+     },
+     {
+      "step": 2,
+      "pose": [
+       10.653464790261173,
+       3.2411696652250495,
+       5.063692486278267
+      ],
+      "t_localize": 0.11669999099103734,
+      "t_driver": 0.00013184999988880008,
+      "t_simulate": 0.00025944100343622267,
+      "t_total": 0.11709128199436236,
+      "n_vox": 12,
+      "max_conf": 0.560870524048633,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        512,
+        2616,
+        1992,
+        136,
+        144,
+        248,
+        544
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00025971898867283016,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.922200656030327e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.1130572590045631,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.001161243999376893,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.00020008999854326248,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 2.707399835344404e-05,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 3.8462007069028914e-05,
+        "calls": 2
+       },
+       "extra/n_vox_raw": [
+        197
+       ],
+       "extra/n_vox_clean": [
+        12
+       ],
+       "extra/cc_n_in_localize": [
+        12
+       ],
+       "extra/cc_n_in_driver": [
+        12,
+        12
+       ]
+      }
+     }
+    ],
+    "converged": true,
+    "truncated": false,
+    "distance": 0.6,
+    "wall_s": 48.630860319011845
+   },
+   {
+    "map": "plus",
+    "rep": 0,
+    "mode": "fixed",
+    "start": [
+     8.94159175103966,
+     7.124006381002376,
+     0.502945594400862
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       8.94159175103966,
+       7.124006381002376,
+       0.502945594400862
+      ],
+      "t_localize": 0.18427949699980672,
+      "t_driver": 0.0005861959944013506,
+      "t_simulate": 23.100579186007963,
+      "t_total": 23.28544487900217,
+      "n_vox": 84,
+      "max_conf": 0.2380952380952382,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1072,
+        4792,
+        3728,
+        1600,
+        1768,
+        2944
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002511450002202764,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.703700738493353e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.16303806500218343,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.019867579991114326,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00037299501127563417,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00047760400047991425,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.006777913004043512,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.1023621879867278,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0029947559669381008,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00022947799880057573,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 22.5974872718798,
+        "calls": 1002
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 22.785308784688823,
+        "calls": 1002
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 23.100502852990758,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        992
+       ],
+       "extra/n_vox_clean": [
+        84
+       ],
+       "extra/cc_n_in_localize": [
+        84
+       ],
+       "extra/cc_n_in_driver": [
+        84,
+        84
+       ],
+       "extra/cc_n_in_simulate": [
+        84,
+        84,
+        84,
+        82,
+        84,
+        84,
+        80,
+        84,
+        84,
+        84,
+        84,
+        84
+       ]
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 1,
+      "pose": [
+       8.974598747130463,
+       6.825827679199143,
+       4.822635493086827
+      ],
+      "t_localize": 0.14201578599750064,
+      "t_driver": 0.000467346006189473,
+      "t_simulate": 17.154729096000665,
+      "t_total": 17.297212228004355,
+      "n_vox": 73,
+      "max_conf": 0.28648025459170323,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        3400,
+        1640,
+        656,
+        832,
+        1664
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000246201001573354,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9611008358187973e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.12406860900227912,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.011835940007586032,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.003399919005460106,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00019984999380540103,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00036727300903294235,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.006156365998322144,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.08878526899206918,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0024249490234069526,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0001605339493835345,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 16.721900706907036,
+        "calls": 742
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 16.883109088084893,
+        "calls": 862
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 17.154185363004217,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        752
+       ],
+       "extra/n_vox_clean": [
+        73
+       ],
+       "extra/cc_n_in_localize": [
+        73
+       ],
+       "extra/cc_n_in_driver": [
+        73,
+        73
+       ],
+       "extra/cc_n_in_simulate": [
+        72,
+        72,
+        72,
+        70,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ]
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 2,
+      "pose": [
+       8.676420045327228,
+       6.79282068310834,
+       3.25183916629193
+      ],
+      "t_localize": 0.14880922900920268,
+      "t_driver": 0.0003858649870380759,
+      "t_simulate": 17.61618923601054,
+      "t_total": 17.765384330006782,
+      "n_vox": 63,
+      "max_conf": 0.28540118583053486,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1064,
+        3960,
+        2304,
+        816,
+        872,
+        1632
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024305300030391663,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9055998311378062e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.1363066119956784,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.007312182991881855,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0025828189973253757,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00015514600090682507,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0002874220081139356,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.01164757199876476,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.07495887899131048,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0012805000151274726,
+        "calls": 10
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00013830898387823254,
+        "calls": 10
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 17.254294261016184,
+        "calls": 764
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 17.39873370397254,
+        "calls": 520
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 17.615721594003844,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        578
+       ],
+       "extra/n_vox_clean": [
+        63
+       ],
+       "extra/cc_n_in_localize": [
+        63
+       ],
+       "extra/cc_n_in_driver": [
+        63,
+        63
+       ],
+       "extra/cc_n_in_simulate": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+       ]
+      },
+      "n_sims": 10
+     },
+     {
+      "step": 3,
+      "pose": [
+       8.378241343523994,
+       6.759813687017538,
+       3.25183916629193
+      ],
+      "t_localize": 0.1572660930105485,
+      "t_driver": 0.000397753989091143,
+      "t_simulate": 32.99548961099936,
+      "t_total": 33.153153457999,
+      "n_vox": 64,
+      "max_conf": 0.28290958626596735,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1056,
+        4016,
+        2648,
+        936,
+        1032,
+        2016
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024159000895451754,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.911098999902606e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.14348584599792957,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.00904779000848066,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.002049992006504908,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.000161924006533809,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00029940198874101043,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.011446389005868696,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.07755713998631109,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0019027710077352822,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00017573797958903015,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 32.44105630501872,
+        "calls": 1432
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 32.689696572881076,
+        "calls": 716
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 32.99517576300423,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        651
+       ],
+       "extra/n_vox_clean": [
+        64
+       ],
+       "extra/cc_n_in_localize": [
+        64
+       ],
+       "extra/cc_n_in_driver": [
+        64,
+        64
+       ],
+       "extra/cc_n_in_simulate": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        58,
+        58,
+        60
+       ]
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 4,
+      "pose": [
+       8.08006264172076,
+       6.726806690926736,
+       3.25183916629193
+      ],
+      "t_localize": 0.20621964499878231,
+      "t_driver": 0.0006581210036529228,
+      "t_simulate": 28.41880895898794,
+      "t_total": 28.625686724990373,
+      "n_vox": 94,
+      "max_conf": 0.2837858925520984,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1032,
+        3928,
+        2704,
+        1056,
+        1272,
+        2304
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024158999440260231,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9333008569665253e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.17673634499078616,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.023354306002147496,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.003102681992459111,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.000296496000373736,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0005581959849223495,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.018506239997805096,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.10410153096017893,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0015550910029560328,
+        "calls": 11
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00017540501721668988,
+        "calls": 11
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 27.896198540882324,
+        "calls": 1232
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 28.110274640843272,
+        "calls": 616
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 28.418406872006017,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        1081
+       ],
+       "extra/n_vox_clean": [
+        94
+       ],
+       "extra/cc_n_in_localize": [
+        94
+       ],
+       "extra/cc_n_in_driver": [
+        94,
+        94
+       ],
+       "extra/cc_n_in_simulate": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56
+       ]
+      },
+      "n_sims": 11
+     },
+     {
+      "step": 5,
+      "pose": [
+       7.781883939917527,
+       6.693799694835934,
+       3.25183916629193
+      ],
+      "t_localize": 0.1437647080019815,
+      "t_driver": 0.0002412189933238551,
+      "t_simulate": 19.140525554001215,
+      "t_total": 19.28453148099652,
+      "n_vox": 40,
+      "max_conf": 0.2825548070322777,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1008,
+        3584,
+        2640,
+        1024,
+        960,
+        1600
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024301499070134014,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9573013307526708e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.13423005599179305,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.0050711369985947385,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0018930489895865321,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 8.249899838119745e-05,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0001420900080120191,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.0067344300041440874,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.04999962204601616,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0010692830110201612,
+        "calls": 11
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00019605300622060895,
+        "calls": 11
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 18.808885586739052,
+        "calls": 830
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 18.95525248190097,
+        "calls": 434
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 19.14016292800079,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        480
+       ],
+       "extra/n_vox_clean": [
+        40
+       ],
+       "extra/cc_n_in_localize": [
+        40
+       ],
+       "extra/cc_n_in_driver": [
+        40,
+        40
+       ],
+       "extra/cc_n_in_simulate": [
+        40,
+        40,
+        40,
+        38,
+        38,
+        40,
+        40,
+        40,
+        40,
+        38,
+        40
+       ]
+      },
+      "n_sims": 11
+     },
+     {
+      "step": 6,
+      "pose": [
+       7.483705238114293,
+       6.660792698745132,
+       3.25183916629193
+      ],
+      "t_localize": 0.14699730700522196,
+      "t_driver": 0.0003044039913220331,
+      "t_simulate": 22.29132536299585,
+      "t_total": 22.438627073992393,
+      "n_vox": 51,
+      "max_conf": 0.2821661309752831,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        992,
+        3696,
+        2064,
+        928,
+        1000,
+        1632
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0002461080002831295,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9592003556899726e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.13662892499996815,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.006700486002955586,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.001056966997566633,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00011310999980196357,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00020292399858590215,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.009346951002953574,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.061114712996641174,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.001151485019363463,
+        "calls": 11
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00015033298404887319,
+        "calls": 11
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 21.90745737728139,
+        "calls": 968
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 22.07493021483242,
+        "calls": 484
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 22.291040922005777,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        556
+       ],
+       "extra/n_vox_clean": [
+        51
+       ],
+       "extra/cc_n_in_localize": [
+        51
+       ],
+       "extra/cc_n_in_driver": [
+        51,
+        51
+       ],
+       "extra/cc_n_in_simulate": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+       ]
+      },
+      "n_sims": 11
+     },
+     {
+      "step": 7,
+      "pose": [
+       7.18552653631106,
+       6.62778570265433,
+       3.25183916629193
+      ],
+      "t_localize": 0.13015159600763582,
+      "t_driver": 0.00023566398886032403,
+      "t_simulate": 11.867644259007648,
+      "t_total": 11.998031519004144,
+      "n_vox": 32,
+      "max_conf": 0.2835394818895941,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        960,
+        3312,
+        1408,
+        424,
+        464,
+        1024
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.00024890499480534345,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 2.9924995033070445e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.1233964449929772,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.0035021760122617707,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0008466559957014397,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 5.8869991335086524e-05,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0001361640024697408,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.00566503700974863,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.04013259898056276,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0008700800244696438,
+        "calls": 13
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0001463490043533966,
+        "calls": 13
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 11.7039758990868,
+        "calls": 416
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 11.57748293709301,
+        "calls": 512
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 11.867334577007568,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        392
+       ],
+       "extra/n_vox_clean": [
+        32
+       ],
+       "extra/cc_n_in_localize": [
+        32
+       ],
+       "extra/cc_n_in_driver": [
+        32,
+        32
+       ],
+       "extra/cc_n_in_simulate": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+       ]
+      },
+      "n_sims": 13
+     }
+    ],
+    "converged": null,
+    "truncated": false,
+    "distance": 2.4,
+    "wall_s": 188.53974238299998
+   }
+  ],
+  "profiles": {}
+ }
+}

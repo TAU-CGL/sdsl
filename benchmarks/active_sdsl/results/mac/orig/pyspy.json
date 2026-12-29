@@ -1,0 +1,11 @@
+{
+ "task": "pyspy",
+ "seconds": 0.0006651878356933594,
+ "thermal_end": {
+  "t": 1794401697.422337,
+  "load1": 3.85009765625
+ },
+ "result": {
+  "skipped": "py-spy needs root on macOS"
+ }
+}

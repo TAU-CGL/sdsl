@@ -1,0 +1,23 @@
+{
+ "task": "pyspy",
+ "seconds": 179.47933983802795,
+ "thermal_end": {
+  "t": 1794408784.0349069,
+  "load1": 1.0556640625,
+  "temp_c": 46.738,
+  "freq_mhz": 1500.0,
+  "throttled": "0x0"
+ },
+ "result": {
+  "flamegraph": {
+   "rc": 0,
+   "file": "/root/sdsl/benchmarks/active_sdsl/results/rpi/orig/profiles/pyspy_orig.svg",
+   "stderr": ""
+  },
+  "speedscope": {
+   "rc": 0,
+   "file": "/root/sdsl/benchmarks/active_sdsl/results/rpi/orig/profiles/pyspy_orig.speedscope.json",
+   "stderr": ""
+  }
+ }
+}

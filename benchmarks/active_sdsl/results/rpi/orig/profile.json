@@ -1,0 +1,3397 @@
+{
+ "task": "profile",
+ "seconds": 569.0640044212341,
+ "thermal_end": {
+  "t": 1794404683.451472,
+  "load1": 1.10205078125,
+  "temp_c": 46.251,
+  "freq_mhz": 1500.0,
+  "throttled": "0x0"
+ },
+ "result": {
+  "params": {
+   "timeout": 1.0,
+   "repeats": 3,
+   "max_steps": 15,
+   "override": {
+    "rpi": {
+     "repeats": 2,
+     "max_steps": 10
+    }
+   }
+  },
+  "episodes": [
+   {
+    "map": "square",
+    "rep": 0,
+    "mode": "deployed",
+    "start": [
+     8.94159175103966,
+     7.124006381002376,
+     0.502945594400862
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       8.94159175103966,
+       7.124006381002376,
+       0.502945594400862
+      ],
+      "t_localize": 1.5804998670064379,
+      "t_driver": 0.002474595996318385,
+      "t_simulate": 97.5658394159982,
+      "t_total": 99.14881387900095,
+      "n_vox": 199,
+      "max_conf": 0.07035175879396985,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        264,
+        1120,
+        5992,
+        5752,
+        3688,
+        6704
+       ],
+       "iterations_run": 9,
+       "timeout_at": 9,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0006373990036081523,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.890700802206993e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 1.4832335800019791,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.09401820099446923,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0010863740026252344,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.002179321993025951,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.07689998899877537,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.6487205979938153,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.01207868498750031,
+        "calls": 11
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0004715659888461232,
+        "calls": 11
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 93.71765486833465,
+        "calls": 4116
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 95.64099289489968,
+        "calls": 2185
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 97.56567401099892,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        2240
+       ],
+       "extra/n_vox_clean": [
+        199
+       ],
+       "extra/cc_n_in_localize": [
+        199
+       ],
+       "extra/cc_n_in_driver": [
+        199,
+        199
+       ],
+       "extra/cc_n_in_simulate": [
+        199,
+        199,
+        199,
+        195,
+        199,
+        199,
+        199,
+        199,
+        199,
+        199,
+        199
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 15535,
+       "collision_detection": 3158
+      },
+      "n_sims": 11
+     },
+     {
+      "step": 1,
+      "pose": [
+       8.974598747130463,
+       6.825827679199143,
+       4.822635493086827
+      ],
+      "t_localize": 0.31152292899787426,
+      "t_driver": 0.001281075004953891,
+      "t_simulate": 55.49424936300784,
+      "t_total": 55.80705336701067,
+      "n_vox": 128,
+      "max_conf": 0.1263115517572923,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        4248,
+        3040,
+        1504,
+        1784,
+        3488
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0005575109971687198,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.7295005060732365e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.25723787398601416,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.033683947011013515,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.013745774995186366,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0005309750122250989,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.000994745991192758,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.06733909899776336,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.4047148750105407,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.004203405012958683,
+        "calls": 8
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00025496001762803644,
+        "calls": 8
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 52.22833164858457,
+        "calls": 2296
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 54.37169716192875,
+        "calls": 1018
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 55.49337448499864,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        1317
+       ],
+       "extra/n_vox_clean": [
+        128
+       ],
+       "extra/cc_n_in_localize": [
+        128
+       ],
+       "extra/cc_n_in_driver": [
+        128,
+        128
+       ],
+       "extra/cc_n_in_simulate": [
+        128,
+        128,
+        128,
+        126,
+        128,
+        128,
+        128,
+        124
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 9290,
+       "collision_detection": 1816
+      },
+      "n_sims": 8
+     },
+     {
+      "step": 2,
+      "pose": [
+       8.94159175103966,
+       7.124006381002376,
+       1.6810428394970343
+      ],
+      "t_localize": 1.5856698400020832,
+      "t_driver": 0.002439595991745591,
+      "t_simulate": 119.30199578500469,
+      "t_total": 120.89010522099852,
+      "n_vox": 199,
+      "max_conf": 0.13861496670082088,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1128,
+        5992,
+        5752,
+        3688,
+        6704
+       ],
+       "iterations_run": 9,
+       "timeout_at": 9,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0005866400024387985,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.472199361771345e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 1.4715796789969318,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.09392564099107403,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.013398298004176468,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0011207069910597056,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0021643219952238724,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.07636521400127094,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.6477128580154385,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.013338084987481125,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0005336939939297736,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 112.49120134885015,
+        "calls": 4950
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 117.26310214502155,
+        "calls": 2365
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 119.30146907099697,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        2240
+       ],
+       "extra/n_vox_clean": [
+        199
+       ],
+       "extra/cc_n_in_localize": [
+        199
+       ],
+       "extra/cc_n_in_driver": [
+        199,
+        199
+       ],
+       "extra/cc_n_in_simulate": [
+        195,
+        199,
+        199,
+        180,
+        199,
+        199,
+        199,
+        199,
+        199,
+        199,
+        199,
+        199
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 15535,
+       "collision_detection": 3158
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 3,
+      "pose": [
+       8.881424984535352,
+       7.090906635465668,
+       3.644538247990655
+      ],
+      "t_localize": 11.795057873008773,
+      "t_driver": 0.004905341993435286,
+      "t_simulate": 119.49941134500841,
+      "t_total": 131.29937456001062,
+      "n_vox": 298,
+      "max_conf": 0.10676762284963218,
+      "inside": false,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        272,
+        1248,
+        6272,
+        6824,
+        3528,
+        5512,
+        10504
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0005421019886853173,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.3481006287038326e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 11.192058996995911,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.5639673200057587,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.03035012900363654,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0023245719930855557,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.004610588002833538,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.11957910399360117,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.7711052379891044,
+        "calls": 13
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.018533280992414802,
+        "calls": 8
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0004128080327063799,
+        "calls": 8
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 112.37812969612423,
+        "calls": 4941
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 117.22892955786665,
+        "calls": 2384
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 119.4983376780001,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        5564
+       ],
+       "extra/n_vox_clean": [
+        298
+       ],
+       "extra/cc_n_in_localize": [
+        298
+       ],
+       "extra/cc_n_in_driver": [
+        298,
+        298
+       ],
+       "extra/cc_n_in_simulate": [
+        298,
+        298,
+        298,
+        298,
+        298,
+        298,
+        298,
+        298
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 18298,
+       "collision_detection": 3606
+      },
+      "n_sims": 8
+     }
+    ],
+    "converged": null,
+    "truncated": false,
+    "distance": 0.9686704663314489,
+    "wall_s": 414.5466144759994
+   },
+   {
+    "map": "symmetry_2",
+    "rep": 0,
+    "mode": "deployed",
+    "start": [
+     10.562643318447913,
+     3.822590146554788,
+     2.3147989143871985
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       10.562643318447913,
+       3.822590146554788,
+       2.3147989143871985
+      ],
+      "t_localize": 0.12870351900346577,
+      "t_driver": 0.00039454900252167135,
+      "t_simulate": 21.761470436991658,
+      "t_total": 21.890568504997646,
+      "n_vox": 26,
+      "max_conf": 0.3076923076923077,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        512,
+        2672,
+        2008,
+        280,
+        264,
+        408,
+        824
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000618101010331884,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.36100090155378e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.12361243600025773,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.003177447011694312,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00010690599447116256,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00010283099254593253,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.010961170002701692,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.09105627697135787,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0012469630019040778,
+        "calls": 16
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0003497360012261197,
+        "calls": 16
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 21.12588815485651,
+        "calls": 832
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 21.423114267847268,
+        "calls": 416
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 21.76045460101159,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        350
+       ],
+       "extra/n_vox_clean": [
+        26
+       ],
+       "extra/cc_n_in_localize": [
+        26
+       ],
+       "extra/cc_n_in_driver": [
+        26,
+        26
+       ],
+       "extra/cc_n_in_simulate": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 2080,
+       "collision_detection": 416
+      },
+      "n_sims": 16
+     },
+     {
+      "step": 1,
+      "pose": [
+       10.550228192162384,
+       3.5228471489062785,
+       4.670993404579543
+      ],
+      "t_localize": 0.12704146599571686,
+      "t_driver": 0.0003730489988811314,
+      "t_simulate": 25.086552995009697,
+      "t_total": 25.213967510004295,
+      "n_vox": 30,
+      "max_conf": 0.32828573907041797,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        512,
+        2640,
+        1976,
+        376,
+        312,
+        440,
+        936
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0005566760082729161,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.398099554236978e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.11863730700861197,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.002569549993495457,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0003849380009341985,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 6.531400140374899e-05,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00011181300214957446,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.012421666004229337,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.10364426400337834,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.001269014974241145,
+        "calls": 16
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0002997380215674639,
+        "calls": 16
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 24.355575647132355,
+        "calls": 960
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 24.7002646811452,
+        "calls": 480
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 25.086172371986322,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        312
+       ],
+       "extra/n_vox_clean": [
+        30
+       ],
+       "extra/cc_n_in_localize": [
+        30
+       ],
+       "extra/cc_n_in_driver": [
+        30,
+        30
+       ],
+       "extra/cc_n_in_simulate": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 2400,
+       "collision_detection": 480
+      },
+      "n_sims": 16
+     },
+     {
+      "step": 2,
+      "pose": [
+       10.653464790261173,
+       3.2411696652250495,
+       5.063692486278267
+      ],
+      "t_localize": 0.12013027598732151,
+      "t_driver": 0.0003080690075876191,
+      "t_simulate": 0.0002483480056980625,
+      "t_total": 0.12068669300060719,
+      "n_vox": 12,
+      "max_conf": 0.560870524048633,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        512,
+        2616,
+        1992,
+        136,
+        144,
+        248,
+        544
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000551305987755768,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.461099160835147e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.1135168100008741,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.001152814002125524,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.00020383000082802027,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 3.386900061741471e-05,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 5.0870003178715706e-05,
+        "calls": 2
+       },
+       "extra/n_vox_raw": [
+        197
+       ],
+       "extra/n_vox_clean": [
+        12
+       ],
+       "extra/cc_n_in_localize": [
+        12
+       ],
+       "extra/cc_n_in_driver": [
+        12,
+        12
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16
+      }
+     }
+    ],
+    "converged": true,
+    "truncated": false,
+    "distance": 0.6,
+    "wall_s": 50.930412458998035
+   },
+   {
+    "map": "plus",
+    "rep": 0,
+    "mode": "deployed",
+    "start": [
+     8.94159175103966,
+     7.124006381002376,
+     0.502945594400862
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       8.94159175103966,
+       7.124006381002376,
+       0.502945594400862
+      ],
+      "t_localize": 0.18724825300159864,
+      "t_driver": 0.0007710429927101359,
+      "t_simulate": 23.95058328700543,
+      "t_total": 24.138602582999738,
+      "n_vox": 84,
+      "max_conf": 0.2380952380952382,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1072,
+        4792,
+        3728,
+        1600,
+        1768,
+        2944
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000610342001891695,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.5092005166225135e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.16519317000347655,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.01987023100082297,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.0003666789998533204,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0004721400036942214,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.02198634500382468,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.2772889959596796,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.003175779987941496,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00029881196678616107,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 22.795716246095253,
+        "calls": 1002
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 23.253798843725235,
+        "calls": 1002
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 23.950418881999212,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        992
+       ],
+       "extra/n_vox_clean": [
+        84
+       ],
+       "extra/cc_n_in_localize": [
+        84
+       ],
+       "extra/cc_n_in_driver": [
+        84,
+        84
+       ],
+       "extra/cc_n_in_simulate": [
+        84,
+        84,
+        84,
+        82,
+        84,
+        84,
+        80,
+        84,
+        84,
+        84,
+        84,
+        84
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 6680,
+       "collision_detection": 1344
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 1,
+      "pose": [
+       8.974598747130463,
+       6.825827679199143,
+       4.822635493086827
+      ],
+      "t_localize": 0.15810166999290232,
+      "t_driver": 0.0006321200053207576,
+      "t_simulate": 17.38012722399435,
+      "t_total": 17.538861013992573,
+      "n_vox": 73,
+      "max_conf": 0.2864802545917033,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1024,
+        3400,
+        1640,
+        656,
+        832,
+        1664
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.000546547002159059,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.472200816962868e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.13708084600511938,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.011831066993181594,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.0033991109958151355,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00020299700554460287,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.0003690870071295649,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.019648643006803468,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.2414554720016895,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0024876069655874744,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.0002215730055468157,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 16.339468741993187,
+        "calls": 742
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 16.750839275919134,
+        "calls": 862
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 17.379538677996607,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        752
+       ],
+       "extra/n_vox_clean": [
+        73
+       ],
+       "extra/cc_n_in_localize": [
+        73
+       ],
+       "extra/cc_n_in_driver": [
+        73,
+        73
+       ],
+       "extra/cc_n_in_simulate": [
+        72,
+        72,
+        72,
+        70,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 5776,
+       "collision_detection": 1152
+      },
+      "n_sims": 12
+     },
+     {
+      "step": 2,
+      "pose": [
+       8.676420045327228,
+       6.79282068310834,
+       3.25183916629193
+      ],
+      "t_localize": 0.15152723099163268,
+      "t_driver": 0.0005619730072794482,
+      "t_simulate": 17.78580719800084,
+      "t_total": 17.93789640199975,
+      "n_vox": 63,
+      "max_conf": 0.28540118583053486,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1064,
+        3960,
+        2304,
+        816,
+        872,
+        1632
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0006120829930296168,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.3648004066199064e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.1360872399964137,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.007305769991944544,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.00252799601003062,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00016271999629680067,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00030021699785720557,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.03676788600569125,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.19720148300984874,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.0013543480017688125,
+        "calls": 10
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00019494201114866883,
+        "calls": 10
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 16.88662739812571,
+        "calls": 764
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 17.267114397895057,
+        "calls": 520
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 17.785248966989457,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        578
+       ],
+       "extra/n_vox_clean": [
+        63
+       ],
+       "extra/cc_n_in_localize": [
+        63
+       ],
+       "extra/cc_n_in_driver": [
+        63,
+        63
+       ],
+       "extra/cc_n_in_simulate": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 4336,
+       "collision_detection": 898
+      },
+      "n_sims": 10
+     },
+     {
+      "step": 3,
+      "pose": [
+       8.378241343523994,
+       6.759813687017538,
+       3.25183916629193
+      ],
+      "t_localize": 0.16507233699667268,
+      "t_driver": 0.00056786100321915,
+      "t_simulate": 33.17018127399206,
+      "t_total": 33.33582147199195,
+      "n_vox": 64,
+      "max_conf": 0.2829095862659674,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        256,
+        1056,
+        4016,
+        2648,
+        936,
+        1032,
+        2016
+       ],
+       "iterations_run": 10,
+       "timeout_at": null,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0005440099921543151,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.431400157045573e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 0.148396568998578,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.009046428007422946,
+        "calls": 1
+       },
+       "localize/fusion_2d": {
+        "s": 0.002086225009406917,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.00016249700274784118,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.00030099600553512573,
+        "calls": 2
+       },
+       "simulate/mover.mark_voxels_visited": {
+        "s": 0.03625815600389615,
+        "calls": 1
+       },
+       "simulate/mover._move_voxels_and_normalize_beliefs": {
+        "s": 0.20817893100320362,
+        "calls": 16
+       },
+       "simulate/connectedComponentsWithBeliefs": {
+        "s": 0.00189722899813205,
+        "calls": 12
+       },
+       "simulate/entropy_SE2": {
+        "s": 0.00023416498152073473,
+        "calls": 12
+       },
+       "simulate/mover.point_to_room_edge_distance": {
+        "s": 31.770124374103034,
+        "calls": 1432
+       },
+       "simulate/mover.min_distance_to_neighbor_rooms": {
+        "s": 32.42157240510278,
+        "calls": 716
+       },
+       "simulate/mover.simulate_movements": {
+        "s": 33.16978252099943,
+        "calls": 1
+       },
+       "extra/n_vox_raw": [
+        651
+       ],
+       "extra/n_vox_clean": [
+        64
+       ],
+       "extra/cc_n_in_localize": [
+        64
+       ],
+       "extra/cc_n_in_driver": [
+        64,
+        64
+       ],
+       "extra/cc_n_in_simulate": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        58,
+        58,
+        60
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16,
+       "contains": 4864,
+       "collision_detection": 960
+      },
+      "n_sims": 12
+     }
+    ],
+    "converged": null,
+    "truncated": false,
+    "distance": 1.2,
+    "wall_s": 99.38480145701033
+   },
+   {
+    "map": "apt",
+    "rep": 0,
+    "mode": "deployed",
+    "start": [
+     -1.700115862092729,
+     -3.7099402839557607,
+     0.7807918614992626
+    ],
+    "steps": [
+     {
+      "step": 0,
+      "pose": [
+       -1.700115862092729,
+       -3.7099402839557607,
+       0.7807918614992626
+      ],
+      "t_localize": 1.182955773008871,
+      "t_driver": 0.018496814998798072,
+      "t_simulate": 0.0003256979980506003,
+      "t_total": 1.2017782860057196,
+      "n_vox": 581,
+      "max_conf": 0.8674698795180631,
+      "inside": true,
+      "loc_log": {
+       "iter_counts": [
+        1,
+        8,
+        64,
+        464,
+        2832,
+        12712
+       ],
+       "iterations_run": 6,
+       "timeout_at": 6,
+       "threads": 4
+      },
+      "stages": {
+       "localize/cast_rays": {
+        "s": 0.0005960459966445342,
+        "calls": 1
+       },
+       "localize/Predicate_Fwd2D_Arr": {
+        "s": 4.4832006096839905e-05,
+        "calls": 1
+       },
+       "localize/localize_omp_forkjoin_3d": {
+        "s": 1.0555408320069546,
+        "calls": 1
+       },
+       "localize/cleanup_SE2": {
+        "s": 0.11604186399199534,
+        "calls": 1
+       },
+       "localize/connectedComponentsWithBeliefs": {
+        "s": 0.009150223995675333,
+        "calls": 1
+       },
+       "driver/connectedComponentsWithBeliefs": {
+        "s": 0.018202542007202283,
+        "calls": 2
+       },
+       "extra/n_vox_raw": [
+        2406
+       ],
+       "extra/n_vox_clean": [
+        581
+       ],
+       "extra/cc_n_in_localize": [
+        581
+       ],
+       "extra/cc_n_in_driver": [
+        581,
+        581
+       ]
+      },
+      "env_calls": {
+       "measure_distance": 16
+      }
+     }
+    ],
+    "converged": true,
+    "truncated": false,
+    "distance": 0.0,
+    "wall_s": 1.2058929790073307
+   }
+  ],
+  "profiles": {
+   "square": {
+    "top_tottime": [
+     {
+      "func": "~:0(<built-in method scipy.ndimage._nd_image.euclidean_feature_transform>)",
+      "ncalls": 16303,
+      "tottime": 111.444676834,
+      "cumtime": 111.444676834
+     },
+     {
+      "func": "_morphology.py:2435(distance_transform_edt)",
+      "ncalls": 16303,
+      "tottime": 79.723013298,
+      "cumtime": 277.359453025
+     },
+     {
+      "func": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+      "ncalls": 111779,
+      "tottime": 75.107896948,
+      "cumtime": 75.107896948
+     },
+     {
+      "func": "ChooseMovement.py:54(point_to_room_edge_distance)",
+      "ncalls": 16303,
+      "tottime": 49.021545589000006,
+      "cumtime": 368.749162446
+     },
+     {
+      "func": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+      "ncalls": 32614,
+      "tottime": 31.864314919,
+      "cumtime": 31.864314919
+     },
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 24434,
+      "tottime": 17.704821943000002,
+      "cumtime": 390.26707073100005
+     },
+     {
+      "func": "numeric.py:1726(indices)",
+      "ncalls": 16303,
+      "tottime": 17.342529433000003,
+      "cumtime": 19.422094741000002
+     },
+     {
+      "func": "ChooseMovement.py:264(_compute_neighbor_distances)",
+      "ncalls": 7952,
+      "tottime": 3.596417229,
+      "cumtime": 384.06054412000003
+     },
+     {
+      "func": "numeric.py:2471(array_equal)",
+      "ncalls": 79029,
+      "tottime": 2.347064484,
+      "cumtime": 5.418998785
+     },
+     {
+      "func": "ChooseMovement.py:449(_move_voxels_and_normalize_beliefs)",
+      "ncalls": 61,
+      "tottime": 1.332444833,
+      "cumtime": 2.4708937360000003
+     },
+     {
+      "func": "ChooseMovement.py:147(get_room_at_point)",
+      "ncalls": 16728,
+      "tottime": 1.2390986430000002,
+      "cumtime": 6.9611670750000005
+     },
+     {
+      "func": "~:0(<built-in method numpy.zeros>)",
+      "ncalls": 16303,
+      "tottime": 1.2014843720000001,
+      "cumtime": 1.2014843720000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.empty>)",
+      "ncalls": 16303,
+      "tottime": 1.0060988910000002,
+      "cumtime": 1.0060988910000002
+     },
+     {
+      "func": "ChooseMovement.py:230(get_precomputed_room_distance)",
+      "ncalls": 89676,
+      "tottime": 0.9679608260000001,
+      "cumtime": 1.7587844830000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.sorted>)",
+      "ncalls": 164096,
+      "tottime": 0.9656108790000001,
+      "cumtime": 0.9656108790000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.asarray>)",
+      "ncalls": 158197,
+      "tottime": 0.9243726670000001,
+      "cumtime": 0.9243726670000001
+     },
+     {
+      "func": "~:0(<method 'get' of 'dict' objects>)",
+      "ncalls": 203617,
+      "tottime": 0.8197192640000001,
+      "cumtime": 0.8197192640000001
+     },
+     {
+      "func": "reportviews.py:341(__getitem__)",
+      "ncalls": 114755,
+      "tottime": 0.726120665,
+      "cumtime": 1.159635903
+     },
+     {
+      "func": "<frozen _collections_abc>:804(get)",
+      "ncalls": 105979,
+      "tottime": 0.6385725080000001,
+      "cumtime": 1.712239134
+     },
+     {
+      "func": "~:0(<built-in method numpy.arange>)",
+      "ncalls": 32614,
+      "tottime": 0.6263768200000001,
+      "cumtime": 0.6263768200000001
+     },
+     {
+      "func": "~:0(<method 'all' of 'numpy.ndarray' objects>)",
+      "ncalls": 79029,
+      "tottime": 0.60924444,
+      "cumtime": 1.8996955210000002
+     },
+     {
+      "func": "~:0(<built-in method builtins.isinstance>)",
+      "ncalls": 147563,
+      "tottime": 0.57012909,
+      "cumtime": 0.57012909
+     },
+     {
+      "func": "_methods.py:64(_all)",
+      "ncalls": 79029,
+      "tottime": 0.48771266700000004,
+      "cumtime": 1.290451081
+     },
+     {
+      "func": "graph.py:1343(neighbors)",
+      "ncalls": 74420,
+      "tottime": 0.47781555800000003,
+      "cumtime": 0.7231671780000001
+     },
+     {
+      "func": "fromnumeric.py:86(_wrapreduction_any_all)",
+      "ncalls": 16303,
+      "tottime": 0.41780648600000003,
+      "cumtime": 42.003142548
+     },
+     {
+      "func": "~:0(<method 'reshape' of 'numpy.ndarray' objects>)",
+      "ncalls": 32614,
+      "tottime": 0.379645712,
+      "cumtime": 0.379645712
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 48882,
+      "tottime": 0.337882721,
+      "cumtime": 0.337882721
+     },
+     {
+      "func": "common.py:334(contains)",
+      "ncalls": 58658,
+      "tottime": 0.332130334,
+      "cumtime": 0.332141852
+     },
+     {
+      "func": "~:0(<built-in method numpy.asanyarray>)",
+      "ncalls": 95332,
+      "tottime": 0.311829933,
+      "cumtime": 0.311829933
+     },
+     {
+      "func": "ChooseMovement.py:502(simulate_movements)",
+      "ncalls": 4,
+      "tottime": 0.29980553800000004,
+      "cumtime": 361.989425738
+     },
+     {
+      "func": "fromnumeric.py:2586(all)",
+      "ncalls": 16303,
+      "tottime": 0.29327972900000004,
+      "cumtime": 42.296422277000005
+     },
+     {
+      "func": "ChooseMovement.py:168(world_to_pixel)",
+      "ncalls": 21066,
+      "tottime": 0.29254689300000003,
+      "cumtime": 0.47255394
+     },
+     {
+      "func": "~:0(<method 'add' of 'set' objects>)",
+      "ncalls": 74429,
+      "tottime": 0.276129534,
+      "cumtime": 0.276129534
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 65765,
+      "tottime": 0.269204563,
+      "cumtime": 0.269204563
+     },
+     {
+      "func": "~:0(<method 'popleft' of 'collections.deque' objects>)",
+      "ncalls": 74420,
+      "tottime": 0.260943297,
+      "cumtime": 0.260943297
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 24433,
+      "tottime": 0.260478741,
+      "cumtime": 0.260687813
+     },
+     {
+      "func": "~:0(<built-in method builtins.iter>)",
+      "ncalls": 74420,
+      "tottime": 0.24535162000000002,
+      "cumtime": 0.24535162000000002
+     },
+     {
+      "func": "numeric.py:2452(_array_equal_dispatcher)",
+      "ncalls": 79029,
+      "tottime": 0.23521108000000002,
+      "cumtime": 0.23521108000000002
+     },
+     {
+      "func": "~:0(<method 'append' of 'collections.deque' objects>)",
+      "ncalls": 66637,
+      "tottime": 0.2341338,
+      "cumtime": 0.2341338
+     },
+     {
+      "func": "common.py:338(collision_detection)",
+      "ncalls": 11738,
+      "tottime": 0.218207008,
+      "cumtime": 0.218217601
+     }
+    ],
+    "top_cumtime": [
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 24434,
+      "tottime": 17.704821943000002,
+      "cumtime": 390.26707073100005
+     },
+     {
+      "func": "ChooseMovement.py:335(min_distance_to_neighbor_rooms)",
+      "ncalls": 7952,
+      "tottime": 0.179411273,
+      "cumtime": 384.35459393900004
+     },
+     {
+      "func": "ChooseMovement.py:264(_compute_neighbor_distances)",
+      "ncalls": 7952,
+      "tottime": 3.596417229,
+      "cumtime": 384.06054412000003
+     },
+     {
+      "func": "ChooseMovement.py:54(point_to_room_edge_distance)",
+      "ncalls": 16303,
+      "tottime": 49.021545589000006,
+      "cumtime": 368.749162446
+     },
+     {
+      "func": "ChooseMovement.py:502(simulate_movements)",
+      "ncalls": 4,
+      "tottime": 0.29980553800000004,
+      "cumtime": 361.989425738
+     },
+     {
+      "func": "_morphology.py:2435(distance_transform_edt)",
+      "ncalls": 16303,
+      "tottime": 79.723013298,
+      "cumtime": 277.359453025
+     },
+     {
+      "func": "~:0(<built-in method scipy.ndimage._nd_image.euclidean_feature_transform>)",
+      "ncalls": 16303,
+      "tottime": 111.444676834,
+      "cumtime": 111.444676834
+     },
+     {
+      "func": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+      "ncalls": 111779,
+      "tottime": 75.107896948,
+      "cumtime": 75.107896948
+     },
+     {
+      "func": "fromnumeric.py:2586(all)",
+      "ncalls": 16303,
+      "tottime": 0.29327972900000004,
+      "cumtime": 42.296422277000005
+     },
+     {
+      "func": "fromnumeric.py:86(_wrapreduction_any_all)",
+      "ncalls": 16303,
+      "tottime": 0.41780648600000003,
+      "cumtime": 42.003142548
+     },
+     {
+      "func": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+      "ncalls": 32614,
+      "tottime": 31.864314919,
+      "cumtime": 31.864314919
+     },
+     {
+      "func": "numeric.py:1726(indices)",
+      "ncalls": 16303,
+      "tottime": 17.342529433000003,
+      "cumtime": 19.422094741000002
+     },
+     {
+      "func": "demo_movement.py:74(localize)",
+      "ncalls": 4,
+      "tottime": 0.003270212,
+      "cumtime": 15.271928727
+     },
+     {
+      "func": "ChooseMovement.py:147(get_room_at_point)",
+      "ncalls": 16728,
+      "tottime": 1.2390986430000002,
+      "cumtime": 6.9611670750000005
+     },
+     {
+      "func": "numeric.py:2471(array_equal)",
+      "ncalls": 79029,
+      "tottime": 2.347064484,
+      "cumtime": 5.418998785
+     },
+     {
+      "func": "ChooseMovement.py:449(_move_voxels_and_normalize_beliefs)",
+      "ncalls": 61,
+      "tottime": 1.332444833,
+      "cumtime": 2.4708937360000003
+     },
+     {
+      "func": "~:0(<method 'all' of 'numpy.ndarray' objects>)",
+      "ncalls": 79029,
+      "tottime": 0.60924444,
+      "cumtime": 1.8996955210000002
+     },
+     {
+      "func": "ChooseMovement.py:230(get_precomputed_room_distance)",
+      "ncalls": 89676,
+      "tottime": 0.9679608260000001,
+      "cumtime": 1.7587844830000001
+     },
+     {
+      "func": "<frozen _collections_abc>:804(get)",
+      "ncalls": 105979,
+      "tottime": 0.6385725080000001,
+      "cumtime": 1.712239134
+     },
+     {
+      "func": "_methods.py:64(_all)",
+      "ncalls": 79029,
+      "tottime": 0.48771266700000004,
+      "cumtime": 1.290451081
+     },
+     {
+      "func": "~:0(<built-in method numpy.zeros>)",
+      "ncalls": 16303,
+      "tottime": 1.2014843720000001,
+      "cumtime": 1.2014843720000001
+     },
+     {
+      "func": "reportviews.py:341(__getitem__)",
+      "ncalls": 114755,
+      "tottime": 0.726120665,
+      "cumtime": 1.159635903
+     },
+     {
+      "func": "~:0(<built-in method numpy.empty>)",
+      "ncalls": 16303,
+      "tottime": 1.0060988910000002,
+      "cumtime": 1.0060988910000002
+     },
+     {
+      "func": "~:0(<built-in method builtins.sorted>)",
+      "ncalls": 164096,
+      "tottime": 0.9656108790000001,
+      "cumtime": 0.9656108790000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.asarray>)",
+      "ncalls": 158197,
+      "tottime": 0.9243726670000001,
+      "cumtime": 0.9243726670000001
+     },
+     {
+      "func": "~:0(<method 'get' of 'dict' objects>)",
+      "ncalls": 203617,
+      "tottime": 0.8197192640000001,
+      "cumtime": 0.8197192640000001
+     },
+     {
+      "func": "graph.py:1343(neighbors)",
+      "ncalls": 74420,
+      "tottime": 0.47781555800000003,
+      "cumtime": 0.7231671780000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.arange>)",
+      "ncalls": 32614,
+      "tottime": 0.6263768200000001,
+      "cumtime": 0.6263768200000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.isinstance>)",
+      "ncalls": 147563,
+      "tottime": 0.57012909,
+      "cumtime": 0.57012909
+     },
+     {
+      "func": "ChooseMovement.py:168(world_to_pixel)",
+      "ncalls": 21066,
+      "tottime": 0.29254689300000003,
+      "cumtime": 0.47255394
+     },
+     {
+      "func": "~:0(<method 'reshape' of 'numpy.ndarray' objects>)",
+      "ncalls": 32614,
+      "tottime": 0.379645712,
+      "cumtime": 0.379645712
+     },
+     {
+      "func": "ChooseMovement.py:398(mark_voxels_visited)",
+      "ncalls": 4,
+      "tottime": 0.014171368,
+      "cumtime": 0.3401115
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 48882,
+      "tottime": 0.337882721,
+      "cumtime": 0.337882721
+     },
+     {
+      "func": "common.py:334(contains)",
+      "ncalls": 58658,
+      "tottime": 0.332130334,
+      "cumtime": 0.332141852
+     },
+     {
+      "func": "shape_base.py:19(atleast_1d)",
+      "ncalls": 16303,
+      "tottime": 0.193674023,
+      "cumtime": 0.323392414
+     },
+     {
+      "func": "~:0(<built-in method numpy.asanyarray>)",
+      "ncalls": 95332,
+      "tottime": 0.311829933,
+      "cumtime": 0.311829933
+     },
+     {
+      "func": "~:0(<method 'add' of 'set' objects>)",
+      "ncalls": 74429,
+      "tottime": 0.276129534,
+      "cumtime": 0.276129534
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 65765,
+      "tottime": 0.269204563,
+      "cumtime": 0.269204563
+     },
+     {
+      "func": "~:0(<method 'popleft' of 'collections.deque' objects>)",
+      "ncalls": 74420,
+      "tottime": 0.260943297,
+      "cumtime": 0.260943297
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 24433,
+      "tottime": 0.260478741,
+      "cumtime": 0.260687813
+     }
+    ]
+   },
+   "symmetry_2": {
+    "top_tottime": [
+     {
+      "func": "~:0(<built-in method scipy.ndimage._nd_image.euclidean_feature_transform>)",
+      "ncalls": 1792,
+      "tottime": 17.814737921000003,
+      "cumtime": 17.814737921000003
+     },
+     {
+      "func": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+      "ncalls": 11978,
+      "tottime": 8.366351293000001,
+      "cumtime": 8.366351293000001
+     },
+     {
+      "func": "_morphology.py:2435(distance_transform_edt)",
+      "ncalls": 1792,
+      "tottime": 7.862871299000001,
+      "cumtime": 35.267105316000006
+     },
+     {
+      "func": "ChooseMovement.py:54(point_to_room_edge_distance)",
+      "ncalls": 1792,
+      "tottime": 5.22228426,
+      "cumtime": 45.278433334000006
+     },
+     {
+      "func": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+      "ncalls": 3589,
+      "tottime": 3.5169549520000003,
+      "cumtime": 3.5169549520000003
+     },
+     {
+      "func": "numeric.py:1726(indices)",
+      "ncalls": 1792,
+      "tottime": 1.9006628280000002,
+      "cumtime": 2.162233479
+     },
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 2811,
+      "tottime": 0.606188005,
+      "cumtime": 47.213568290000005
+     },
+     {
+      "func": "numeric.py:2471(array_equal)",
+      "ncalls": 8316,
+      "tottime": 0.249065271,
+      "cumtime": 0.573795311
+     },
+     {
+      "func": "~:0(<built-in method numpy.zeros>)",
+      "ncalls": 1792,
+      "tottime": 0.22536275100000003,
+      "cumtime": 0.22536275100000003
+     },
+     {
+      "func": "~:0(<built-in method numpy.empty>)",
+      "ncalls": 1792,
+      "tottime": 0.144807027,
+      "cumtime": 0.144807027
+     },
+     {
+      "func": "ChooseMovement.py:147(get_room_at_point)",
+      "ncalls": 1848,
+      "tottime": 0.134382399,
+      "cumtime": 0.740734992
+     },
+     {
+      "func": "ChooseMovement.py:264(_compute_neighbor_distances)",
+      "ncalls": 896,
+      "tottime": 0.104319033,
+      "cumtime": 46.069796058
+     },
+     {
+      "func": "ChooseMovement.py:449(_move_voxels_and_normalize_beliefs)",
+      "ncalls": 32,
+      "tottime": 0.10276154400000001,
+      "cumtime": 0.19397201
+     },
+     {
+      "func": "~:0(<built-in method numpy.asarray>)",
+      "ncalls": 16706,
+      "tottime": 0.09890658100000001,
+      "cumtime": 0.09890658100000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.arange>)",
+      "ncalls": 3589,
+      "tottime": 0.068999011,
+      "cumtime": 0.068999011
+     },
+     {
+      "func": "~:0(<method 'all' of 'numpy.ndarray' objects>)",
+      "ncalls": 8316,
+      "tottime": 0.064488061,
+      "cumtime": 0.20036841500000002
+     },
+     {
+      "func": "_methods.py:64(_all)",
+      "ncalls": 8316,
+      "tottime": 0.051384723,
+      "cumtime": 0.135880354
+     },
+     {
+      "func": "fromnumeric.py:86(_wrapreduction_any_all)",
+      "ncalls": 1792,
+      "tottime": 0.045041848,
+      "cumtime": 4.748981844
+     },
+     {
+      "func": "ChooseMovement.py:502(simulate_movements)",
+      "ncalls": 2,
+      "tottime": 0.042309029000000005,
+      "cumtime": 46.846494494000005
+     },
+     {
+      "func": "~:0(<method 'reshape' of 'numpy.ndarray' objects>)",
+      "ncalls": 3589,
+      "tottime": 0.040621328000000005,
+      "cumtime": 0.040621328000000005
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 5634,
+      "tottime": 0.038267022000000005,
+      "cumtime": 0.038267022000000005
+     },
+     {
+      "func": "~:0(<built-in method numpy.asanyarray>)",
+      "ncalls": 10108,
+      "tottime": 0.032959241,
+      "cumtime": 0.032959241
+     },
+     {
+      "func": "fromnumeric.py:2586(all)",
+      "ncalls": 1792,
+      "tottime": 0.031726658000000005,
+      "cumtime": 4.780708502
+     },
+     {
+      "func": "~:0(<built-in method builtins.isinstance>)",
+      "ncalls": 6452,
+      "tottime": 0.030937785000000002,
+      "cumtime": 0.030937785000000002
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 7565,
+      "tottime": 0.030452862,
+      "cumtime": 0.030452862
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 2811,
+      "tottime": 0.029045523,
+      "cumtime": 0.029168021000000002
+     },
+     {
+      "func": "ChooseMovement.py:168(world_to_pixel)",
+      "ncalls": 1848,
+      "tottime": 0.027193031000000003,
+      "cumtime": 0.043961311
+     },
+     {
+      "func": "common.py:334(contains)",
+      "ncalls": 4480,
+      "tottime": 0.026031266,
+      "cumtime": 0.026037044000000002
+     },
+     {
+      "func": "numeric.py:2452(_array_equal_dispatcher)",
+      "ncalls": 8316,
+      "tottime": 0.025207148000000002,
+      "cumtime": 0.025207148000000002
+     },
+     {
+      "func": "reportviews.py:341(__getitem__)",
+      "ncalls": 2744,
+      "tottime": 0.022074068000000002,
+      "cumtime": 0.037092447
+     },
+     {
+      "func": "ChooseMovement.py:335(min_distance_to_neighbor_rooms)",
+      "ncalls": 896,
+      "tottime": 0.021872274,
+      "cumtime": 46.106146942
+     },
+     {
+      "func": "~:0(<method 'append' of 'list' objects>)",
+      "ncalls": 3663,
+      "tottime": 0.021582663000000002,
+      "cumtime": 0.021582663000000002
+     },
+     {
+      "func": "shape_base.py:19(atleast_1d)",
+      "ncalls": 1792,
+      "tottime": 0.021467903,
+      "cumtime": 0.035445302000000005
+     },
+     {
+      "func": "common.py:338(collision_detection)",
+      "ncalls": 896,
+      "tottime": 0.016874769,
+      "cumtime": 0.016880083
+     },
+     {
+      "func": "ChooseMovement.py:372(_voxel_midpoint)",
+      "ncalls": 2688,
+      "tottime": 0.016817435000000002,
+      "cumtime": 0.016817435000000002
+     },
+     {
+      "func": "~:0(<built-in method builtins.round>)",
+      "ncalls": 3696,
+      "tottime": 0.01676828,
+      "cumtime": 0.01676828
+     },
+     {
+      "func": "~:0(<method 'items' of 'dict' objects>)",
+      "ncalls": 3724,
+      "tottime": 0.016284728000000002,
+      "cumtime": 0.016284728000000002
+     },
+     {
+      "func": "ChooseMovement.py:363(_translate_voxel)",
+      "ncalls": 896,
+      "tottime": 0.014010697,
+      "cumtime": 0.014010697
+     },
+     {
+      "func": "<frozen _collections_abc>:804(get)",
+      "ncalls": 1792,
+      "tottime": 0.013526927000000001,
+      "cumtime": 0.041256964
+     },
+     {
+      "func": "~:0(<built-in method builtins.sorted>)",
+      "ncalls": 896,
+      "tottime": 0.013349765000000001,
+      "cumtime": 0.013349765000000001
+     }
+    ],
+    "top_cumtime": [
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 2811,
+      "tottime": 0.606188005,
+      "cumtime": 47.213568290000005
+     },
+     {
+      "func": "ChooseMovement.py:502(simulate_movements)",
+      "ncalls": 2,
+      "tottime": 0.042309029000000005,
+      "cumtime": 46.846494494000005
+     },
+     {
+      "func": "ChooseMovement.py:335(min_distance_to_neighbor_rooms)",
+      "ncalls": 896,
+      "tottime": 0.021872274,
+      "cumtime": 46.106146942
+     },
+     {
+      "func": "ChooseMovement.py:264(_compute_neighbor_distances)",
+      "ncalls": 896,
+      "tottime": 0.104319033,
+      "cumtime": 46.069796058
+     },
+     {
+      "func": "ChooseMovement.py:54(point_to_room_edge_distance)",
+      "ncalls": 1792,
+      "tottime": 5.22228426,
+      "cumtime": 45.278433334000006
+     },
+     {
+      "func": "_morphology.py:2435(distance_transform_edt)",
+      "ncalls": 1792,
+      "tottime": 7.862871299000001,
+      "cumtime": 35.267105316000006
+     },
+     {
+      "func": "~:0(<built-in method scipy.ndimage._nd_image.euclidean_feature_transform>)",
+      "ncalls": 1792,
+      "tottime": 17.814737921000003,
+      "cumtime": 17.814737921000003
+     },
+     {
+      "func": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+      "ncalls": 11978,
+      "tottime": 8.366351293000001,
+      "cumtime": 8.366351293000001
+     },
+     {
+      "func": "fromnumeric.py:2586(all)",
+      "ncalls": 1792,
+      "tottime": 0.031726658000000005,
+      "cumtime": 4.780708502
+     },
+     {
+      "func": "fromnumeric.py:86(_wrapreduction_any_all)",
+      "ncalls": 1792,
+      "tottime": 0.045041848,
+      "cumtime": 4.748981844
+     },
+     {
+      "func": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+      "ncalls": 3589,
+      "tottime": 3.5169549520000003,
+      "cumtime": 3.5169549520000003
+     },
+     {
+      "func": "numeric.py:1726(indices)",
+      "ncalls": 1792,
+      "tottime": 1.9006628280000002,
+      "cumtime": 2.162233479
+     },
+     {
+      "func": "ChooseMovement.py:147(get_room_at_point)",
+      "ncalls": 1848,
+      "tottime": 0.134382399,
+      "cumtime": 0.740734992
+     },
+     {
+      "func": "numeric.py:2471(array_equal)",
+      "ncalls": 8316,
+      "tottime": 0.249065271,
+      "cumtime": 0.573795311
+     },
+     {
+      "func": "demo_movement.py:74(localize)",
+      "ncalls": 3,
+      "tottime": 0.00114887,
+      "cumtime": 0.37528260500000005
+     },
+     {
+      "func": "~:0(<built-in method numpy.zeros>)",
+      "ncalls": 1792,
+      "tottime": 0.22536275100000003,
+      "cumtime": 0.22536275100000003
+     },
+     {
+      "func": "~:0(<method 'all' of 'numpy.ndarray' objects>)",
+      "ncalls": 8316,
+      "tottime": 0.064488061,
+      "cumtime": 0.20036841500000002
+     },
+     {
+      "func": "ChooseMovement.py:449(_move_voxels_and_normalize_beliefs)",
+      "ncalls": 32,
+      "tottime": 0.10276154400000001,
+      "cumtime": 0.19397201
+     },
+     {
+      "func": "~:0(<built-in method numpy.empty>)",
+      "ncalls": 1792,
+      "tottime": 0.144807027,
+      "cumtime": 0.144807027
+     },
+     {
+      "func": "_methods.py:64(_all)",
+      "ncalls": 8316,
+      "tottime": 0.051384723,
+      "cumtime": 0.135880354
+     },
+     {
+      "func": "~:0(<built-in method numpy.asarray>)",
+      "ncalls": 16706,
+      "tottime": 0.09890658100000001,
+      "cumtime": 0.09890658100000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.arange>)",
+      "ncalls": 3589,
+      "tottime": 0.068999011,
+      "cumtime": 0.068999011
+     },
+     {
+      "func": "ChooseMovement.py:168(world_to_pixel)",
+      "ncalls": 1848,
+      "tottime": 0.027193031000000003,
+      "cumtime": 0.043961311
+     },
+     {
+      "func": "<frozen _collections_abc>:804(get)",
+      "ncalls": 1792,
+      "tottime": 0.013526927000000001,
+      "cumtime": 0.041256964
+     },
+     {
+      "func": "~:0(<method 'reshape' of 'numpy.ndarray' objects>)",
+      "ncalls": 3589,
+      "tottime": 0.040621328000000005,
+      "cumtime": 0.040621328000000005
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 5634,
+      "tottime": 0.038267022000000005,
+      "cumtime": 0.038267022000000005
+     },
+     {
+      "func": "reportviews.py:341(__getitem__)",
+      "ncalls": 2744,
+      "tottime": 0.022074068000000002,
+      "cumtime": 0.037092447
+     },
+     {
+      "func": "shape_base.py:19(atleast_1d)",
+      "ncalls": 1792,
+      "tottime": 0.021467903,
+      "cumtime": 0.035445302000000005
+     },
+     {
+      "func": "~:0(<built-in method numpy.asanyarray>)",
+      "ncalls": 10108,
+      "tottime": 0.032959241,
+      "cumtime": 0.032959241
+     },
+     {
+      "func": "~:0(<built-in method builtins.isinstance>)",
+      "ncalls": 6452,
+      "tottime": 0.030937785000000002,
+      "cumtime": 0.030937785000000002
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 7565,
+      "tottime": 0.030452862,
+      "cumtime": 0.030452862
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 2811,
+      "tottime": 0.029045523,
+      "cumtime": 0.029168021000000002
+     },
+     {
+      "func": "common.py:334(contains)",
+      "ncalls": 4480,
+      "tottime": 0.026031266,
+      "cumtime": 0.026037044000000002
+     },
+     {
+      "func": "numeric.py:2452(_array_equal_dispatcher)",
+      "ncalls": 8316,
+      "tottime": 0.025207148000000002,
+      "cumtime": 0.025207148000000002
+     },
+     {
+      "func": "ChooseMovement.py:398(mark_voxels_visited)",
+      "ncalls": 2,
+      "tottime": 0.001013339,
+      "cumtime": 0.023348300000000002
+     },
+     {
+      "func": "~:0(<method 'append' of 'list' objects>)",
+      "ncalls": 3663,
+      "tottime": 0.021582663000000002,
+      "cumtime": 0.021582663000000002
+     },
+     {
+      "func": "common.py:338(collision_detection)",
+      "ncalls": 896,
+      "tottime": 0.016874769,
+      "cumtime": 0.016880083
+     },
+     {
+      "func": "ChooseMovement.py:372(_voxel_midpoint)",
+      "ncalls": 2688,
+      "tottime": 0.016817435000000002,
+      "cumtime": 0.016817435000000002
+     },
+     {
+      "func": "~:0(<built-in method builtins.round>)",
+      "ncalls": 3696,
+      "tottime": 0.01676828,
+      "cumtime": 0.01676828
+     },
+     {
+      "func": "~:0(<method 'items' of 'dict' objects>)",
+      "ncalls": 3724,
+      "tottime": 0.016284728000000002,
+      "cumtime": 0.016284728000000002
+     }
+    ]
+   },
+   "plus": {
+    "top_tottime": [
+     {
+      "func": "~:0(<built-in method scipy.ndimage._nd_image.euclidean_feature_transform>)",
+      "ncalls": 3940,
+      "tottime": 25.436450778,
+      "cumtime": 25.436450778
+     },
+     {
+      "func": "_morphology.py:2435(distance_transform_edt)",
+      "ncalls": 3940,
+      "tottime": 19.147431395,
+      "cumtime": 65.63750690900001
+     },
+     {
+      "func": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+      "ncalls": 33290,
+      "tottime": 18.060750977,
+      "cumtime": 18.060750977
+     },
+     {
+      "func": "ChooseMovement.py:54(point_to_room_edge_distance)",
+      "ncalls": 3940,
+      "tottime": 11.524898405,
+      "cumtime": 87.324281129
+     },
+     {
+      "func": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+      "ncalls": 7888,
+      "tottime": 7.679498055000001,
+      "cumtime": 7.679498055000001
+     },
+     {
+      "func": "numeric.py:1726(indices)",
+      "ncalls": 3940,
+      "tottime": 4.14990124,
+      "cumtime": 4.733445796000001
+     },
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 7235,
+      "tottime": 1.2276803470000002,
+      "cumtime": 92.93455344200001
+     },
+     {
+      "func": "numeric.py:2471(array_equal)",
+      "ncalls": 25260,
+      "tottime": 0.759515201,
+      "cumtime": 1.7537322180000001
+     },
+     {
+      "func": "~:0(<built-in method numpy.zeros>)",
+      "ncalls": 3940,
+      "tottime": 0.591836409,
+      "cumtime": 0.591836409
+     },
+     {
+      "func": "ChooseMovement.py:449(_move_voxels_and_normalize_beliefs)",
+      "ncalls": 64,
+      "tottime": 0.49586663500000006,
+      "cumtime": 0.9227564250000001
+     },
+     {
+      "func": "ChooseMovement.py:147(get_room_at_point)",
+      "ncalls": 6484,
+      "tottime": 0.421804683,
+      "cumtime": 2.276803298
+     },
+     {
+      "func": "~:0(<built-in method numpy.empty>)",
+      "ncalls": 3940,
+      "tottime": 0.322435101,
+      "cumtime": 0.322435101
+     },
+     {
+      "func": "ChooseMovement.py:264(_compute_neighbor_distances)",
+      "ncalls": 3100,
+      "tottime": 0.306485652,
+      "cumtime": 89.518653838
+     },
+     {
+      "func": "~:0(<built-in method numpy.asarray>)",
+      "ncalls": 50665,
+      "tottime": 0.30166628500000003,
+      "cumtime": 0.30166628500000003
+     },
+     {
+      "func": "~:0(<method 'all' of 'numpy.ndarray' objects>)",
+      "ncalls": 25260,
+      "tottime": 0.196561587,
+      "cumtime": 0.61432931
+     },
+     {
+      "func": "_methods.py:64(_all)",
+      "ncalls": 25260,
+      "tottime": 0.157100594,
+      "cumtime": 0.41776772300000004
+     },
+     {
+      "func": "~:0(<built-in method numpy.arange>)",
+      "ncalls": 7888,
+      "tottime": 0.154888002,
+      "cumtime": 0.154888002
+     },
+     {
+      "func": "ChooseMovement.py:502(simulate_movements)",
+      "ncalls": 4,
+      "tottime": 0.13388214,
+      "cumtime": 92.284877253
+     },
+     {
+      "func": "common.py:334(contains)",
+      "ncalls": 21656,
+      "tottime": 0.12332928700000001,
+      "cumtime": 0.123340768
+     },
+     {
+      "func": "ChooseMovement.py:168(world_to_pixel)",
+      "ncalls": 7928,
+      "tottime": 0.11097730400000001,
+      "cumtime": 0.178405521
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 14486,
+      "tottime": 0.095766895,
+      "cumtime": 0.095766895
+     },
+     {
+      "func": "fromnumeric.py:86(_wrapreduction_any_all)",
+      "ncalls": 3940,
+      "tottime": 0.09576326,
+      "cumtime": 10.078823772
+     },
+     {
+      "func": "~:0(<built-in method numpy.asanyarray>)",
+      "ncalls": 29200,
+      "tottime": 0.094678315,
+      "cumtime": 0.094678315
+     },
+     {
+      "func": "~:0(<method 'reshape' of 'numpy.ndarray' objects>)",
+      "ncalls": 7888,
+      "tottime": 0.09058906400000001,
+      "cumtime": 0.09058906400000001
+     },
+     {
+      "func": "common.py:338(collision_detection)",
+      "ncalls": 4354,
+      "tottime": 0.080448525,
+      "cumtime": 0.080458877
+     },
+     {
+      "func": "numeric.py:2452(_array_equal_dispatcher)",
+      "ncalls": 25260,
+      "tottime": 0.07538318000000001,
+      "cumtime": 0.07538318000000001
+     },
+     {
+      "func": "ChooseMovement.py:335(min_distance_to_neighbor_rooms)",
+      "ncalls": 3100,
+      "tottime": 0.072033278,
+      "cumtime": 89.63435057800001
+     },
+     {
+      "func": "~:0(<built-in method builtins.isinstance>)",
+      "ncalls": 15679,
+      "tottime": 0.07166944800000001,
+      "cumtime": 0.07166944800000001
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 7235,
+      "tottime": 0.070179605,
+      "cumtime": 0.07038149
+     },
+     {
+      "func": "ChooseMovement.py:372(_voxel_midpoint)",
+      "ncalls": 12188,
+      "tottime": 0.069034807,
+      "cumtime": 0.069034807
+     },
+     {
+      "func": "ChooseMovement.py:363(_translate_voxel)",
+      "ncalls": 4544,
+      "tottime": 0.06762185100000001,
+      "cumtime": 0.06762185100000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.round>)",
+      "ncalls": 15856,
+      "tottime": 0.067428217,
+      "cumtime": 0.067428217
+     },
+     {
+      "func": "fromnumeric.py:2586(all)",
+      "ncalls": 3940,
+      "tottime": 0.066937974,
+      "cumtime": 10.145761746
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 16358,
+      "tottime": 0.065726983,
+      "cumtime": 0.065726983
+     },
+     {
+      "func": "~:0(<method 'append' of 'list' objects>)",
+      "ncalls": 11550,
+      "tottime": 0.057172525,
+      "cumtime": 0.057172525
+     },
+     {
+      "func": "reportviews.py:341(__getitem__)",
+      "ncalls": 7584,
+      "tottime": 0.056977453000000004,
+      "cumtime": 0.095194469
+     },
+     {
+      "func": "~:0(<built-in method builtins.sorted>)",
+      "ncalls": 4492,
+      "tottime": 0.050957144,
+      "cumtime": 0.050957144
+     },
+     {
+      "func": "shape_base.py:19(atleast_1d)",
+      "ncalls": 3940,
+      "tottime": 0.047216975,
+      "cumtime": 0.077727882
+     },
+     {
+      "func": "~:0(<method 'items' of 'dict' objects>)",
+      "ncalls": 10583,
+      "tottime": 0.044231147000000005,
+      "cumtime": 0.044231147000000005
+     },
+     {
+      "func": "~:0(<method 'get' of 'dict' objects>)",
+      "ncalls": 7602,
+      "tottime": 0.034007691,
+      "cumtime": 0.034007691
+     }
+    ],
+    "top_cumtime": [
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 7235,
+      "tottime": 1.2276803470000002,
+      "cumtime": 92.93455344200001
+     },
+     {
+      "func": "ChooseMovement.py:502(simulate_movements)",
+      "ncalls": 4,
+      "tottime": 0.13388214,
+      "cumtime": 92.284877253
+     },
+     {
+      "func": "ChooseMovement.py:335(min_distance_to_neighbor_rooms)",
+      "ncalls": 3100,
+      "tottime": 0.072033278,
+      "cumtime": 89.63435057800001
+     },
+     {
+      "func": "ChooseMovement.py:264(_compute_neighbor_distances)",
+      "ncalls": 3100,
+      "tottime": 0.306485652,
+      "cumtime": 89.518653838
+     },
+     {
+      "func": "ChooseMovement.py:54(point_to_room_edge_distance)",
+      "ncalls": 3940,
+      "tottime": 11.524898405,
+      "cumtime": 87.324281129
+     },
+     {
+      "func": "_morphology.py:2435(distance_transform_edt)",
+      "ncalls": 3940,
+      "tottime": 19.147431395,
+      "cumtime": 65.63750690900001
+     },
+     {
+      "func": "~:0(<built-in method scipy.ndimage._nd_image.euclidean_feature_transform>)",
+      "ncalls": 3940,
+      "tottime": 25.436450778,
+      "cumtime": 25.436450778
+     },
+     {
+      "func": "~:0(<method 'reduce' of 'numpy.ufunc' objects>)",
+      "ncalls": 33290,
+      "tottime": 18.060750977,
+      "cumtime": 18.060750977
+     },
+     {
+      "func": "fromnumeric.py:2586(all)",
+      "ncalls": 3940,
+      "tottime": 0.066937974,
+      "cumtime": 10.145761746
+     },
+     {
+      "func": "fromnumeric.py:86(_wrapreduction_any_all)",
+      "ncalls": 3940,
+      "tottime": 0.09576326,
+      "cumtime": 10.078823772
+     },
+     {
+      "func": "~:0(<method 'astype' of 'numpy.ndarray' objects>)",
+      "ncalls": 7888,
+      "tottime": 7.679498055000001,
+      "cumtime": 7.679498055000001
+     },
+     {
+      "func": "numeric.py:1726(indices)",
+      "ncalls": 3940,
+      "tottime": 4.14990124,
+      "cumtime": 4.733445796000001
+     },
+     {
+      "func": "ChooseMovement.py:147(get_room_at_point)",
+      "ncalls": 6484,
+      "tottime": 0.421804683,
+      "cumtime": 2.276803298
+     },
+     {
+      "func": "numeric.py:2471(array_equal)",
+      "ncalls": 25260,
+      "tottime": 0.759515201,
+      "cumtime": 1.7537322180000001
+     },
+     {
+      "func": "ChooseMovement.py:449(_move_voxels_and_normalize_beliefs)",
+      "ncalls": 64,
+      "tottime": 0.49586663500000006,
+      "cumtime": 0.9227564250000001
+     },
+     {
+      "func": "demo_movement.py:74(localize)",
+      "ncalls": 4,
+      "tottime": 0.0020686330000000003,
+      "cumtime": 0.661265078
+     },
+     {
+      "func": "~:0(<method 'all' of 'numpy.ndarray' objects>)",
+      "ncalls": 25260,
+      "tottime": 0.196561587,
+      "cumtime": 0.61432931
+     },
+     {
+      "func": "~:0(<built-in method numpy.zeros>)",
+      "ncalls": 3940,
+      "tottime": 0.591836409,
+      "cumtime": 0.591836409
+     },
+     {
+      "func": "_methods.py:64(_all)",
+      "ncalls": 25260,
+      "tottime": 0.157100594,
+      "cumtime": 0.41776772300000004
+     },
+     {
+      "func": "~:0(<built-in method numpy.empty>)",
+      "ncalls": 3940,
+      "tottime": 0.322435101,
+      "cumtime": 0.322435101
+     },
+     {
+      "func": "~:0(<built-in method numpy.asarray>)",
+      "ncalls": 50665,
+      "tottime": 0.30166628500000003,
+      "cumtime": 0.30166628500000003
+     },
+     {
+      "func": "ChooseMovement.py:168(world_to_pixel)",
+      "ncalls": 7928,
+      "tottime": 0.11097730400000001,
+      "cumtime": 0.178405521
+     },
+     {
+      "func": "~:0(<built-in method numpy.arange>)",
+      "ncalls": 7888,
+      "tottime": 0.154888002,
+      "cumtime": 0.154888002
+     },
+     {
+      "func": "common.py:334(contains)",
+      "ncalls": 21656,
+      "tottime": 0.12332928700000001,
+      "cumtime": 0.123340768
+     },
+     {
+      "func": "ChooseMovement.py:398(mark_voxels_visited)",
+      "ncalls": 4,
+      "tottime": 0.004625103,
+      "cumtime": 0.114595051
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 14486,
+      "tottime": 0.095766895,
+      "cumtime": 0.095766895
+     },
+     {
+      "func": "reportviews.py:341(__getitem__)",
+      "ncalls": 7584,
+      "tottime": 0.056977453000000004,
+      "cumtime": 0.095194469
+     },
+     {
+      "func": "~:0(<built-in method numpy.asanyarray>)",
+      "ncalls": 29200,
+      "tottime": 0.094678315,
+      "cumtime": 0.094678315
+     },
+     {
+      "func": "<frozen _collections_abc>:804(get)",
+      "ncalls": 4216,
+      "tottime": 0.030849875000000002,
+      "cumtime": 0.09283931100000001
+     },
+     {
+      "func": "~:0(<method 'reshape' of 'numpy.ndarray' objects>)",
+      "ncalls": 7888,
+      "tottime": 0.09058906400000001,
+      "cumtime": 0.09058906400000001
+     },
+     {
+      "func": "common.py:338(collision_detection)",
+      "ncalls": 4354,
+      "tottime": 0.080448525,
+      "cumtime": 0.080458877
+     },
+     {
+      "func": "shape_base.py:19(atleast_1d)",
+      "ncalls": 3940,
+      "tottime": 0.047216975,
+      "cumtime": 0.077727882
+     },
+     {
+      "func": "numeric.py:2452(_array_equal_dispatcher)",
+      "ncalls": 25260,
+      "tottime": 0.07538318000000001,
+      "cumtime": 0.07538318000000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.isinstance>)",
+      "ncalls": 15679,
+      "tottime": 0.07166944800000001,
+      "cumtime": 0.07166944800000001
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 7235,
+      "tottime": 0.070179605,
+      "cumtime": 0.07038149
+     },
+     {
+      "func": "ChooseMovement.py:372(_voxel_midpoint)",
+      "ncalls": 12188,
+      "tottime": 0.069034807,
+      "cumtime": 0.069034807
+     },
+     {
+      "func": "ChooseMovement.py:363(_translate_voxel)",
+      "ncalls": 4544,
+      "tottime": 0.06762185100000001,
+      "cumtime": 0.06762185100000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.round>)",
+      "ncalls": 15856,
+      "tottime": 0.067428217,
+      "cumtime": 0.067428217
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 16358,
+      "tottime": 0.065726983,
+      "cumtime": 0.065726983
+     },
+     {
+      "func": "~:0(<method 'append' of 'list' objects>)",
+      "ncalls": 11550,
+      "tottime": 0.057172525,
+      "cumtime": 0.057172525
+     }
+    ]
+   },
+   "apt": {
+    "top_tottime": [
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 7,
+      "tottime": 1.199038534,
+      "cumtime": 1.2000669800000001
+     },
+     {
+      "func": "~:0(<built-in method posix.open>)",
+      "ncalls": 2,
+      "tottime": 0.000832282,
+      "cumtime": 0.000832282
+     },
+     {
+      "func": "demo_movement.py:74(localize)",
+      "ncalls": 1,
+      "tottime": 0.0006834520000000001,
+      "cumtime": 1.182760073
+     },
+     {
+      "func": "~:0(<built-in method posix.unlink>)",
+      "ncalls": 1,
+      "tottime": 0.0005954900000000001,
+      "cumtime": 0.0005954900000000001
+     },
+     {
+      "func": "~:0(<built-in method posix.dup2>)",
+      "ncalls": 2,
+      "tottime": 0.000504381,
+      "cumtime": 0.000504381
+     },
+     {
+      "func": "~:0(<built-in method _io.open>)",
+      "ncalls": 2,
+      "tottime": 0.00031445800000000004,
+      "cumtime": 0.0021513170000000002
+     },
+     {
+      "func": "common.py:129(capture_native_stdout)",
+      "ncalls": 2,
+      "tottime": 0.000274587,
+      "cumtime": 0.003316335
+     },
+     {
+      "func": "~:0(<method 'disable' of '_lsprof.Profiler' objects>)",
+      "ncalls": 1,
+      "tottime": 0.00023138500000000002,
+      "cumtime": 0.00023138500000000002
+     },
+     {
+      "func": "function_base.py:27(linspace)",
+      "ncalls": 1,
+      "tottime": 0.000179017,
+      "cumtime": 0.00026207
+     },
+     {
+      "func": "demo_movement.py:69(cast_rays)",
+      "ncalls": 1,
+      "tottime": 0.000169975,
+      "cumtime": 0.0005800460000000001
+     },
+     {
+      "func": "common.py:342(measure_distance)",
+      "ncalls": 16,
+      "tottime": 0.00012603900000000002,
+      "cumtime": 0.000128983
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 7,
+      "tottime": 0.00012064600000000001,
+      "cumtime": 0.000144201
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 18,
+      "tottime": 0.00011648000000000001,
+      "cumtime": 0.00011648000000000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.print>)",
+      "ncalls": 3,
+      "tottime": 0.000105369,
+      "cumtime": 0.000105369
+     },
+     {
+      "func": "~:0(<method 'close' of '_io.BufferedRandom' objects>)",
+      "ncalls": 1,
+      "tottime": 0.000103295,
+      "cumtime": 0.000103295
+     },
+     {
+      "func": "fromnumeric.py:38(_wrapit)",
+      "ncalls": 2,
+      "tottime": 0.000100741,
+      "cumtime": 0.00016994200000000002
+     },
+     {
+      "func": "random.py:454(choices)",
+      "ncalls": 1,
+      "tottime": 7.655e-05,
+      "cumtime": 0.000125461
+     },
+     {
+      "func": "~:0(<built-in method builtins.next>)",
+      "ncalls": 5,
+      "tottime": 6.2798e-05,
+      "cumtime": 0.003377483
+     },
+     {
+      "func": "~:0(<method 'read' of '_io.BufferedRandom' objects>)",
+      "ncalls": 1,
+      "tottime": 5.8870000000000004e-05,
+      "cumtime": 5.8870000000000004e-05
+     },
+     {
+      "func": "common.py:361(rec_localize)",
+      "ncalls": 1,
+      "tottime": 5.0221000000000006e-05,
+      "cumtime": 6.7018e-05
+     },
+     {
+      "func": "tempfile.py:244(_mkstemp_inner)",
+      "ncalls": 1,
+      "tottime": 4.9888e-05,
+      "cumtime": 0.001126575
+     },
+     {
+      "func": "common.py:367(rec_cc)",
+      "ncalls": 3,
+      "tottime": 4.8149e-05,
+      "cumtime": 8.3646e-05
+     },
+     {
+      "func": "tempfile.py:664(TemporaryFile)",
+      "ncalls": 1,
+      "tottime": 4.5778e-05,
+      "cumtime": 0.002270853
+     },
+     {
+      "func": "contextlib.py:104(__init__)",
+      "ncalls": 2,
+      "tottime": 4.1129000000000006e-05,
+      "cumtime": 5.0017000000000006e-05
+     },
+     {
+      "func": "~:0(<built-in method builtins.getattr>)",
+      "ncalls": 10,
+      "tottime": 4.1109e-05,
+      "cumtime": 4.1109e-05
+     },
+     {
+      "func": "fromnumeric.py:48(_wrapfunc)",
+      "ncalls": 2,
+      "tottime": 3.813e-05,
+      "cumtime": 0.00021733100000000002
+     },
+     {
+      "func": "~:0(<method 'argmax' of 'numpy.ndarray' objects>)",
+      "ncalls": 2,
+      "tottime": 3.5852e-05,
+      "cumtime": 3.5852e-05
+     },
+     {
+      "func": "fromnumeric.py:1259(argmax)",
+      "ncalls": 2,
+      "tottime": 3.3887e-05,
+      "cumtime": 0.000251218
+     },
+     {
+      "func": "contextlib.py:141(__exit__)",
+      "ncalls": 2,
+      "tottime": 3.0463000000000003e-05,
+      "cumtime": 0.0009800400000000002
+     },
+     {
+      "func": "<frozen posixpath>:71(join)",
+      "ncalls": 1,
+      "tottime": 2.8777000000000002e-05,
+      "cumtime": 5.0592000000000006e-05
+     },
+     {
+      "func": "contextlib.py:299(helper)",
+      "ncalls": 2,
+      "tottime": 2.8371000000000003e-05,
+      "cumtime": 7.838800000000001e-05
+     },
+     {
+      "func": "~:0(<built-in method builtins.len>)",
+      "ncalls": 7,
+      "tottime": 2.8332000000000002e-05,
+      "cumtime": 2.8332000000000002e-05
+     },
+     {
+      "func": "~:0(<built-in method builtins.max>)",
+      "ncalls": 2,
+      "tottime": 2.8017000000000003e-05,
+      "cumtime": 2.8017000000000003e-05
+     },
+     {
+      "func": "~:0(<method 'setdefault' of 'dict' objects>)",
+      "ncalls": 5,
+      "tottime": 2.7740000000000002e-05,
+      "cumtime": 2.7740000000000002e-05
+     },
+     {
+      "func": "~:0(<method 'seek' of '_io.BufferedRandom' objects>)",
+      "ncalls": 1,
+      "tottime": 2.7018e-05,
+      "cumtime": 2.7018e-05
+     },
+     {
+      "func": "common.py:378(pred_ctor)",
+      "ncalls": 1,
+      "tottime": 2.5536e-05,
+      "cumtime": 2.8518e-05
+     },
+     {
+      "func": "~:0(<method 'getvalue' of '_io.StringIO' objects>)",
+      "ncalls": 1,
+      "tottime": 2.5444000000000002e-05,
+      "cumtime": 2.5444000000000002e-05
+     },
+     {
+      "func": "tempfile.py:154(__next__)",
+      "ncalls": 1,
+      "tottime": 2.4852000000000002e-05,
+      "cumtime": 0.000181404
+     },
+     {
+      "func": "tempfile.py:722(opener)",
+      "ncalls": 1,
+      "tottime": 2.4147e-05,
+      "cumtime": 0.001746212
+     },
+     {
+      "func": "common.py:290(<lambda>)",
+      "ncalls": 6,
+      "tottime": 2.3555e-05,
+      "cumtime": 2.3555e-05
+     }
+    ],
+    "top_cumtime": [
+     {
+      "func": "common.py:309(wrapped)",
+      "ncalls": 7,
+      "tottime": 1.199038534,
+      "cumtime": 1.2000669800000001
+     },
+     {
+      "func": "demo_movement.py:74(localize)",
+      "ncalls": 1,
+      "tottime": 0.0006834520000000001,
+      "cumtime": 1.182760073
+     },
+     {
+      "func": "~:0(<built-in method builtins.next>)",
+      "ncalls": 5,
+      "tottime": 6.2798e-05,
+      "cumtime": 0.003377483
+     },
+     {
+      "func": "common.py:129(capture_native_stdout)",
+      "ncalls": 2,
+      "tottime": 0.000274587,
+      "cumtime": 0.003316335
+     },
+     {
+      "func": "contextlib.py:132(__enter__)",
+      "ncalls": 2,
+      "tottime": 2.1129e-05,
+      "cumtime": 0.002449035
+     },
+     {
+      "func": "tempfile.py:664(TemporaryFile)",
+      "ncalls": 1,
+      "tottime": 4.5778e-05,
+      "cumtime": 0.002270853
+     },
+     {
+      "func": "~:0(<built-in method _io.open>)",
+      "ncalls": 2,
+      "tottime": 0.00031445800000000004,
+      "cumtime": 0.0021513170000000002
+     },
+     {
+      "func": "tempfile.py:722(opener)",
+      "ncalls": 1,
+      "tottime": 2.4147e-05,
+      "cumtime": 0.001746212
+     },
+     {
+      "func": "tempfile.py:244(_mkstemp_inner)",
+      "ncalls": 1,
+      "tottime": 4.9888e-05,
+      "cumtime": 0.001126575
+     },
+     {
+      "func": "contextlib.py:141(__exit__)",
+      "ncalls": 2,
+      "tottime": 3.0463000000000003e-05,
+      "cumtime": 0.0009800400000000002
+     },
+     {
+      "func": "~:0(<built-in method posix.open>)",
+      "ncalls": 2,
+      "tottime": 0.000832282,
+      "cumtime": 0.000832282
+     },
+     {
+      "func": "~:0(<built-in method posix.unlink>)",
+      "ncalls": 1,
+      "tottime": 0.0005954900000000001,
+      "cumtime": 0.0005954900000000001
+     },
+     {
+      "func": "demo_movement.py:69(cast_rays)",
+      "ncalls": 1,
+      "tottime": 0.000169975,
+      "cumtime": 0.0005800460000000001
+     },
+     {
+      "func": "~:0(<built-in method posix.dup2>)",
+      "ncalls": 2,
+      "tottime": 0.000504381,
+      "cumtime": 0.000504381
+     },
+     {
+      "func": "function_base.py:27(linspace)",
+      "ncalls": 1,
+      "tottime": 0.000179017,
+      "cumtime": 0.00026207
+     },
+     {
+      "func": "fromnumeric.py:1259(argmax)",
+      "ncalls": 2,
+      "tottime": 3.3887e-05,
+      "cumtime": 0.000251218
+     },
+     {
+      "func": "~:0(<method 'disable' of '_lsprof.Profiler' objects>)",
+      "ncalls": 1,
+      "tottime": 0.00023138500000000002,
+      "cumtime": 0.00023138500000000002
+     },
+     {
+      "func": "fromnumeric.py:48(_wrapfunc)",
+      "ncalls": 2,
+      "tottime": 3.813e-05,
+      "cumtime": 0.00021733100000000002
+     },
+     {
+      "func": "tempfile.py:154(__next__)",
+      "ncalls": 1,
+      "tottime": 2.4852000000000002e-05,
+      "cumtime": 0.000181404
+     },
+     {
+      "func": "fromnumeric.py:38(_wrapit)",
+      "ncalls": 2,
+      "tottime": 0.000100741,
+      "cumtime": 0.00016994200000000002
+     },
+     {
+      "func": "common.py:301(add)",
+      "ncalls": 7,
+      "tottime": 0.00012064600000000001,
+      "cumtime": 0.000144201
+     },
+     {
+      "func": "common.py:342(measure_distance)",
+      "ncalls": 16,
+      "tottime": 0.00012603900000000002,
+      "cumtime": 0.000128983
+     },
+     {
+      "func": "random.py:454(choices)",
+      "ncalls": 1,
+      "tottime": 7.655e-05,
+      "cumtime": 0.000125461
+     },
+     {
+      "func": "~:0(<built-in method time.perf_counter>)",
+      "ncalls": 18,
+      "tottime": 0.00011648000000000001,
+      "cumtime": 0.00011648000000000001
+     },
+     {
+      "func": "~:0(<built-in method builtins.print>)",
+      "ncalls": 3,
+      "tottime": 0.000105369,
+      "cumtime": 0.000105369
+     },
+     {
+      "func": "~:0(<method 'close' of '_io.BufferedRandom' objects>)",
+      "ncalls": 1,
+      "tottime": 0.000103295,
+      "cumtime": 0.000103295
+     },
+     {
+      "func": "tempfile.py:690(opener)",
+      "ncalls": 1,
+      "tottime": 1.8519e-05,
+      "cumtime": 9.0647e-05
+     },
+     {
+      "func": "common.py:367(rec_cc)",
+      "ncalls": 3,
+      "tottime": 4.8149e-05,
+      "cumtime": 8.3646e-05
+     },
+     {
+      "func": "contextlib.py:299(helper)",
+      "ncalls": 2,
+      "tottime": 2.8371000000000003e-05,
+      "cumtime": 7.838800000000001e-05
+     },
+     {
+      "func": "<frozen posixpath>:405(abspath)",
+      "ncalls": 1,
+      "tottime": 1.8704000000000003e-05,
+      "cumtime": 6.9258e-05
+     },
+     {
+      "func": "common.py:361(rec_localize)",
+      "ncalls": 1,
+      "tottime": 5.0221000000000006e-05,
+      "cumtime": 6.7018e-05
+     },
+     {
+      "func": "tempfile.py:115(_sanitize_params)",
+      "ncalls": 1,
+      "tottime": 1.5611e-05,
+      "cumtime": 6.6425e-05
+     },
+     {
+      "func": "~:0(<method 'read' of '_io.BufferedRandom' objects>)",
+      "ncalls": 1,
+      "tottime": 5.8870000000000004e-05,
+      "cumtime": 5.8870000000000004e-05
+     },
+     {
+      "func": "<frozen posixpath>:71(join)",
+      "ncalls": 1,
+      "tottime": 2.8777000000000002e-05,
+      "cumtime": 5.0592000000000006e-05
+     },
+     {
+      "func": "contextlib.py:104(__init__)",
+      "ncalls": 2,
+      "tottime": 4.1129000000000006e-05,
+      "cumtime": 5.0017000000000006e-05
+     },
+     {
+      "func": "<frozen posixpath>:60(isabs)",
+      "ncalls": 1,
+      "tottime": 2.0982e-05,
+      "cumtime": 4.1481000000000005e-05
+     },
+     {
+      "func": "~:0(<built-in method builtins.getattr>)",
+      "ncalls": 10,
+      "tottime": 4.1109e-05,
+      "cumtime": 4.1109e-05
+     },
+     {
+      "func": "~:0(<method 'argmax' of 'numpy.ndarray' objects>)",
+      "ncalls": 2,
+      "tottime": 3.5852e-05,
+      "cumtime": 3.5852e-05
+     },
+     {
+      "func": "tempfile.py:367(gettempdir)",
+      "ncalls": 1,
+      "tottime": 1.2277000000000001e-05,
+      "cumtime": 3.4833000000000003e-05
+     },
+     {
+      "func": "common.py:364(rec_cleanup)",
+      "ncalls": 1,
+      "tottime": 1.6704e-05,
+      "cumtime": 3.2944e-05
+     }
+    ]
+   }
+  }
+ }
+}

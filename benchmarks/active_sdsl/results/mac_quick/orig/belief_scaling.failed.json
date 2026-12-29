@@ -1,0 +1,4 @@
+{
+ "task": "belief_scaling",
+ "error": "Traceback (most recent call last):\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/run_all.py\", line 88, in main\n    res = fn(ctx)\n          ^^^^^^^\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/tasks.py\", line 282, in task_belief_scaling\n    pool = _big_voxel_set(max(ns))\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/tasks.py\", line 263, in _big_voxel_set\n    pgm, env, _, _ = C.load_env(m)\n                     ^^^^^^^^^^^^^\n  File \"/Users/michaelbilevich/Projects/Research/sdsl/benchmarks/active_sdsl/common.py\", line 261, in load_env\n    yaml_path, img_path = MAPS[map_name]\n                          ~~~~^^^^^^^^^^\nKeyError: 'apt'\n"
+}

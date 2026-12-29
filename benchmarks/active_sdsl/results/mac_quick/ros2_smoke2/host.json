@@ -1,0 +1,88 @@
+{
+ "host": {
+  "hostname": "MacBookPro",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "cpu_count": 8,
+  "numpy": "2.5.3",
+  "pointer_bits": 64,
+  "omp_num_threads_env": null,
+  "matplotlib_stubbed": false,
+  "cpu_model": "Apple M1 Pro",
+  "mem_bytes": 17179869184,
+  "sdsl_file": "/Users/michaelbilevich/.pyenv/versions/3.12.14/lib/python3.12/site-packages/sdsl/__init__.py",
+  "sdsl_version": "1.1.0",
+  "git_head": "be3bccc",
+  "git_dirty": true
+ },
+ "params": {
+  "seed": 12345,
+  "n_rays": 16,
+  "kk": 0.7,
+  "err": 0.015,
+  "env_query_poses": 50,
+  "loc_poses_per_map": 1,
+  "loc_depths": [
+   4,
+   6,
+   8
+  ],
+  "thread_maps": [
+   "symmetry_2"
+  ],
+  "thread_poses": 1,
+  "thread_depth": 7,
+  "belief_ns": [
+   100,
+   200,
+   400
+  ],
+  "sim_ns": [
+   10,
+   25
+  ],
+  "episodes": {
+   "deployed": {
+    "timeout": 1.0,
+    "repeats": 1,
+    "max_steps": 2,
+    "file_limit": 1
+   },
+   "fixed": {
+    "timeout": 0.0,
+    "repeats": 1,
+    "max_steps": 2,
+    "file_limit": 1
+   }
+  },
+  "profile_max_steps": 2,
+  "threshold": 0.55
+ },
+ "budgets": {
+  "call": 60,
+  "episode": 400,
+  "kernel": 20
+ },
+ "host_kind": "mac",
+ "host_profile": "mac",
+ "variant": "orig",
+ "variant_params": {
+  "step_margin": 0.15,
+  "max_step": 0.3,
+  "wall_inflation_m": 0.1,
+  "reset_visited": false,
+  "alpha": 0.05,
+  "selection": "sum",
+  "entropy_eps": 0.01,
+  "fallback": "none",
+  "noise_sigma": 0.0,
+  "miss_value_moves": 10000000000.0,
+  "skip_nonphysical": false,
+  "ut_source": "gt",
+  "miss_value_predicate": null
+ },
+ "episodes_file": null,
+ "repeats": null,
+ "max_steps": null
+}

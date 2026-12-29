@@ -1,0 +1,54 @@
+{
+ "task": "env_query",
+ "seconds": 8.952972173690796,
+ "thermal_end": {
+  "t": 1794399980.934432,
+  "load1": 4.294921875
+ },
+ "result": {
+  "square": {
+   "measure_distance_us": 0.13227991121006438,
+   "contains_us": 0.02816273493540332,
+   "collision_detection_us": 0.3342219101993934,
+   "intersects_us": 0.037603918849550555,
+   "R3_ctor_us": 0.13057842932322236,
+   "map_px": [
+    256,
+    256
+   ]
+  },
+  "symmetry_2": {
+   "measure_distance_us": 0.17953817658717672,
+   "contains_us": 0.028146081849208235,
+   "collision_detection_us": 0.34823005042631683,
+   "intersects_us": 0.03628875600029058,
+   "R3_ctor_us": 0.13164362346337558,
+   "map_px": [
+    256,
+    256
+   ]
+  },
+  "plus": {
+   "measure_distance_us": 0.1356313022713371,
+   "contains_us": 0.028215961568151898,
+   "collision_detection_us": 0.35749165396764326,
+   "intersects_us": 0.037704409140874515,
+   "R3_ctor_us": 0.1344080090462732,
+   "map_px": [
+    256,
+    256
+   ]
+  },
+  "apt": {
+   "measure_distance_us": 0.11935530850299257,
+   "contains_us": 0.028112496169197636,
+   "collision_detection_us": 0.31551522529002923,
+   "intersects_us": 0.03939791208642791,
+   "R3_ctor_us": 0.13096339544916952,
+   "map_px": [
+    206,
+    214
+   ]
+  }
+ }
+}

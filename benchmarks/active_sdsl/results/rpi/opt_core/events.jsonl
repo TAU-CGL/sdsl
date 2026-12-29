@@ -1,0 +1,92 @@
+{"t": 1794432062.4223673, "host": "rpi_opt_core", "kind": "start", "tasks": [["split_alwaystrue", 36.0], ["localize_depth", 1440.0], ["threads", 720.0], ["profile", 1440.0], ["episodes_deployed", 6000.0], ["episodes_fixed", 4800.0]]}
+{"t": 1794432062.4262938, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.7607421875, "temp_c": 44.79, "freq_mhz": 700.0, "throttled": "0x0"}
+{"t": 1794432064.194262, "host": "rpi_opt_core", "kind": "log", "msg": "host: Raspberry Pi 4 Model B Rev 1.1 | Linux-6.1.21-v8+-aarch64-with-glibc2.36 | py 3.12.16 | 32-bit | sdsl 1.1.0 @ 328423d"}
+{"t": 1794432064.19578, "host": "rpi_opt_core", "kind": "log", "msg": "\u25b6 task 1/6: split_alwaystrue (est 36s)"}
+{"t": 1794432064.1970046, "host": "rpi_opt_core", "kind": "begin", "task": "split_alwaystrue"}
+{"t": 1794432064.198261, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.7607421875, "temp_c": 45.764, "freq_mhz": 700.0, "throttled": "0x0"}
+{"t": 1794432079.2513983, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.7646484375, "temp_c": 47.225, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794432081.1353767, "host": "rpi_opt_core", "kind": "prelim", "key": "split_alwaystrue", "text": "d2:0.1ms d3:0.2ms d4:0.8ms d5:5.6ms d6:39.9ms d7:321.8ms d8:2700.5ms"}
+{"t": 1794432081.147532, "host": "rpi_opt_core", "kind": "log", "msg": "\u25a0 split_alwaystrue: done in 17s "}
+{"t": 1794432081.1483402, "host": "rpi_opt_core", "kind": "end", "task": "split_alwaystrue", "seconds": 16.951897859573364, "status": "done", "summary": ""}
+{"t": 1794432081.1491582, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.623046875, "temp_c": 45.277, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794432083.5303261, "host": "rpi_opt_core", "kind": "log", "msg": "\u25b6 task 2/6: localize_depth (est 11m18s)"}
+{"t": 1794432084.8699954, "host": "rpi_opt_core", "kind": "begin", "task": "localize_depth"}
+{"t": 1794432084.871101, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.623046875, "temp_c": 44.79, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794432097.0404375, "host": "rpi_opt_core", "kind": "prelim", "key": "localize_depth:square", "text": "depth10 median 0.307s"}
+{"t": 1794432097.0418344, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.6572265625, "temp_c": 46.251, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794432106.3503642, "host": "rpi_opt_core", "kind": "prelim", "key": "localize_depth:symmetry_2", "text": "depth10 median 0.214s"}
+{"t": 1794432107.053424, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.697265625, "temp_c": 49.173, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794432114.0677066, "host": "rpi_opt_core", "kind": "prelim", "key": "localize_depth:plus", "text": "depth10 median 0.130s"}
+{"t": 1794432119.4354496, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.81103515625, "temp_c": 51.121, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794432136.5802884, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.51708984375, "temp_c": 48.199, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435098.1070375, "host": "rpi_opt_core", "kind": "log", "msg": "localize_depth apt: depth 9 took 2635.4s, skipping deeper"}
+{"t": 1794435098.1092663, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.15771484375, "temp_c": 49.173, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435322.2747705, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.08349609375, "temp_c": 49.66, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435324.485387, "host": "rpi_opt_core", "kind": "prelim", "key": "localize_depth:apt", "text": "depth10 median 5.394s"}
+{"t": 1794435325.6519132, "host": "rpi_opt_core", "kind": "log", "msg": "\u25a0 localize_depth: done in 54m02s "}
+{"t": 1794435325.6527448, "host": "rpi_opt_core", "kind": "end", "task": "localize_depth", "seconds": 3242.121590614319, "status": "done", "summary": ""}
+{"t": 1794435325.6536727, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.99658203125, "temp_c": 48.199, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435327.1606472, "host": "rpi_opt_core", "kind": "log", "msg": "\u25b6 task 3/6: threads (est 26m30s)"}
+{"t": 1794435327.1632912, "host": "rpi_opt_core", "kind": "begin", "task": "threads"}
+{"t": 1794435327.1640167, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.99658203125, "temp_c": 46.738, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435359.3914778, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.9501953125, "temp_c": 47.712, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435361.485582, "host": "rpi_opt_core", "kind": "prelim", "key": "threads=1", "text": "sum 13.769s, speedup 1.00\u00d7"}
+{"t": 1794435379.7682924, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.26025390625, "temp_c": 48.686, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435381.7452056, "host": "rpi_opt_core", "kind": "prelim", "key": "threads=2", "text": "sum 7.218s, speedup 1.91\u00d7"}
+{"t": 1794435394.6212273, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.72021484375, "temp_c": 49.66, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435396.7002811, "host": "rpi_opt_core", "kind": "prelim", "key": "threads=3", "text": "sum 4.958s, speedup 2.78\u00d7"}
+{"t": 1794435408.515653, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.85498046875, "temp_c": 51.121, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435410.6603494, "host": "rpi_opt_core", "kind": "prelim", "key": "threads=4", "text": "sum 3.849s, speedup 3.58\u00d7"}
+{"t": 1794435411.6727884, "host": "rpi_opt_core", "kind": "log", "msg": "\u25a0 threads: done in 1m25s "}
+{"t": 1794435411.6736372, "host": "rpi_opt_core", "kind": "end", "task": "threads", "seconds": 84.51216983795166, "status": "done", "summary": ""}
+{"t": 1794435411.6743853, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.85498046875, "temp_c": 48.199, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435413.1853344, "host": "rpi_opt_core", "kind": "log", "msg": "\u25b6 task 4/6: profile (est 36m33s)"}
+{"t": 1794435413.1862874, "host": "rpi_opt_core", "kind": "begin", "task": "profile"}
+{"t": 1794435413.187037, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.85498046875, "temp_c": 47.712, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435426.737925, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.5234375, "temp_c": 47.712, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435431.3755414, "host": "rpi_opt_core", "kind": "prelim", "key": "profile:square#0", "text": "4 steps, median step 2.52s, max 4.76s, converged=None"}
+{"t": 1794435432.9431536, "host": "rpi_opt_core", "kind": "prelim", "key": "profile:symmetry_2#0", "text": "3 steps, median step 0.30s, max 0.30s, converged=True"}
+{"t": 1794435437.8798878, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.36279296875, "temp_c": 47.225, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435439.6954777, "host": "rpi_opt_core", "kind": "prelim", "key": "profile:plus#0", "text": "4 steps, median step 0.40s, max 0.47s, converged=None"}
+{"t": 1794435441.3804023, "host": "rpi_opt_core", "kind": "prelim", "key": "profile:apt#0", "text": "1 steps, median step 0.76s, max 0.76s, converged=None"}
+{"t": 1794435441.7182293, "host": "rpi_opt_core", "kind": "log", "msg": "\u25a0 profile: done in 29s "}
+{"t": 1794435441.719069, "host": "rpi_opt_core", "kind": "end", "task": "profile", "seconds": 28.532901287078857, "status": "done", "summary": ""}
+{"t": 1794435441.7198305, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.25341796875, "temp_c": 45.277, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435443.120332, "host": "rpi_opt_core", "kind": "log", "msg": "\u25b6 task 5/6: episodes_deployed (est 1h32m45s)"}
+{"t": 1794435443.1216617, "host": "rpi_opt_core", "kind": "begin", "task": "episodes_deployed"}
+{"t": 1794435443.122498, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.25341796875, "temp_c": 45.764, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435453.4759789, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.12890625, "temp_c": 47.225, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435464.0786579, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.0283203125, "temp_c": 47.225, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435465.8630445, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:square#0", "text": "10 steps, median step 0.86s, max 3.12s, converged=None"}
+{"t": 1794435477.6645255, "host": "rpi_opt_core", "kind": "thermal", "load1": 1.0234375, "temp_c": 48.199, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435490.1121655, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.876953125, "temp_c": 46.251, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435503.3002045, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.896484375, "temp_c": 46.738, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435512.7854671, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:square#1", "text": "10 steps, median step 3.20s, max 5.54s, converged=None"}
+{"t": 1794435513.755479, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.69677734375, "temp_c": 47.712, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435515.7795203, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:symmetry_2#0", "text": "3 steps, median step 0.18s, max 0.20s, converged=True"}
+{"t": 1794435516.9175446, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:symmetry_2#1", "text": "1 steps, median step 0.11s, max 0.11s, converged=True"}
+{"t": 1794435524.4572272, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.5888671875, "temp_c": 46.738, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435528.310501, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:plus#0", "text": "10 steps, median step 0.23s, max 0.26s, converged=None"}
+{"t": 1794435535.6251683, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.95361328125, "temp_c": 46.251, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435540.1274858, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:plus#1", "text": "10 steps, median step 0.27s, max 0.55s, converged=None"}
+{"t": 1794435543.5356774, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:apt#0", "text": "1 steps, median step 0.68s, max 0.68s, converged=None"}
+{"t": 1794435546.0844598, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.806640625, "temp_c": 47.712, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435547.1355906, "host": "rpi_opt_core", "kind": "prelim", "key": "deployed:apt#1", "text": "1 steps, median step 2.54s, max 2.54s, converged=None"}
+{"t": 1794435547.3616605, "host": "rpi_opt_core", "kind": "log", "msg": "\u25a0 episodes_deployed: done in 1m44s "}
+{"t": 1794435547.3625422, "host": "rpi_opt_core", "kind": "end", "task": "episodes_deployed", "seconds": 104.24132895469666, "status": "done", "summary": ""}
+{"t": 1794435547.3634562, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.806640625, "temp_c": 45.764, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435548.9002204, "host": "rpi_opt_core", "kind": "log", "msg": "\u25b6 task 6/6: episodes_fixed (est 28m52s)"}
+{"t": 1794435548.9012797, "host": "rpi_opt_core", "kind": "begin", "task": "episodes_fixed"}
+{"t": 1794435548.9021053, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.822265625, "temp_c": 45.277, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435550.4102888, "host": "rpi_opt_core", "kind": "log", "msg": "fixed: skipping maps ['apt'] on rpi (see PARAMS)"}
+{"t": 1794435559.5060916, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.77587890625, "temp_c": 48.199, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435570.4057262, "host": "rpi_opt_core", "kind": "prelim", "key": "fixed:square#0", "text": "8 steps, median step 1.24s, max 3.13s, converged=None"}
+{"t": 1794435570.4069757, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.72998046875, "temp_c": 45.764, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435574.2576303, "host": "rpi_opt_core", "kind": "prelim", "key": "fixed:symmetry_2#0", "text": "3 steps, median step 0.18s, max 0.20s, converged=True"}
+{"t": 1794435581.5968254, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.6171875, "temp_c": 46.251, "freq_mhz": 1500.0, "throttled": "0x0"}
+{"t": 1794435583.3805726, "host": "rpi_opt_core", "kind": "prelim", "key": "fixed:plus#0", "text": "8 steps, median step 0.23s, max 0.26s, converged=None"}
+{"t": 1794435583.6405318, "host": "rpi_opt_core", "kind": "log", "msg": "\u25a0 episodes_fixed: done in 35s "}
+{"t": 1794435584.6566057, "host": "rpi_opt_core", "kind": "end", "task": "episodes_fixed", "seconds": 34.74032664299011, "status": "done", "summary": ""}
+{"t": 1794435584.6587584, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.5673828125, "temp_c": 44.303, "freq_mhz": 700.0, "throttled": "0x0"}
+{"t": 1794435586.2174237, "host": "rpi_opt_core", "kind": "log", "msg": "ALL DONE in 58m45s"}
+{"t": 1794435586.2190847, "host": "rpi_opt_core", "kind": "thermal", "load1": 0.5673828125, "temp_c": 43.816, "freq_mhz": 700.0, "throttled": "0x0"}
