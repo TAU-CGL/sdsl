@@ -18,6 +18,7 @@ import pytest
 
 import sdsl
 from sdsl.loaders.load_pgm_map import load_pgm_map
+from sdsl.simulation import pose_is_valid
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -79,11 +80,12 @@ def _poly_to_pcd(verts, spacing=0.15):
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _sample_interior(sampler_env, bbox, n, rng):
+def _sample_interior(sampler_env, loc_env, bbox, n, rng):
     """Rejection-sample *n* interior (x, y, theta) configurations.
 
     Uses ``sampler_env.contains()`` as the membership oracle.  Samples are
     drawn in batches to amortise Python loop overhead.
+    Poses whose scan in ``loc_env`` has an infinite or near-zero range are dropped.
     """
     xmin, xmax = bbox.bottom_left[0], bbox.top_right[0]
     ymin, ymax = bbox.bottom_left[1], bbox.top_right[1]
@@ -95,7 +97,8 @@ def _sample_interior(sampler_env, bbox, n, rng):
         ys     = rng.uniform(ymin, ymax, batch)
         thetas = rng.uniform(0.0, 2.0 * np.pi, batch)
         for x, y, theta in zip(xs, ys, thetas):
-            if sampler_env.contains(sdsl.R3(x, y, theta)):
+            if (sampler_env.contains(sdsl.R3(x, y, theta))
+                    and pose_is_valid(loc_env, (x, y, theta), ERROR_BOUND, N_RAYS)):
                 configs.append((x, y, theta))
                 if len(configs) == n:
                     break
@@ -160,7 +163,7 @@ def test_localization_coverage(env_fixture):
     loc_env, sampler_env, bbox = env_fixture
     rng = np.random.default_rng(42)
 
-    configs = _sample_interior(sampler_env, bbox, N_SAMPLES, rng)
+    configs = _sample_interior(sampler_env, loc_env, bbox, N_SAMPLES, rng)
 
     # Body-frame ray directions: N_RAYS uniformly spaced in [0, 2pi)
     d_thetas = np.linspace(0.0, 2.0 * np.pi, N_RAYS, endpoint=False)
@@ -182,9 +185,6 @@ def test_localization_coverage(env_fixture):
         q_gt = sdsl.R3(x_gt, y_gt, theta_gt)
         if _in_any_voxel(voxels, q_gt):
             successes += 1
-        
-        if len(voxels) == 0:
-            successes += 1 # Skip void locations
 
     rate = successes / N_SAMPLES
     assert rate >= SUCCESS_RATE, (

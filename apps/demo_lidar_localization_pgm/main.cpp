@@ -42,14 +42,16 @@ std::vector<uint8_t> makeSquareRoomGrid(int width, int height, int wallThickness
     return grid;
 }
 
-// Mirrors corrupt_measurements() from the Python demo: randomly scales a
+// Mirrors sdsl.simulation.corrupt_measurements() (Python): randomly scales a
 // (1 - kkPrimeRatio) fraction of measurements and adds Gaussian noise to all.
+// sigma = ERROR_BOUND / 3, redrawn beyond +-ERROR_BOUND, so the noise respects
+// the bound given to the predicate.
 std::vector<double> corruptMeasurements(const std::vector<double>& dists,
                                          double kkPrimeRatio,
                                          std::mt19937& rng) {
     std::vector<double> noisy = dists;
     // Subtract 1 to leave a safety margin above k' clean measurements,
-    // matching corrupt_measurements() in demo_lidar_localization_pgm.py.
+    // matching sdsl.simulation.corrupt_measurements().
     int nCorrupt = static_cast<int>(std::lround((1.0 - kkPrimeRatio) * dists.size())) - 1;
 
     std::vector<size_t> idx(dists.size());
@@ -57,11 +59,16 @@ std::vector<double> corruptMeasurements(const std::vector<double>& dists,
     std::shuffle(idx.begin(), idx.end(), rng);
 
     std::uniform_real_distribution<double> scaleDist(0.1, 3.0);
-    std::normal_distribution<double> noiseDist(0.0, 0.5 * ERROR_BOUND);
+    std::normal_distribution<double> noiseDist(0.0, ERROR_BOUND / 3.0);
     for (int i = 0; i < nCorrupt; ++i)
         noisy[idx[i]] *= scaleDist(rng);
-    for (double& d : noisy)
-        d += noiseDist(rng);
+    for (double& d : noisy) {
+        double noise = noiseDist(rng);
+        while (std::abs(noise) > ERROR_BOUND) noise = noiseDist(rng);
+        d += noise;
+    }
+    for (int i = 0; i < nCorrupt; ++i) // an outlier is never negative
+        noisy[idx[i]] = std::max(noisy[idx[i]], 0.0);
     return noisy;
 }
 
@@ -99,6 +106,11 @@ int main() {
         odometry.emplace_back(0.0, 0.0, dt);
         distsTrue.push_back(
             env->measureDistance(Configuration<3, double>(qGt[0], qGt[1], qGt[2] + dt)));
+        // Same rule as sdsl.simulation.scan_is_valid(): finite, and not negative after noise.
+        if (!(distsTrue.back() > ERROR_BOUND && distsTrue.back() < 1e9)) {
+            std::cerr << "Invalid ground-truth pose: ray " << i << " has range " << distsTrue.back() << "\n";
+            return 1;
+        }
     }
     std::vector<double> measurements = corruptMeasurements(distsTrue, KK_PRIME_RATIO, rng);
 

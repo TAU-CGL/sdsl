@@ -3,9 +3,9 @@
     python validation/truth_lost/truth_lost.py find  --out validation/truth_lost/cases.json
     python validation/truth_lost/truth_lost.py check validation/truth_lost/cases.json [--id N]
 
-A case is one localization step: a true pose, the 16 measured ranges (simulated as in
-examples/demo_movement.py: 4 rays shortened, Gaussian noise on all) and a predicate
-configuration. The truth is lost when a voxel that contains the true pose fails the
+A case is one localization step: a true pose, the 16 measured ranges (simulated by
+sdsl.simulation, as in examples/demo_movement.py: 4 rays shortened, noise on all) and a
+predicate configuration. The truth is lost when a voxel that contains the true pose fails the
 predicate at some subdivision level; localize_omp_forkjoin_3d then never refines it.
 
 Instead of running the whole localization, both commands walk the chain of voxels that
@@ -13,26 +13,27 @@ contain the true pose, from the bounding box down RECURSION_DEPTH levels (the sa
 midpoint splits as Voxel::split), and test each one. This takes milliseconds and gives
 the level at which the truth dies.
 
-Cores. `check` runs on any sdsl build: without the first-wall check in the core
-(Predicate_Fwd2D_Arr(..., first_hit=...) and count_matches) it replays the "old" cases
-through the full localize_omp_forkjoin_3d call and skips the first-hit cases. `find`
-needs the core with the first-wall check.
+Cores. Both commands run on any sdsl build. The first-wall check (Predicate_Fwd2D_Arr(...,
+first_hit=...) and count_matches) is not in the pushed core; without it, the configurations
+that use it are evaluated by per_ray(), the same test written in Python.
 """
 import argparse
 import json
 import math
+import multiprocessing
+import os
 import random
-import sys
 
 import numpy as np
 import sdsl
+from sdsl import simulation
 from sdsl.loaders.load_pgm_map import load_pgm_map
 
 MAP_YAML = "resources/maps/2d/slam/apt_20250913_1449/my_map.yaml"
 N_RAYS = 16
-DEPTH = 10            # demo_movement.RECURSION_DEPTH
-NOISE_SIGMA = 0.0075  # demo_movement.NOISE_SIGMA
-N_CORRUPT = 4         # demo_movement: round((1 - 0.7) * 16) - 1
+DEPTH = 10            # demo_movement.RECURSION_DEPTH: 9 subdivisions of the bounding box
+KK_PRIME_RATIO = 0.7  # demo_movement.KK_PRIME_RATIO: 4 of the 16 rays are corrupted
+ERROR_BOUND = 0.015   # demo_movement.ERROR_BOUND: noise sigma is a third of it, cut off at it
 ROBOT_RADIUS = 0.171  # Create 3
 OFFS = np.linspace(0, 2 * np.pi, N_RAYS, endpoint=False)
 
@@ -65,7 +66,7 @@ def load_env():
 def make_pred(env, meas, cfg):
     odo = [sdsl.R3(0.0, 0.0, float(a)) for a in OFFS]
     kw = {k: v for k, v in cfg.items() if k not in ("kk", "eb", "first_hit")}
-    if cfg["first_hit"]:
+    if cfg["first_hit"] and HAS_FIRST_HIT:
         return sdsl.Predicate_Fwd2D_Arr(env, odo, [float(m) for m in meas], cfg["kk"], cfg["eb"], first_hit=True, **kw), odo
     return sdsl.Predicate_Fwd2D_Arr(env, odo, [float(m) for m in meas], cfg["kk"], cfg["eb"]), odo
 
@@ -123,13 +124,23 @@ def per_ray(env, pred, odo, meas, cfg, bl, tr):
     return out
 
 
+def count_matches(env, pred, odo, meas, cfg, bl, tr):
+    """Rays that match at this voxel, or None if the predicate accepts it without counting."""
+    v = sdsl.Voxel_R3(sdsl.R3(*bl), sdsl.R3(*tr))
+    if HAS_FIRST_HIT:
+        return pred.count_matches(v)
+    if pred(v) and not (cfg["first_hit"] and math.hypot(tr[0] - bl[0], tr[1] - bl[1]) <= cfg["first_hit_max_diam"]):
+        return None
+    return sum(r["match"] for r in per_ray(env, pred, odo, meas, cfg, bl, tr))
+
+
 def analyse(env, pose, meas, cfg):
     """None if the truth survives every level, else a dict describing the first failing level."""
     pred, odo = make_pred(env, meas, cfg)
     need = math.ceil(cfg["kk"] * N_RAYS)
     for lvl, (bl, tr) in enumerate(truth_chain(env, pose)):
-        m = pred.count_matches(sdsl.Voxel_R3(sdsl.R3(*bl), sdsl.R3(*tr)))
-        if m < need:
+        m = count_matches(env, pred, odo, meas, cfg, bl, tr)
+        if m is not None and m < need:
             return {"level": lvl, "matches": int(m), "needed": need, "voxel_bl": bl, "voxel_tr": tr,
                     "voxel_xy_size": round(tr[0] - bl[0], 4), "voxel_dtheta": round(tr[2] - bl[2], 5),
                     "rays": per_ray(env, pred, odo, meas, cfg, bl, tr)}
@@ -145,89 +156,92 @@ def truth_lost_full(env, pose, meas, cfg):
                    and v.bottom_left[2] <= z <= v.top_right[2] for v in voxels)
 
 
-def harness_starts(pgm, env, n=30, seed=1):
+def harness_starts(env, n=30, seed=1):
     """The start poses tests/experiment_movement.py draws for --seed 1 on this map."""
     random.seed(seed)
-    xmin, ymin = pgm.origin_x, pgm.origin_y
-    xmax, ymax = xmin + pgm.width * pgm.resolution, ymin + pgm.height * pgm.resolution
-    starts = []
-    for _ in range(n):
-        for _ in range(300):
-            x0, y0 = random.uniform(xmin, xmax), random.uniform(ymin, ymax)
-            if env.contains(sdsl.R3(x0, y0, 0.0)):
-                break
-        starts.append((x0, y0, random.uniform(0.0, 2 * math.pi)))
-    return starts
+    return [simulation.sample_valid_pose(env, ERROR_BOUND, N_RAYS, rng=random) for _ in range(n)]
+
+
+def explain(ray, clean_d, eb):
+    """(label, why) of one ray of a failing voxel."""
+    if ray["match"]:
+        return None, "ok"
+    if ray.get("skipped_negative"):
+        return "negative_range", "measured range is negative, ray skipped (true range %.4f m + noise)" % clean_d
+    if clean_d >= simulation.MISS_RANGE:
+        return "ray_leaves_map", "ray leaves the map (infinite range)"
+    if ray["corrupted"]:
+        return None, "corrupted (expected miss)"
+    if not ray["endpoint"]:
+        return "endpoint_noise", "clean ray fails the end-point test (noise %.4f m vs error bound %.4f m)" % (ray["noise"], eb)
+    return "first_wall", "clean ray fails the first-wall test"
+
+
+def find_at_pose(job):
+    """All cases of one start pose, and (config, robot fits) -> [truth lost, steps]."""
+    (name, pose), seed, draws = job
+    _, env = load_env()
+    rng = np.random.default_rng(seed)
+    clean = simulation.cast_rays(env, *pose, n=N_RAYS)[1]
+    clr = clearance(env, pose[0], pose[1])
+    fits = bool(clr >= ROBOT_RADIUS)
+    cases, stats = [], {}
+    for draw in range(draws):
+        meas = simulation.corrupt_measurements(clean, KK_PRIME_RATIO, ERROR_BOUND, rng=rng)
+        # Noise never exceeds the error bound, so a larger deviation is a corrupted ray.
+        corrupted = [j for j in range(N_RAYS) if abs(meas[j] - clean[j]) > ERROR_BOUND]
+        for cname, cfg in CONFIGS.items():
+            st = stats.setdefault((cname, fits), [0, 0])
+            st[1] += 1
+            fail = analyse(env, pose, meas, cfg)
+            if fail is None:
+                continue
+            st[0] += 1
+            for r in fail["rays"]:
+                j = r["ray"]
+                r["corrupted"] = j in corrupted
+                r["clean_d"] = round(float(clean[j]), 4) if clean[j] < simulation.MISS_RANGE else None
+                r["noise"] = None if r["corrupted"] else round(float(meas[j] - clean[j]), 4)
+                r["label"], r["why"] = explain(r, clean[j], cfg["eb"])
+            cases.append({"pose_name": name, "draw": draw, "config": cname, "config_args": cfg,
+                          "pose": [float(p) for p in pose],
+                          "causes": sorted({r["label"] for r in fail["rays"] if r["label"]}),
+                          "clearance": round(float(clr), 3), "robot_fits": fits,
+                          "measurements": [float(m) for m in meas], "corrupted_rays": corrupted, **fail})
+    return cases, stats
 
 
 def find(args):
-    if not HAS_FIRST_HIT:
-        sys.exit("find needs an sdsl core with the first-wall check (first_hit / count_matches)")
-    pgm, env = load_env()
+    _, env = load_env()
     rng = np.random.default_rng(args.seed)
-    poses = [("harness_seed1_rep%d" % i, p) for i, p in enumerate(harness_starts(pgm, env))]
-    bb = env.bounding_box()
-    while len(poses) < 30 + args.random_poses:      # extra poses where the robot fits
-        x = rng.uniform(bb.bottom_left[0], bb.top_right[0])
-        y = rng.uniform(bb.bottom_left[1], bb.top_right[1])
-        if env.contains(sdsl.R3(x, y, 0.0)) and clearance(env, x, y) >= ROBOT_RADIUS:
-            poses.append(("random_valid_%d" % (len(poses) - 30), (x, y, rng.uniform(0, 2 * np.pi))))
+    poses = [("harness_seed1_rep%d" % i, p) for i, p in enumerate(harness_starts(env))]
+    for i in range(args.random_poses):              # extra poses where the robot fits
+        poses.append(("random_valid_%d" % i, simulation.sample_valid_pose(
+            env, ERROR_BOUND, N_RAYS, rng=rng, accept=lambda x, y: clearance(env, x, y) >= ROBOT_RADIUS)))
+
+    # One generator per pose, so the result does not depend on --jobs.
+    jobs = [(p, [args.seed, i], args.draws) for i, p in enumerate(poses)]
+    with multiprocessing.Pool(args.jobs) as pool:
+        results = pool.map(find_at_pose, jobs, chunksize=max(1, len(jobs) // (8 * args.jobs)))
 
     cases, stats = [], {}
-    for name, pose in poses:
-        clean = np.array([env.measure_distance(sdsl.R3(pose[0], pose[1], pose[2] + a)) for a in OFFS])
-        clr = clearance(env, pose[0], pose[1])
-        fits = bool(clr >= ROBOT_RADIUS)
-        for draw in range(args.draws):
-            meas = clean.copy()
-            idx = rng.choice(N_RAYS, N_CORRUPT, replace=False)
-            meas[idx] *= rng.uniform(0.1, 1.0, N_CORRUPT)
-            noise = rng.normal(0.0, NOISE_SIGMA, N_RAYS)
-            meas = meas + noise
-            for cname, cfg in CONFIGS.items():
-                st = stats.setdefault((cname, fits), [0, 0])
-                st[1] += 1
-                fail = analyse(env, pose, meas, cfg)
-                if fail is None:
-                    continue
-                st[0] += 1
-                corrupted = sorted(int(i) for i in idx)
-                for r in fail["rays"]:
-                    j = r["ray"]
-                    r["corrupted"] = j in corrupted
-                    r["clean_d"] = round(float(clean[j]), 4) if clean[j] < 1e9 else None
-                    r["noise"] = round(float(noise[j]), 4)
-                    r["label"] = None
-                    if r["match"]:
-                        r["why"] = "ok"
-                    elif r["corrupted"] and not r.get("skipped_negative") and clean[j] < 1e9:
-                        r["why"] = "corrupted (expected miss)"
-                    elif r.get("skipped_negative"):
-                        r["label"] = "negative_range"
-                        r["why"] = "measured range is negative, ray skipped (true range %.4f m + noise)" % clean[j]
-                    elif clean[j] > 1e9:
-                        r["label"] = "ray_leaves_map"
-                        r["why"] = "ray leaves the map (infinite range)"
-                    elif not r["endpoint"]:
-                        r["label"] = "endpoint_noise"
-                        r["why"] = "clean ray fails the end-point test (noise %.4f m vs error bound %.4f m)" % (noise[j], cfg["eb"])
-                    else:
-                        r["label"] = "first_wall"
-                        r["why"] = "clean ray fails the first-wall test"
-                causes = sorted({r["label"] for r in fail["rays"] if r["label"]})
-                cases.append({"id": len(cases), "pose_name": name, "draw": draw, "config": cname, "config_args": cfg,
-                              "pose": [float(pose[0]), float(pose[1]), float(pose[2])],
-                              "causes": causes, "clearance": round(float(clr), 3), "robot_fits": fits,
-                              "measurements": [float(m) if m < 1e300 else "inf" for m in meas],
-                              "corrupted_rays": corrupted, **fail})
+    for found, st in results:
+        cases += found
+        for key, (lost, steps) in st.items():
+            total = stats.setdefault(key, [0, 0])
+            total[0] += lost
+            total[1] += steps
     # Same scan under the old predicate: is the loss older than the first-wall check?
     lost_old = {(c["pose_name"], c["draw"]) for c in cases if c["config"] == "old"}
-    for c in cases:
-        c["also_lost_with_old_predicate"] = (c["pose_name"], c["draw"]) in lost_old
+    cases = [{"id": i, **c, "also_lost_with_old_predicate": (c["pose_name"], c["draw"]) in lost_old}
+             for i, c in enumerate(cases)]
     summary = [{"config": c, "robot_fits": f, "truth_lost": s[0], "steps": s[1]} for (c, f), s in sorted(stats.items())]
-    json.dump({"map": MAP_YAML, "n_rays": N_RAYS, "depth": DEPTH, "noise_sigma": NOISE_SIGMA, "n_corrupt": N_CORRUPT,
-               "robot_radius": ROBOT_RADIUS, "draws_per_pose": args.draws, "configs": CONFIGS, "labels": LABELS,
-               "summary": summary, "cases": cases}, open(args.out, "w"), indent=1)
+    with open(args.out, "w") as fh:
+        json.dump({"map": MAP_YAML, "n_rays": N_RAYS, "depth": DEPTH,
+                   "noise_sigma": simulation.noise_sigma(ERROR_BOUND), "noise_max": ERROR_BOUND,
+                   "robot_radius": ROBOT_RADIUS, "draws_per_pose": args.draws, "configs": CONFIGS, "labels": LABELS,
+                   "first_wall_check": "sdsl core" if HAS_FIRST_HIT else "python per_ray()",
+                   "summary": summary, "cases": cases}, fh, indent=1)
     for s in summary:
         print(f"{s['config']:<16} robot_fits={s['robot_fits']!s:<5} truth lost {s['truth_lost']}/{s['steps']}")
     print(f"wrote {len(cases)} cases to {args.out}")
@@ -236,15 +250,13 @@ def find(args):
 def check(args):
     _, env = load_env()
     data = json.load(open(args.cases))
-    full = args.full or not HAS_FIRST_HIT
-    if not HAS_FIRST_HIT:
-        print("this sdsl core has no first-wall check: replaying the 'old' cases with the full localization, "
-              "skipping the first-hit cases")
+    if args.full and not HAS_FIRST_HIT:
+        print("this sdsl core has no first-wall check: --full skips the first-hit cases")
     still = skipped = 0
     cases = [c for c in data["cases"] if (args.id is None or c["id"] == args.id)
              and (args.label is None or args.label in c["causes"])]
     for c in cases:
-        if c["config_args"]["first_hit"] and not HAS_FIRST_HIT:
+        if args.full and c["config_args"]["first_hit"] and not HAS_FIRST_HIT:
             skipped += 1
             continue
         meas = [float("inf") if m == "inf" else m for m in c["measurements"]]
@@ -252,7 +264,7 @@ def check(args):
         if show:
             print(f"case {c['id']} {c['pose_name']} draw {c['draw']} config {c['config']} causes {c['causes']} "
                   f"pose {[round(p, 3) for p in c['pose']]} clearance {c['clearance']} m")
-        if full:
+        if args.full:
             lost = truth_lost_full(env, c["pose"], meas, c["config_args"])
             still += lost
             if show:
@@ -283,6 +295,7 @@ if __name__ == "__main__":
     f.add_argument("--draws", type=int, default=20, help="noise draws per pose")
     f.add_argument("--random-poses", type=int, default=200, help="extra random poses where the robot fits")
     f.add_argument("--seed", type=int, default=7)
+    f.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1), help="worker processes")
     c = sub.add_parser("check")
     c.add_argument("cases")
     c.add_argument("--id", type=int, default=None)

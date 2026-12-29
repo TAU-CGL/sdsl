@@ -23,6 +23,7 @@ from matplotlib.colors import LinearSegmentedColormap, hsv_to_rgb
 from matplotlib.patches import Rectangle
 
 import sdsl
+from sdsl.simulation import cast_rays, corrupt_measurements, scan_is_valid
 from sdsl.loaders.load_pgm_map import load_pgm_map
 
 MAP_YAML        = "resources/maps/2d/slam/simple_symmetry/map.yaml"
@@ -44,24 +45,6 @@ def _make_ros_cmap(n=256):
     return LinearSegmentedColormap.from_list("ros_hsv", colors, N=n)
 
 ROS_CMAP = _make_ros_cmap()
-
-
-def corrupt_measurements(dists, kk_prime_ratio):
-    """Corrupt (1 − kk_prime_ratio) fraction of measurements by a random factor."""
-    noisy     = dists.copy()
-    if kk_prime_ratio >= 1.0:
-        return noisy
-    n_corrupt = round((1 - kk_prime_ratio) * len(dists)) - 1
-    idx       = np.random.choice(len(dists), size=n_corrupt, replace=False)
-    noisy[idx] *= np.random.uniform(0.1, 3.0, size=n_corrupt)
-    noisy += np.random.normal(0.0, 0.5 * ERROR_BOUND, size=len(noisy))
-    return noisy
-
-
-def cast_rays(env, x, y, n=N_RAYS):
-    angles = np.linspace(INITIAL_THETA, 2 * np.pi + INITIAL_THETA, n, endpoint=False)
-    dists  = np.array([env.measure_distance(sdsl.R3(x, y, theta)) for theta in angles])
-    return angles, dists
 
 
 def main():
@@ -125,7 +108,10 @@ def main():
         # ----------------------------------------------------------------
         # 1. Cast rays and display them
         # ----------------------------------------------------------------
-        angles, dists = cast_rays(env, x, y)
+        angles, dists = cast_rays(env, x, y, INITIAL_THETA, N_RAYS)
+        if not scan_is_valid(dists, ERROR_BOUND):
+            print("Invalid pose (a ray leaves the map, or a wall is too close); click elsewhere")
+            return
         display_dists = np.minimum(dists, 20.0)
         ends        = np.column_stack([
             x + display_dists * np.cos(angles),
@@ -152,7 +138,7 @@ def main():
         # ----------------------------------------------------------------
         # 3. Localize
         # ----------------------------------------------------------------
-        noisy_dists = corrupt_measurements(dists, KK_PRIME_RATIO)
+        noisy_dists = corrupt_measurements(dists, KK_PRIME_RATIO, ERROR_BOUND, factor_range=(0.1, 3.0))
         odometry    = [sdsl.R3(0.0, 0.0, theta - INITIAL_THETA) for theta in angles]
         pred        = sdsl.Predicate_Fwd2D_Arr(
             env, odometry, list(noisy_dists), KK_PRIME_RATIO, ERROR_BOUND)

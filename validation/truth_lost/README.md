@@ -1,13 +1,17 @@
 # Steps where the true voxel is eliminated
 
 SDSL's predicate is meant to never reject a voxel that contains the true pose.
-It does, in a small share of localization steps. This folder holds 493 recorded
-steps where that happens, with everything needed to replay each one in
-milliseconds.
+It did, in a small share of simulated steps. This folder holds 493 recorded steps
+where that happened, with everything needed to replay each one in milliseconds.
+
+**Status.** Three of the four causes came from the simulator, not the predicate, and
+are fixed there (`sdsl/src/sdsl/simulation.py`, used by every simulator). With the
+predicate on this branch the truth is no longer lost. See "After the simulator fix".
 
 - `cases.json`: the recorded steps (true pose, the 16 measured ranges, predicate
   settings, the level and voxel where the truth dies, a per-ray diagnosis, and a
   cause label).
+- `cases_valid_poses.json`: the same scan repeated after the simulator fix.
 - `truth_lost.py`: replays the cases (`check`) and regenerates them (`find`).
 
 Map: `resources/maps/2d/slam/apt_20250913_1449/my_map.yaml` (the apartment).
@@ -15,8 +19,9 @@ Map: `resources/maps/2d/slam/apt_20250913_1449/my_map.yaml` (the apartment).
 ## How a step is tested
 
 A step is one true pose plus one simulated scan: 16 rays, 4 of them shortened by
-a random factor, Gaussian noise (σ = 0.0075 m) on all, as in
-`examples/demo_movement.py`.
+a random factor, noise on all, as in `examples/demo_movement.py`. The cases in
+`cases.json` were recorded with unbounded Gaussian noise (σ = 0.0075 m) and with
+poses that were only checked to be in free space.
 
 The script does not run the whole localization. It walks the chain of voxels
 that contain the true pose, from the bounding box down 10 levels (the same
@@ -37,7 +42,30 @@ is on the branch today. The first-wall check casts the ray from 15 sample poses 
 it if any cast lands within `planar_diam + d * dtheta + error_bound` of the
 measured range. It runs only on voxels with a planar diameter of 0.25 m or less.
 
-## How often the truth is lost
+## After the simulator fix
+
+What changed in `sdsl.simulation`:
+
+- **Poses.** A random pose is dropped and redrawn if any of its 16 rays leaves the map,
+  or is so short (at most the error bound, 0.015 m) that noise could make it negative.
+- **Noise.** σ is a third of the error bound (0.005 m), and a draw beyond the error bound
+  is redrawn. The predicate assumes the error never exceeds the bound, so with noise that
+  respects it the truth survives at any subdivision depth. `RECURSION_DEPTH` stays 10
+  (9 subdivisions, 2 cm voxels on this map).
+
+Truth lost, same command as before (230 poses, 20 scans each):
+
+| Setting | Before | After |
+|---|---|---|
+| `old` (this branch) | 154 of 4,600 | 0 of 4,600 |
+| `first_hit_kk70` | 252 of 4,600 | 100 of 4,600, all `first_wall` |
+| `first_hit_kk65` | 87 of 4,600 | 0 of 4,600 |
+
+With 1,530 poses (30,600 steps, `--random-poses 1500 --seed 8`): 0, 329 and 0.
+The first-wall settings were evaluated with the Python version of the test (see below).
+`first_wall` is a property of that check, not of the simulation, and is still open.
+
+## How often the truth was lost before the fix
 
 230 poses, 20 scans each. "Robot fits" means the pose is at least 0.171 m (the
 Create 3 radius) from every wall.
@@ -108,16 +136,18 @@ python validation/truth_lost/truth_lost.py check validation/truth_lost/cases.jso
 python validation/truth_lost/truth_lost.py check validation/truth_lost/cases.json --label endpoint_noise
 ```
 
-What runs depends on the installed sdsl core:
+Both commands run on any sdsl core. If the core has no first-wall check (`first_hit`
+argument and `count_matches`; not pushed yet), the first-hit settings are evaluated by
+`per_ray()` in the script, the same test in Python. It reproduces the recorded level and
+match count of every case whose rays are finite and non-negative. `--full` replays through
+the real `localize_omp_forkjoin_3d` call and then skips the first-hit cases.
 
-- **Core as pushed today (no first-wall check).** `check` replays the 154 `old`
-  cases through the real `localize_omp_forkjoin_3d` call and reports whether the
-  true pose is in any returned voxel. The 339 first-hit cases are skipped. All
-  154 lose the truth on this core.
-- **Core with the first-wall check** (`first_hit` argument and `count_matches`;
-  not pushed yet). `check` replays all 493 cases with the fast truth-chain test
-  and prints the failing level and rays. `--full` forces the real localization
-  call. `find --out <file>` regenerates the cases (several minutes).
+`check cases.json` still reports 491 of 493 losing cases, because the file stores the old
+measurements. To test the current simulator, simulate again (a few seconds):
+
+```bash
+python validation/truth_lost/truth_lost.py find --out validation/truth_lost/cases_valid_poses.json
+```
 
 A fix is working when `check` reports fewer losing cases, without the predicate
 keeping far more wrong voxels. The file stores the measurements, so `check`

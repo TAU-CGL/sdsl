@@ -15,6 +15,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 import sdsl
+from sdsl.simulation import cast_rays, corrupt_measurements, scan_is_valid
 
 MAP_PATH = "resources/maps/2d/checkpoint.poly"
 N_RAYS = 16
@@ -47,22 +48,6 @@ def load_poly_as_pcd(path, spacing=POINT_SPACING):
     return np.array(samples, dtype=np.float64)
 
 
-def corrupt_measurements(dists, kk_prime_ratio):
-    """Randomly corrupt (1 - kk_prime_ratio) fraction of measurements by a factor in [0.1, 3]."""
-    noisy = dists.copy()
-    n_corrupt = round((1 - kk_prime_ratio) * len(dists)) - 1
-    idx = np.random.choice(len(dists), size=n_corrupt, replace=False)
-    noisy[idx] *= np.random.uniform(0.1, 3.0, size=n_corrupt)
-    noisy += np.random.normal(0.0, 0.5 * ERROR_BOUND, size=len(noisy))
-    return noisy
-
-
-def cast_rays(env, x, y, n=N_RAYS):
-    angles = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    dists = np.array([env.measure_distance(sdsl.R3(x, y, theta)) for theta in angles])
-    return angles, dists
-
-
 def main():
     points = load_poly_as_pcd(MAP_PATH)
     env = sdsl.Env_2D_PCD(points)
@@ -86,7 +71,10 @@ def main():
         x, y = event.xdata, event.ydata
 
         # --- Cast rays ---
-        angles, dists = cast_rays(env, x, y)
+        angles, dists = cast_rays(env, x, y, n=N_RAYS)
+        if not scan_is_valid(dists, ERROR_BOUND):
+            print("Invalid pose (a ray leaves the map, or a wall is too close); click elsewhere")
+            return
         ends = np.column_stack([x + dists * np.cos(angles),
                                 y + dists * np.sin(angles)])   # (N_RAYS, 2)
         from matplotlib.collections import LineCollection
@@ -100,7 +88,7 @@ def main():
         )
 
         # --- Localize ---
-        noisy_dists = corrupt_measurements(dists, KK_PRIME_RATIO)
+        noisy_dists = corrupt_measurements(dists, KK_PRIME_RATIO, ERROR_BOUND, factor_range=(0.1, 3.0))
         odometry = [sdsl.R3(0.0, 0.0, theta) for theta in angles]
         pred = sdsl.Predicate_Fwd2D_Arr(env, odometry, list(noisy_dists), KK_PRIME_RATIO, ERROR_BOUND)
         start_time = time.time()

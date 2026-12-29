@@ -15,6 +15,7 @@ import time
 import numpy as np
 import matplotlib.pyplot as plt
 import sdsl
+from sdsl import simulation
 
 # Defaults copied from demo_movement.py
 DEFAULT_MAP_LIST = ["resources/maps/2d/slam/simple_symmetry/square.yaml",
@@ -91,24 +92,6 @@ def path_hits_wall(env, x0, y0, x1, y1, spacing):
     return False
 
 
-def sample_free_point(pgm, env, min_clearance=0.3, max_tries=200):
-    xmin = pgm.origin_x
-    ymin = pgm.origin_y
-    xmax = pgm.origin_x + pgm.width * pgm.resolution
-    ymax = pgm.origin_y + pgm.height * pgm.resolution
-    for _ in range(max_tries):
-        x = random.uniform(xmin, xmax)
-        y = random.uniform(ymin, ymax)
-        # measure distance to nearest obstacle; accept if clear enough
-        try:
-            inside = env.contains(module.sdsl.R3(x, y, 0.0))
-        except Exception:
-            inside = False
-        if inside:
-            return x, y
-    return None
-
-
 def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshold=0.55, seed=None, visualize=False, random_move=False, min_clearance=0.0, alpha=1.0, forward_safety_margin=0.2, entropy_eps=0.05, novelty_cfg=None, only_repeats=None, final_pause=0.5, step_pause=0.001, survival_weighted=True, start_poses=None, info_eps=None, use_room=True, info_visit_aware=True, info_visited_threshold=0.5, info_aggregate='min', room_visit_mode='flag'):
     """start_poses: optional list of (x, y, theta) starts, one per repeat, used instead
     of drawing them (the seed still seeds the sensor noise).
@@ -140,10 +123,6 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
                                     room_visit_mode=room_visit_mode)
 
     results = []
-    xmin = pgm.origin_x
-    ymin = pgm.origin_y
-    xmax = pgm.origin_x + pgm.width * pgm.resolution
-    ymax = pgm.origin_y + pgm.height * pgm.resolution
 
     # Draw every starting pose up front, before any run touches the RNG. Runs consume
     # `random` (random-mode move choice) and `np.random` (sensor noise), so sampling
@@ -153,22 +132,9 @@ def run_on_map(module, map_yaml, image_path, repeats=10, max_steps=200, threshol
     starts = [tuple(p) for p in start_poses] if start_poses is not None else []
     if start_poses is not None:
         repeats = len(starts)
+    # Poses with an infinite or too short ray are dropped and redrawn (sdsl.simulation).
     for _ in range(repeats if start_poses is None else 0):
-        start = None
-        for _ in range(300):
-            x0 = random.uniform(xmin, xmax)
-            y0 = random.uniform(ymin, ymax)
-            try:
-                inside0 = env.contains(module.sdsl.R3(x0, y0, 0.0))
-            except Exception:
-                inside0 = False
-            if inside0:
-                start = (x0, y0)
-                break
-        if start is None:
-            # fallback to center
-            start = ((xmin + xmax) / 2.0, (ymin + ymax) / 2.0)
-        starts.append((start[0], start[1], random.uniform(0.0, 2 * math.pi)))
+        starts.append(simulation.sample_valid_pose(env, module.ERROR_BOUND, module.N_RAYS, rng=random))
 
     for rep in range(repeats):
         # only_repeats: run just these repeat indices (starts are still drawn for all,

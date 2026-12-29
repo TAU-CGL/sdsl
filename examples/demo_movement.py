@@ -10,6 +10,7 @@ from matplotlib.colors import LinearSegmentedColormap, hsv_to_rgb
 from matplotlib.patches import Rectangle
 
 import sdsl
+from sdsl import simulation
 from sdsl.loaders.load_pgm_map import load_pgm_map
 
 try:
@@ -54,30 +55,12 @@ def relative_to_global_movement(dx,dy, theta):
     return R @ delta
 
 def corrupt_measurements(dists, kk_prime_ratio):
-    """Corrupt (1 − kk_prime_ratio) fraction of measurements, simulating a dynamic environment.
+    """Simulated measurements (sdsl.simulation); experiment_movement.py --no-noise replaces this hook."""
+    return simulation.corrupt_measurements(dists, kk_prime_ratio, ERROR_BOUND)
 
-    Corrupted rays are shortened by a random factor in [0.1, 1.0): an unmapped
-    obstacle (person, moved furniture) can only block a ray before the mapped
-    wall, never let it pass through. All rays then get small zero-mean Gaussian
-    sensor noise (σ = ERROR_BOUND / 2), well below forward_safety_margin.
-    """
-    noisy     = dists.copy()
-    if kk_prime_ratio >= 1.0:
-        return noisy
-    n_corrupt = round((1 - kk_prime_ratio) * len(dists)) - 1
-    idx       = np.random.choice(len(dists), size=n_corrupt, replace=False)
-    noisy[idx] *= np.random.uniform(0.1, 1.0, size=n_corrupt)
-    noisy += np.random.normal(0.0, 0.5 * ERROR_BOUND, size=len(noisy))
-    return noisy
-
-
-def cast_rays(env, x, y, z, n=N_RAYS):
-    angles = np.linspace(z, 2 * np.pi + z, n, endpoint=False)
-    dists  = np.array([env.measure_distance(sdsl.R3(x, y, theta)) for theta in angles])
-    return angles, dists
 
 def localize(env, x, y, z, state):
-    angles, dists = cast_rays(env, x, y, z) #glabal xyz, global angles
+    angles, dists = simulation.cast_rays(env, x, y, z, N_RAYS) #glabal xyz, global angles
     noisy_dists   = corrupt_measurements(dists, KK_PRIME_RATIO)
     odometry      = [sdsl.R3(0.0, 0.0, theta - z) for theta in angles] #relative angles
     pred          = sdsl.Predicate_Fwd2D_Arr(
@@ -251,6 +234,9 @@ def main():
             state["x"] = 7.38
             state["y"] = 6.23
             state["z"] = np.pi/2.0
+            if not simulation.pose_is_valid(env, (state["x"], state["y"], state["z"]), ERROR_BOUND, N_RAYS):
+                print("Invalid start pose (a ray leaves the map, or a wall is too close)")
+                return
 
         click_count["value"] += 1
 
